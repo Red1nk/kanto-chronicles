@@ -177,7 +177,8 @@
           "target": "route_11"
         }
       ],
-      "has_water": true
+      "has_water": true,
+      "flyable": true
     },
     "vermilion_fan_club": {
       "name": "Pokémon Fan Club",
@@ -926,7 +927,8 @@
           "direction": "South",
           "target": "route_12_north"
         }
-      ]
+      ],
+      "flyable": true
     },
     "pokemon_tower_1f": {
       "name": "Pokémon Tower — 1F",
@@ -1093,7 +1095,8 @@
           "direction": "West",
           "target": "route_16"
         }
-      ]
+      ],
+      "flyable": true
     },
     "celadon_dept_store": {
       "name": "Celadon Department Store",

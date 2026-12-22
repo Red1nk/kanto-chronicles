@@ -20,9 +20,18 @@
             "after_text": "You're ready for the Leader himself!",
             "prizeMoney": 1365,
             "team": [
-              { "species": "sandslash", "level": 39 },
-              { "species": "rhyhorn", "level": 39 },
-              { "species": "nidoking", "level": 41 }
+              {
+                "species": "sandslash",
+                "level": 39
+              },
+              {
+                "species": "rhyhorn",
+                "level": 39
+              },
+              {
+                "species": "nidoking",
+                "level": 41
+              }
             ]
           }
         },
@@ -38,14 +47,32 @@
             "after_text": "Ha! That was a truly intense fight! You have won! As proof, here is the Earth Badge and TM26 Earthquake. Having lost to you again, I cannot face my underlings—Team Rocket is finished forever!",
             "prizeMoney": 5000,
             "team": [
-              { "species": "rhyhorn", "level": 45 },
-              { "species": "dugtrio", "level": 42 },
-              { "species": "nidoqueen", "level": 44 },
-              { "species": "nidoking", "level": 45 },
-              { "species": "rhyhorn", "level": 50 }
+              {
+                "species": "rhyhorn",
+                "level": 45
+              },
+              {
+                "species": "dugtrio",
+                "level": 42
+              },
+              {
+                "species": "nidoqueen",
+                "level": 44
+              },
+              {
+                "species": "nidoking",
+                "level": 45
+              },
+              {
+                "species": "rhyhorn",
+                "level": 50
+              }
             ],
             "win_effects": {
-              "set_flag": ["giovanni_3_defeated", "team_rocket_disbanded"],
+              "set_flag": [
+                "giovanni_3_defeated",
+                "team_rocket_disbanded"
+              ],
               "give_badge": "earth-badge",
               "give_item": "tm26-earthquake",
               "log": "Giovanni vanishes into exile and Team Rocket disbands across Kanto! With all 8 Gym Badges, head west through Route 22 to the Pokémon League!"
@@ -54,7 +81,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "viridian_city" }
+        {
+          "direction": "Outside",
+          "target": "viridian_city"
+        }
       ]
     },
     "route_23": {
@@ -62,10 +92,30 @@
       "region": "Pokémon League",
       "description": "Eight grand marble arches span the mountain highway leading north to Victory Road. At each checkpoint, League officers salute your Boulder, Cascade, Thunder, Rainbow, Soul, Marsh, Volcano, and Earth Badges. Ahead on the ridge waits Blue.",
       "wild_encounters": [
-        { "species": "fearow", "minLevel": 38, "maxLevel": 42, "weight": 30 },
-        { "species": "primeape", "minLevel": 38, "maxLevel": 42, "weight": 25 },
-        { "species": "arbok", "minLevel": 38, "maxLevel": 42, "weight": 25 },
-        { "species": "sandslash", "minLevel": 38, "maxLevel": 42, "weight": 20 }
+        {
+          "species": "fearow",
+          "minLevel": 38,
+          "maxLevel": 42,
+          "weight": 30
+        },
+        {
+          "species": "primeape",
+          "minLevel": 38,
+          "maxLevel": 42,
+          "weight": 25
+        },
+        {
+          "species": "arbok",
+          "minLevel": 38,
+          "maxLevel": 42,
+          "weight": 25
+        },
+        {
+          "species": "sandslash",
+          "minLevel": 38,
+          "maxLevel": 42,
+          "weight": 20
+        }
       ],
       "actions": [
         {
@@ -82,19 +132,42 @@
             "after_text": "Whoa! You really sharpened your edge! Alright—I'll be waiting ahead at Indigo Plateau. Smell ya later!",
             "prizeMoney": 1855,
             "team": [
-              { "species": "pidgeot", "level": 47 },
-              { "species": "rhyhorn", "level": 45 },
-              { "species": "growlithe", "level": 45 },
-              { "species": "gyarados", "level": 47 },
-              { "species": "alakazam", "level": 50 },
-              { "species": "rival_starter_3", "level": 53 }
+              {
+                "species": "pidgeot",
+                "level": 47
+              },
+              {
+                "species": "rhyhorn",
+                "level": 45
+              },
+              {
+                "species": "growlithe",
+                "level": 45
+              },
+              {
+                "species": "gyarados",
+                "level": 47
+              },
+              {
+                "species": "alakazam",
+                "level": 50
+              },
+              {
+                "species": "rival_starter_3",
+                "level": 53
+              }
             ],
-            "win_effects": { "set_flag": "rival_7_defeated" }
+            "win_effects": {
+              "set_flag": "rival_7_defeated"
+            }
           }
         }
       ],
       "exits": [
-        { "direction": "East (Route 22)", "target": "route_22" },
+        {
+          "direction": "East (Route 22)",
+          "target": "route_22"
+        },
         {
           "direction": "Enter Victory Road",
           "target": "victory_road_1f",
@@ -108,10 +181,30 @@
       "region": "Victory Road",
       "description": "A soaring limestone labyrinth carved into the Indigo massif. Massive round boulders block pressure switches that lower the stone barriers guarding the upper cavern.",
       "wild_encounters": [
-        { "species": "graveler", "minLevel": 41, "maxLevel": 45, "weight": 30 },
-        { "species": "machoke", "minLevel": 42, "maxLevel": 46, "weight": 25 },
-        { "species": "onix", "minLevel": 40, "maxLevel": 46, "weight": 25 },
-        { "species": "marowak", "minLevel": 42, "maxLevel": 46, "weight": 20 }
+        {
+          "species": "graveler",
+          "minLevel": 41,
+          "maxLevel": 45,
+          "weight": 30
+        },
+        {
+          "species": "machoke",
+          "minLevel": 42,
+          "maxLevel": 46,
+          "weight": 25
+        },
+        {
+          "species": "onix",
+          "minLevel": 40,
+          "maxLevel": 46,
+          "weight": 25
+        },
+        {
+          "species": "marowak",
+          "minLevel": 42,
+          "maxLevel": 46,
+          "weight": 20
+        }
       ],
       "actions": [
         {
@@ -136,16 +229,31 @@
             "after_text": "Impressive! Indigo Plateau lies just ahead!",
             "prizeMoney": 1540,
             "team": [
-              { "species": "persian", "level": 44 },
-              { "species": "ponyta", "level": 44 },
-              { "species": "rapidash", "level": 44 },
-              { "species": "vulpix", "level": 44 }
+              {
+                "species": "persian",
+                "level": 44
+              },
+              {
+                "species": "ponyta",
+                "level": 44
+              },
+              {
+                "species": "rapidash",
+                "level": 44
+              },
+              {
+                "species": "vulpix",
+                "level": 44
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "Exit South", "target": "route_23" },
+        {
+          "direction": "Exit South",
+          "target": "route_23"
+        },
         {
           "direction": "Upper Cavern (2F)",
           "target": "victory_road_2f",
@@ -159,10 +267,30 @@
       "region": "Victory Road",
       "description": "Daylight streams through the northern arch toward Indigo Plateau. On a scorched basalt ledge off to the side, flames dance around the wings of a legendary bird.",
       "wild_encounters": [
-        { "species": "golbat", "minLevel": 42, "maxLevel": 46, "weight": 30 },
-        { "species": "machoke", "minLevel": 42, "maxLevel": 46, "weight": 25 },
-        { "species": "graveler", "minLevel": 42, "maxLevel": 46, "weight": 25 },
-        { "species": "venomoth", "minLevel": 40, "maxLevel": 44, "weight": 20 }
+        {
+          "species": "golbat",
+          "minLevel": 42,
+          "maxLevel": 46,
+          "weight": 30
+        },
+        {
+          "species": "machoke",
+          "minLevel": 42,
+          "maxLevel": 46,
+          "weight": 25
+        },
+        {
+          "species": "graveler",
+          "minLevel": 42,
+          "maxLevel": 46,
+          "weight": 25
+        },
+        {
+          "species": "venomoth",
+          "minLevel": 40,
+          "maxLevel": 44,
+          "weight": 20
+        }
       ],
       "actions": [
         {
@@ -177,30 +305,54 @@
             "name": "Legendary Moltres",
             "isWild": true,
             "intro": "Gyaoooh! A pillar of embers erupts as the Legendary Bird Moltres swoops down!",
-            "team": [{ "species": "moltres", "level": 50 }],
-            "win_effects": { "set_flag": "moltres_encountered" }
+            "team": [
+              {
+                "species": "moltres",
+                "level": 50
+              }
+            ],
+            "win_effects": {
+              "set_flag": "moltres_encountered"
+            }
           }
         }
       ],
       "exits": [
-        { "direction": "Down to 1F", "target": "victory_road_1f" },
-        { "direction": "Exit North", "target": "indigo_plateau" }
+        {
+          "direction": "Down to 1F",
+          "target": "victory_road_1f"
+        },
+        {
+          "direction": "Exit North",
+          "target": "indigo_plateau"
+        }
       ]
     },
     "indigo_plateau": {
       "name": "Indigo Plateau — Pokémon League HQ",
       "region": "Indigo Plateau",
       "pokecenter": true,
-      "pokemart": ["ultra-ball", "full-restore", "max-potion", "hyper-potion", "revive", "full-heal"],
+      "pokemart": [
+        "ultra-ball",
+        "full-restore",
+        "max-potion",
+        "hyper-potion",
+        "revive",
+        "full-heal"
+      ],
       "description": "The ultimate goal of every Kanto trainer. Banners of all eight Gyms hang above a gleaming marble hall. Heal your team and stock up—beyond the northern doors waits the consecutive Elite Four gauntlet.",
       "exits": [
-        { "direction": "South (Victory Road)", "target": "victory_road_2f" },
+        {
+          "direction": "South (Victory Road)",
+          "target": "victory_road_2f"
+        },
         {
           "direction": "Challenge Elite Four",
           "target": "elite_four_lorelei",
           "oneWay": true
         }
-      ]
+      ],
+      "flyable": true
     },
     "elite_four_lorelei": {
       "name": "Pokémon League — Lorelei's Ice Chamber",
@@ -221,13 +373,30 @@
             "after_text": "You're better than I thought! Go on ahead—you've only had a taste of the Pokémon League's power.",
             "prizeMoney": 5600,
             "team": [
-              { "species": "dewgong", "level": 54 },
-              { "species": "cloyster", "level": 53 },
-              { "species": "slowbro", "level": 54 },
-              { "species": "jynx", "level": 56 },
-              { "species": "lapras", "level": 56 }
+              {
+                "species": "dewgong",
+                "level": 54
+              },
+              {
+                "species": "cloyster",
+                "level": 53
+              },
+              {
+                "species": "slowbro",
+                "level": 54
+              },
+              {
+                "species": "jynx",
+                "level": 56
+              },
+              {
+                "species": "lapras",
+                "level": 56
+              }
             ],
-            "win_effects": { "set_flag": "e4_lorelei_beaten" }
+            "win_effects": {
+              "set_flag": "e4_lorelei_beaten"
+            }
           }
         }
       ],
@@ -260,13 +429,30 @@
             "after_text": "Why? How could I lose?! My job is done—go face your next challenge!",
             "prizeMoney": 5800,
             "team": [
-              { "species": "onix", "level": 53 },
-              { "species": "hitmonchan", "level": 55 },
-              { "species": "hitmonlee", "level": 55 },
-              { "species": "onix", "level": 56 },
-              { "species": "machamp", "level": 58 }
+              {
+                "species": "onix",
+                "level": 53
+              },
+              {
+                "species": "hitmonchan",
+                "level": 55
+              },
+              {
+                "species": "hitmonlee",
+                "level": 55
+              },
+              {
+                "species": "onix",
+                "level": 56
+              },
+              {
+                "species": "machamp",
+                "level": 58
+              }
             ],
-            "win_effects": { "set_flag": "e4_bruno_beaten" }
+            "win_effects": {
+              "set_flag": "e4_bruno_beaten"
+            }
           }
         }
       ],
@@ -299,13 +485,30 @@
             "after_text": "Woo-hoo! You're something special, child! Run along now—I have nothing else to say!",
             "prizeMoney": 6000,
             "team": [
-              { "species": "gengar", "level": 56 },
-              { "species": "golbat", "level": 56 },
-              { "species": "haunter", "level": 55 },
-              { "species": "arbok", "level": 58 },
-              { "species": "gengar", "level": 60 }
+              {
+                "species": "gengar",
+                "level": 56
+              },
+              {
+                "species": "golbat",
+                "level": 56
+              },
+              {
+                "species": "haunter",
+                "level": 55
+              },
+              {
+                "species": "arbok",
+                "level": 58
+              },
+              {
+                "species": "gengar",
+                "level": 60
+              }
             ],
-            "win_effects": { "set_flag": "e4_agatha_beaten" }
+            "win_effects": {
+              "set_flag": "e4_agatha_beaten"
+            }
           }
         }
       ],
@@ -338,13 +541,30 @@
             "after_text": "That's it! I hate to admit it, but you are a Pokémon master! You would be the League Champion—except one more trainer beat you here. Your rival Blue awaits!",
             "prizeMoney": 6200,
             "team": [
-              { "species": "gyarados", "level": 58 },
-              { "species": "dragonair", "level": 56 },
-              { "species": "dragonair", "level": 56 },
-              { "species": "aerodactyl", "level": 60 },
-              { "species": "dragonite", "level": 62 }
+              {
+                "species": "gyarados",
+                "level": 58
+              },
+              {
+                "species": "dragonair",
+                "level": 56
+              },
+              {
+                "species": "dragonair",
+                "level": 56
+              },
+              {
+                "species": "aerodactyl",
+                "level": 60
+              },
+              {
+                "species": "dragonite",
+                "level": 62
+              }
             ],
-            "win_effects": { "set_flag": "e4_lance_beaten" }
+            "win_effects": {
+              "set_flag": "e4_lance_beaten"
+            }
           }
         }
       ],
@@ -377,12 +597,30 @@
             "after_text": "NO! That can't be! You beat my best?! After all that work to become League Champ... my reign is over already?!",
             "prizeMoney": 6500,
             "team": [
-              { "species": "pidgeot", "level": 61 },
-              { "species": "alakazam", "level": 59 },
-              { "species": "rhydon", "level": 61 },
-              { "species": "gyarados", "level": 61 },
-              { "species": "arcanine", "level": 61 },
-              { "species": "rival_starter_3", "level": 65 }
+              {
+                "species": "pidgeot",
+                "level": 61
+              },
+              {
+                "species": "alakazam",
+                "level": 59
+              },
+              {
+                "species": "rhydon",
+                "level": 61
+              },
+              {
+                "species": "gyarados",
+                "level": 61
+              },
+              {
+                "species": "arcanine",
+                "level": 61
+              },
+              {
+                "species": "rival_starter_3",
+                "level": 65
+              }
             ],
             "win_effects": {
               "set_flag": "kanto_champion",
@@ -417,8 +655,16 @@
         }
       ],
       "exits": [
-        { "direction": "Return to Pallet Town", "target": "pallet_town", "oneWay": true },
-        { "direction": "Indigo Plateau Lobby", "target": "indigo_plateau", "oneWay": true }
+        {
+          "direction": "Return to Pallet Town",
+          "target": "pallet_town",
+          "oneWay": true
+        },
+        {
+          "direction": "Indigo Plateau Lobby",
+          "target": "indigo_plateau",
+          "oneWay": true
+        }
       ]
     }
   }

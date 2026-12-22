@@ -129,24 +129,26 @@ function renderExploreTab(state) {
   }
 
   if (state.activeFly) {
-    const flyable = state.visitedRooms.filter((id) => {
-      const r = engine.rooms[id];
-      return r && (r.flyable || r.pokecenter);
-    });
-    html += `<h2 class="section-heading">HM02 Fly — Choose Destination</h2><div class="btn-stack">`;
-    for (const id of flyable) {
-      const r = engine.rooms[id];
-      html += `
-        <button class="action-btn" data-fly-target="${esc(id)}">
-          <span>${esc(r.name)}</span>
-          <span class="btn-sub">${esc(r.region || "Kanto")}</span>
-        </button>
-      `;
+    const flyable = engine.getDiscoveredCities();
+    html += `<h2 class="section-heading">Fast Travel — Discovered Cities</h2>`;
+    if (!flyable.length) {
+      html += `<p class="empty-note">Explore Kanto to discover cities and towns you can fast travel to.</p>`;
+    } else {
+      html += `<div class="btn-stack">`;
+      for (const r of flyable) {
+        const isHere = r.id === state.currentRoomId;
+        html += `
+          <button class="action-btn ${isHere ? "" : "primary"}" data-fly-target="${esc(r.id)}" ${isHere ? "disabled" : ""}>
+            <span>${esc(r.name)}</span>
+            <span class="btn-sub">${isHere ? "Current location" : esc(r.region || "Kanto")}</span>
+          </button>
+        `;
+      }
+      html += `</div>`;
     }
-    html += `</div>`;
     mainPaneEl.innerHTML = html;
     controlDeckEl.classList.remove("hidden");
-    controlDeckEl.innerHTML = `<button class="action-btn center-label" data-close-fly="1">Cancel Fly</button>`;
+    controlDeckEl.innerHTML = `<button class="action-btn center-label" data-close-fly="1">Cancel Fast Travel</button>`;
     return;
   }
 
@@ -294,7 +296,7 @@ function renderExploreTab(state) {
     deck += `</div>`;
   }
 
-  if (travelExits.length) {
+  if (travelExits.length || (engine.canFastTravelNow() && engine.getDiscoveredCities().length >= 2)) {
     deck += `<div class="deck-label">Walk / Directions</div><div class="btn-grid-2">`;
     for (const ex of travelExits) {
       const targetName = engine.rooms[ex.target]?.name || ex.label || ex.target;
@@ -302,6 +304,14 @@ function renderExploreTab(state) {
         <button class="action-btn" data-move-target="${esc(ex.target)}">
           <span>${esc(ex.direction)}</span>
           <span class="btn-sub">${esc(targetName)}</span>
+        </button>
+      `;
+    }
+    if (engine.canFastTravelNow() && engine.getDiscoveredCities().length >= 2) {
+      deck += `
+        <button class="action-btn primary" data-open-fast-travel="1">
+          <span>Fast Travel</span>
+          <span class="btn-sub">${engine.getDiscoveredCities().length} cities</span>
         </button>
       `;
     }
@@ -760,6 +770,10 @@ document.addEventListener("click", (e) => {
   }
   if (btn.dataset.pcWithdraw !== undefined) {
     engine.withdrawPokemon(Number(btn.dataset.pcWithdraw));
+    return;
+  }
+  if (btn.dataset.openFastTravel) {
+    engine.openFastTravel();
     return;
   }
   if (btn.dataset.flyTarget) {

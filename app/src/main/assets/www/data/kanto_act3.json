@@ -363,7 +363,8 @@
           "requires_flag": "silph_co_liberated",
           "blocked_text": "A Team Rocket Grunt blocks the entrance to Saffron Gym! Liberate Silph Co. first to drive Team Rocket out of the city."
         }
-      ]
+      ],
+      "flyable": true
     },
     "fighting_dojo": {
       "name": "Saffron Fighting Dojo",
@@ -999,7 +1000,8 @@
           "requires_hm": "surf",
           "blocked_text": "Deep ocean waters lie ahead on Route 19. Earn the Soul Badge and HM03 Surf to cross to Seafoam Islands and Cinnabar Island."
         }
-      ]
+      ],
+      "flyable": true
     },
     "safari_zone_entrance": {
       "name": "Fuchsia Safari Zone — Savanna",
@@ -1284,7 +1286,8 @@
           "blocked_text": "The doors of Cinnabar Gym are locked tight! Search the ruined Pokémon Mansion for the Secret Key."
         }
       ],
-      "has_water": true
+      "has_water": true,
+      "flyable": true
     },
     "cinnabar_lab": {
       "name": "Cinnabar Island Research Lab",

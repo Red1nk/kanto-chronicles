@@ -282,7 +282,8 @@
           "target": "one_island_harbor"
         }
       ],
-      "has_water": true
+      "has_water": true,
+      "flyable": true
     },
     "three_island_port": {
       "name": "Three Island — Kin Island",
@@ -337,7 +338,8 @@
           "blocked_text": "Clear the Kanto Biker Gang from the town square before heading west to Berry Forest."
         }
       ],
-      "has_water": true
+      "has_water": true,
+      "flyable": true
     },
     "berry_forest": {
       "name": "Berry Forest",
@@ -475,7 +477,8 @@
           "target": "one_island_harbor"
         }
       ],
-      "has_water": true
+      "has_water": true,
+      "flyable": true
     },
     "six_island_dotted_hole": {
       "name": "Six Island — Dotted Hole",
@@ -500,7 +503,8 @@
           "direction": "Sail to One Island",
           "target": "one_island_harbor"
         }
-      ]
+      ],
+      "flyable": true
     },
     "five_island_meadow": {
       "name": "Five Island — Rocket Warehouse",
@@ -559,7 +563,8 @@
           "target": "one_island_harbor"
         }
       ],
-      "has_water": true
+      "has_water": true,
+      "flyable": true
     },
     "seven_island_canyon": {
       "name": "Seven Island — Sevault Canyon & Tanoby Ruins",
@@ -597,7 +602,8 @@
           "direction": "Sail to One Island",
           "target": "one_island_harbor"
         }
-      ]
+      ],
+      "flyable": true
     },
     "cerulean_cave_1f": {
       "name": "Cerulean Cave — 1F",

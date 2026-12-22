@@ -1467,15 +1467,39 @@ export class GameEngine {
     this.emit();
   }
 
+  getDiscoveredCities() {
+    return this.state.visitedRooms
+      .map((id) => this.rooms[id])
+      .filter((r) => r && r.flyable);
+  }
+
+  canFastTravelNow() {
+    if (this.state.activeBattle) return false;
+    const cur = this.state.currentRoomId || "";
+    if (cur.startsWith("elite_four_") || cur === "champion_room") return false;
+    if (this.state.flags?.needs_lab_battle_block) return false;
+    return this.getDiscoveredCities().length > 0;
+  }
+
+  openFastTravel() {
+    if (!this.canFastTravelNow()) return;
+    this.state.activeFly = true;
+    this.state.activePc = false;
+    this.state.activeShop = null;
+    this.state.activeDialogue = null;
+    this.emit();
+  }
+
   closeFly() {
     this.state.activeFly = false;
     this.emit();
   }
 
   flyToTown(roomId) {
-    if (!this.canUseHm("fly") || !this.rooms[roomId]) return;
+    if (!this.canFastTravelNow() || !this.rooms[roomId]) return;
+    if (!this.state.visitedRooms.includes(roomId)) return;
     this.state.activeFly = false;
-    this.addLog(`You soared through the sky to ${this.rooms[roomId].name}!`, "important");
+    this.state.log = [{ text: `Fast traveled to ${this.rooms[roomId].name}.`, kind: "important" }];
     this.moveToRoom(roomId, true);
   }
 
