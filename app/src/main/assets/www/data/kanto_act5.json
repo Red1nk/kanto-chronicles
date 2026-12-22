@@ -26,11 +26,26 @@
         }
       ],
       "exits": [
-        { "direction": "Return to Vermilion", "target": "vermilion_harbor" },
-        { "direction": "Network Center", "target": "one_island_net_center" },
-        { "direction": "Kindle Road", "target": "kindle_road" },
-        { "direction": "Sail to Two Island", "target": "two_island_town" },
-        { "direction": "Sail to Three Island", "target": "three_island_port" },
+        {
+          "direction": "Return to Vermilion",
+          "target": "vermilion_harbor"
+        },
+        {
+          "direction": "Network Center",
+          "target": "one_island_net_center"
+        },
+        {
+          "direction": "Kindle Road",
+          "target": "kindle_road"
+        },
+        {
+          "direction": "Sail to Two Island",
+          "target": "two_island_town"
+        },
+        {
+          "direction": "Sail to Three Island",
+          "target": "three_island_port"
+        },
         {
           "direction": "Sail to Four Island",
           "target": "four_island_town",
@@ -55,7 +70,8 @@
           "requires_item": "rainbow-pass",
           "blocked_text": "Deliver the Ruby to Celio for the Rainbow Pass to sail to Seven Island."
         }
-      ]
+      ],
+      "has_water": true
     },
     "one_island_net_center": {
       "name": "One Island — Pokémon Network Center",
@@ -99,7 +115,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "one_island_harbor" }
+        {
+          "direction": "Outside",
+          "target": "one_island_harbor"
+        }
       ]
     },
     "kindle_road": {
@@ -110,14 +129,40 @@
       "rest_log": "The steaming geothermal spring restores your entire party to full health and PP!",
       "description": "Steaming geothermal pools bubble beside black basalt cliffs leading north to the smoking cone of Mt. Ember. Soaking briefly in Ember Spa restores every ounce of your team's stamina.",
       "wild_encounters": [
-        { "species": "ponyta", "minLevel": 34, "maxLevel": 38, "weight": 35 },
-        { "species": "rapidash", "minLevel": 37, "maxLevel": 40, "weight": 20 },
-        { "species": "fearow", "minLevel": 36, "maxLevel": 40, "weight": 25 },
-        { "species": "machoke", "minLevel": 36, "maxLevel": 40, "weight": 20 }
+        {
+          "species": "ponyta",
+          "minLevel": 34,
+          "maxLevel": 38,
+          "weight": 35
+        },
+        {
+          "species": "rapidash",
+          "minLevel": 37,
+          "maxLevel": 40,
+          "weight": 20
+        },
+        {
+          "species": "fearow",
+          "minLevel": 36,
+          "maxLevel": 40,
+          "weight": 25
+        },
+        {
+          "species": "machoke",
+          "minLevel": 36,
+          "maxLevel": 40,
+          "weight": 20
+        }
       ],
       "exits": [
-        { "direction": "South (Harbor)", "target": "one_island_harbor" },
-        { "direction": "Climb Mt. Ember", "target": "mt_ember_summit" }
+        {
+          "direction": "South (Harbor)",
+          "target": "one_island_harbor"
+        },
+        {
+          "direction": "Climb Mt. Ember",
+          "target": "mt_ember_summit"
+        }
       ]
     },
     "mt_ember_summit": {
@@ -125,10 +170,30 @@
       "region": "One Island",
       "description": "Heat shimmers along obsidian vents near the volcano's flank. Two rogue Team Rocket Grunts who never heard Giovanni disbanded stand guard outside a newly uncovered tunnel holding a glowing crimson gem.",
       "wild_encounters": [
-        { "species": "magmar", "minLevel": 38, "maxLevel": 42, "weight": 30 },
-        { "species": "graveler", "minLevel": 38, "maxLevel": 42, "weight": 30 },
-        { "species": "machoke", "minLevel": 38, "maxLevel": 42, "weight": 25 },
-        { "species": "ponyta", "minLevel": 36, "maxLevel": 40, "weight": 15 }
+        {
+          "species": "magmar",
+          "minLevel": 38,
+          "maxLevel": 42,
+          "weight": 30
+        },
+        {
+          "species": "graveler",
+          "minLevel": 38,
+          "maxLevel": 42,
+          "weight": 30
+        },
+        {
+          "species": "machoke",
+          "minLevel": 38,
+          "maxLevel": 42,
+          "weight": 25
+        },
+        {
+          "species": "ponyta",
+          "minLevel": 36,
+          "maxLevel": 40,
+          "weight": 15
+        }
       ],
       "actions": [
         {
@@ -145,11 +210,22 @@
             "after_text": "Wait... Giovanni disbanded Team Rocket?! No way! Let's bail!",
             "prizeMoney": 2400,
             "team": [
-              { "species": "golbat", "level": 44 },
-              { "species": "weezing", "level": 45 },
-              { "species": "machoke", "level": 45 }
+              {
+                "species": "golbat",
+                "level": 44
+              },
+              {
+                "species": "weezing",
+                "level": 45
+              },
+              {
+                "species": "machoke",
+                "level": 45
+              }
             ],
-            "win_effects": { "set_flag": "mt_ember_rockets_beaten" }
+            "win_effects": {
+              "set_flag": "mt_ember_rockets_beaten"
+            }
           }
         },
         {
@@ -165,14 +241,23 @@
         }
       ],
       "exits": [
-        { "direction": "Descend to Kindle Road", "target": "kindle_road" }
+        {
+          "direction": "Descend to Kindle Road",
+          "target": "kindle_road"
+        }
       ]
     },
     "two_island_town": {
       "name": "Two Island — Boon Island",
       "region": "Sevii Islands",
       "pokecenter": true,
-      "pokemart": ["ultra-ball", "full-restore", "max-potion", "revive", "full-heal"],
+      "pokemart": [
+        "ultra-ball",
+        "full-restore",
+        "max-potion",
+        "revive",
+        "full-heal"
+      ],
       "description": "A brisk market quay perched beneath the sheer waterfall of Cape Brink. Inside the Joyful Game Corner, Lostelle's worried father paces anxiously, begging anyone to check Berry Forest on Three Island.",
       "actions": [
         {
@@ -192,8 +277,12 @@
         }
       ],
       "exits": [
-        { "direction": "Sail to One Island", "target": "one_island_harbor" }
-      ]
+        {
+          "direction": "Sail to One Island",
+          "target": "one_island_harbor"
+        }
+      ],
+      "has_water": true
     },
     "three_island_port": {
       "name": "Three Island — Kin Island",
@@ -215,9 +304,18 @@
             "after_text": "Alright, alright! We're revving out of here!",
             "prizeMoney": 1800,
             "team": [
-              { "species": "koffing", "level": 40 },
-              { "species": "weezing", "level": 42 },
-              { "species": "muk", "level": 42 }
+              {
+                "species": "koffing",
+                "level": 40
+              },
+              {
+                "species": "weezing",
+                "level": 42
+              },
+              {
+                "species": "muk",
+                "level": 42
+              }
             ],
             "win_effects": {
               "set_flag": "three_island_bikers_beaten",
@@ -228,24 +326,48 @@
         }
       ],
       "exits": [
-        { "direction": "Sail to One Island", "target": "one_island_harbor" },
+        {
+          "direction": "Sail to One Island",
+          "target": "one_island_harbor"
+        },
         {
           "direction": "Berry Forest",
           "target": "berry_forest",
           "requires_flag": "three_island_bikers_beaten",
           "blocked_text": "Clear the Kanto Biker Gang from the town square before heading west to Berry Forest."
         }
-      ]
+      ],
+      "has_water": true
     },
     "berry_forest": {
       "name": "Berry Forest",
       "region": "Three Island",
       "description": "Fragrant berry groves weave into a sunlit woodland clearing. Near a mossy brook, young Lostelle cowers before a mischievous wild Hypno swinging its pendulum.",
       "wild_encounters": [
-        { "species": "gloom", "minLevel": 35, "maxLevel": 38, "weight": 30 },
-        { "species": "venonat", "minLevel": 34, "maxLevel": 37, "weight": 25 },
-        { "species": "drowzee", "minLevel": 34, "maxLevel": 37, "weight": 25 },
-        { "species": "exeggcute", "minLevel": 35, "maxLevel": 38, "weight": 20 }
+        {
+          "species": "gloom",
+          "minLevel": 35,
+          "maxLevel": 38,
+          "weight": 30
+        },
+        {
+          "species": "venonat",
+          "minLevel": 34,
+          "maxLevel": 37,
+          "weight": 25
+        },
+        {
+          "species": "drowzee",
+          "minLevel": 34,
+          "maxLevel": 37,
+          "weight": 25
+        },
+        {
+          "species": "exeggcute",
+          "minLevel": 35,
+          "maxLevel": 38,
+          "weight": 20
+        }
       ],
       "actions": [
         {
@@ -260,7 +382,12 @@
             "name": "Wild Hypno",
             "isWild": true,
             "intro": "A wild Hypno lunges out of the berry bushes!",
-            "team": [{ "species": "hypno", "level": 42 }],
+            "team": [
+              {
+                "species": "hypno",
+                "level": 42
+              }
+            ],
             "win_effects": {
               "set_flag": "lostelle_rescued",
               "give_item": "moon-stone",
@@ -270,7 +397,10 @@
         }
       ],
       "exits": [
-        { "direction": "Exit to Three Island", "target": "three_island_port" }
+        {
+          "direction": "Exit to Three Island",
+          "target": "three_island_port"
+        }
       ]
     },
     "four_island_town": {
@@ -279,10 +409,30 @@
       "pokecenter": true,
       "description": "Crisp northern gusts sweep across Lorelei's quiet hometown and into the sparkling blue galleries of Icefall Cave, where Team Rocket remnants were caught poaching rare Ice Pokémon.",
       "wild_encounters": [
-        { "species": "seel", "minLevel": 42, "maxLevel": 46, "weight": 35 },
-        { "species": "dewgong", "minLevel": 45, "maxLevel": 48, "weight": 20 },
-        { "species": "golbat", "minLevel": 42, "maxLevel": 46, "weight": 25 },
-        { "species": "lapras", "minLevel": 40, "maxLevel": 44, "weight": 20 }
+        {
+          "species": "seel",
+          "minLevel": 42,
+          "maxLevel": 46,
+          "weight": 35
+        },
+        {
+          "species": "dewgong",
+          "minLevel": 45,
+          "maxLevel": 48,
+          "weight": 20
+        },
+        {
+          "species": "golbat",
+          "minLevel": 42,
+          "maxLevel": 46,
+          "weight": 25
+        },
+        {
+          "species": "lapras",
+          "minLevel": 40,
+          "maxLevel": 44,
+          "weight": 20
+        }
       ],
       "actions": [
         {
@@ -299,9 +449,18 @@
             "after_text": "Fine! The first half of our warehouse password is 'Goldeen Need Log'! We're outta here!",
             "prizeMoney": 2600,
             "team": [
-              { "species": "golbat", "level": 46 },
-              { "species": "hypno", "level": 46 },
-              { "species": "arbok", "level": 48 }
+              {
+                "species": "golbat",
+                "level": 46
+              },
+              {
+                "species": "hypno",
+                "level": 46
+              },
+              {
+                "species": "arbok",
+                "level": 48
+              }
             ],
             "win_effects": {
               "set_flag": "icefall_cleared",
@@ -311,8 +470,12 @@
         }
       ],
       "exits": [
-        { "direction": "Sail to One Island", "target": "one_island_harbor" }
-      ]
+        {
+          "direction": "Sail to One Island",
+          "target": "one_island_harbor"
+        }
+      ],
+      "has_water": true
     },
     "six_island_dotted_hole": {
       "name": "Six Island — Dotted Hole",
@@ -333,7 +496,10 @@
         }
       ],
       "exits": [
-        { "direction": "Sail to One Island", "target": "one_island_harbor" }
+        {
+          "direction": "Sail to One Island",
+          "target": "one_island_harbor"
+        }
       ]
     },
     "five_island_meadow": {
@@ -347,7 +513,10 @@
           "id": "rocket_warehouse_gideon",
           "label": "Storm the Warehouse & Defeat Admin Gideon",
           "subtitle": "Recover Sapphire",
-          "requires_flag": ["icefall_cleared", "dotted_hole_visited"],
+          "requires_flag": [
+            "icefall_cleared",
+            "dotted_hole_visited"
+          ],
           "requires_flag_missing": "sapphire_recovered",
           "blocked_text": "You need both warehouse passwords—help Lorelei at Four Island's Icefall Cave and inspect Six Island's Dotted Hole first!",
           "hide_when_unavailable": true,
@@ -359,10 +528,22 @@
             "after_text": "Impossible! Even without Giovanni, I thought we could rebuild... Take the Sapphire—I'm done!",
             "prizeMoney": 4200,
             "team": [
-              { "species": "electrode", "level": 48 },
-              { "species": "magneton", "level": 48 },
-              { "species": "porygon", "level": 50 },
-              { "species": "alakazam", "level": 52 }
+              {
+                "species": "electrode",
+                "level": 48
+              },
+              {
+                "species": "magneton",
+                "level": 48
+              },
+              {
+                "species": "porygon",
+                "level": 50
+              },
+              {
+                "species": "alakazam",
+                "level": 52
+              }
             ],
             "win_effects": {
               "set_flag": "sapphire_recovered",
@@ -373,8 +554,12 @@
         }
       ],
       "exits": [
-        { "direction": "Sail to One Island", "target": "one_island_harbor" }
-      ]
+        {
+          "direction": "Sail to One Island",
+          "target": "one_island_harbor"
+        }
+      ],
+      "has_water": true
     },
     "seven_island_canyon": {
       "name": "Seven Island — Sevault Canyon & Tanoby Ruins",
@@ -382,13 +567,36 @@
       "pokecenter": true,
       "description": "Crimson cliffs plunge into Sevault Canyon beside the mysterious stone chambers of Tanoby Ruins. Elite trainers gather here to sharpen their teams before challenging Cerulean Cave.",
       "wild_encounters": [
-        { "species": "fearow", "minLevel": 46, "maxLevel": 50, "weight": 25 },
-        { "species": "primeape", "minLevel": 46, "maxLevel": 50, "weight": 25 },
-        { "species": "onix", "minLevel": 46, "maxLevel": 52, "weight": 25 },
-        { "species": "marowak", "minLevel": 46, "maxLevel": 50, "weight": 25 }
+        {
+          "species": "fearow",
+          "minLevel": 46,
+          "maxLevel": 50,
+          "weight": 25
+        },
+        {
+          "species": "primeape",
+          "minLevel": 46,
+          "maxLevel": 50,
+          "weight": 25
+        },
+        {
+          "species": "onix",
+          "minLevel": 46,
+          "maxLevel": 52,
+          "weight": 25
+        },
+        {
+          "species": "marowak",
+          "minLevel": 46,
+          "maxLevel": 50,
+          "weight": 25
+        }
       ],
       "exits": [
-        { "direction": "Sail to One Island", "target": "one_island_harbor" }
+        {
+          "direction": "Sail to One Island",
+          "target": "one_island_harbor"
+        }
       ]
     },
     "cerulean_cave_1f": {
@@ -396,28 +604,90 @@
       "region": "Cerulean Cave",
       "description": "Surfing across Cerulean's quiet northern river brings you into a colossal cavern pulsing with raw psychic energy. Only the strongest wild Pokémon in Kanto survive in these jagged halls.",
       "wild_encounters": [
-        { "species": "golbat", "minLevel": 50, "maxLevel": 56, "weight": 20 },
-        { "species": "kadabra", "minLevel": 51, "maxLevel": 56, "weight": 20 },
-        { "species": "magneton", "minLevel": 51, "maxLevel": 56, "weight": 20 },
-        { "species": "venomoth", "minLevel": 52, "maxLevel": 56, "weight": 15 },
-        { "species": "rhydon", "minLevel": 54, "maxLevel": 58, "weight": 15 },
-        { "species": "ditto", "minLevel": 53, "maxLevel": 58, "weight": 10 }
+        {
+          "species": "golbat",
+          "minLevel": 50,
+          "maxLevel": 56,
+          "weight": 20
+        },
+        {
+          "species": "kadabra",
+          "minLevel": 51,
+          "maxLevel": 56,
+          "weight": 20
+        },
+        {
+          "species": "magneton",
+          "minLevel": 51,
+          "maxLevel": 56,
+          "weight": 20
+        },
+        {
+          "species": "venomoth",
+          "minLevel": 52,
+          "maxLevel": 56,
+          "weight": 15
+        },
+        {
+          "species": "rhydon",
+          "minLevel": 54,
+          "maxLevel": 58,
+          "weight": 15
+        },
+        {
+          "species": "ditto",
+          "minLevel": 53,
+          "maxLevel": 58,
+          "weight": 10
+        }
       ],
       "exits": [
-        { "direction": "Exit to Cerulean City", "target": "cerulean_city" },
-        { "direction": "Descend to B1F", "target": "cerulean_cave_b1f" }
-      ]
+        {
+          "direction": "Exit to Cerulean City",
+          "target": "cerulean_city"
+        },
+        {
+          "direction": "Descend to B1F",
+          "target": "cerulean_cave_b1f"
+        }
+      ],
+      "has_water": true
     },
     "cerulean_cave_b1f": {
       "name": "Cerulean Cave — B1F Sanctuary",
       "region": "Cerulean Cave",
       "description": "Subterranean waterfalls thunder around a solitary stone islet bathed in pale violet light. Standing motionless at the center—eyes glowing with unfathomable psychic power—is the genetic legend Mewtwo.",
       "wild_encounters": [
-        { "species": "rhydon", "minLevel": 56, "maxLevel": 62, "weight": 30 },
-        { "species": "raichu", "minLevel": 56, "maxLevel": 60, "weight": 25 },
-        { "species": "alakazam", "minLevel": 56, "maxLevel": 62, "weight": 20 },
-        { "species": "chansey", "minLevel": 55, "maxLevel": 60, "weight": 15 },
-        { "species": "ditto", "minLevel": 56, "maxLevel": 62, "weight": 10 }
+        {
+          "species": "rhydon",
+          "minLevel": 56,
+          "maxLevel": 62,
+          "weight": 30
+        },
+        {
+          "species": "raichu",
+          "minLevel": 56,
+          "maxLevel": 60,
+          "weight": 25
+        },
+        {
+          "species": "alakazam",
+          "minLevel": 56,
+          "maxLevel": 62,
+          "weight": 20
+        },
+        {
+          "species": "chansey",
+          "minLevel": 55,
+          "maxLevel": 60,
+          "weight": 15
+        },
+        {
+          "species": "ditto",
+          "minLevel": 56,
+          "maxLevel": 62,
+          "weight": 10
+        }
       ],
       "actions": [
         {
@@ -432,7 +702,12 @@
             "name": "Legendary Mewtwo",
             "isWild": true,
             "intro": "Mew! A crushing psychic wave echoes through your mind as Lv. 70 Mewtwo rises to face Kanto's Champion!",
-            "team": [{ "species": "mewtwo", "level": 70 }],
+            "team": [
+              {
+                "species": "mewtwo",
+                "level": 70
+              }
+            ],
             "win_effects": {
               "set_flag": "mewtwo_encountered",
               "log": "The psychic storm subsides. You have conquered the ultimate challenge of Kanto and the Sevii Islands!",
@@ -442,8 +717,12 @@
         }
       ],
       "exits": [
-        { "direction": "Climb to 1F", "target": "cerulean_cave_1f" }
-      ]
+        {
+          "direction": "Climb to 1F",
+          "target": "cerulean_cave_1f"
+        }
+      ],
+      "has_water": true
     }
   }
 }

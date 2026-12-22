@@ -204,6 +204,7 @@ export const ITEMS = {
   "card-key": { id: "card-key", name: "Card Key", pocket: "key", price: 0, description: "Unlocks security shutter doors inside Silph Co. headquarters." },
   "gold-teeth": { id: "gold-teeth", name: "Gold Teeth", pocket: "key", price: 0, description: "A set of golden dentures lost by the Fuchsia Safari Zone Warden." },
   "secret-key": { id: "secret-key", name: "Secret Key", pocket: "key", price: 0, description: "The master key to the locked Cinnabar Island Gym." },
+  "fishing-rod": { id: "fishing-rod", name: "Fishing Rod", pocket: "key", price: 0, description: "An all-waters Fishing Rod capable of hooking any Water Pokémon in Kanto's rivers, ponds, harbors, and seas." },
   "tri-pass": { id: "tri-pass", name: "Tri-Pass", pocket: "key", price: 0, description: "A ferry pass granting passage aboard the Seagallop to One, Two, and Three Island." },
   "rainbow-pass": { id: "rainbow-pass", name: "Rainbow Pass", pocket: "key", price: 0, description: "An upgraded ferry pass granting access to all seven Sevii Islands." },
   "ruby": { id: "ruby", name: "Ruby", pocket: "key", price: 0, description: "A radiant crimson gemstone unearthed beneath Mt. Ember for Celio's Network Machine." },

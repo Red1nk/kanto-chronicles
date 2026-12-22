@@ -213,11 +213,12 @@ function renderExploreTab(state) {
   // Room actions (Search Grass, Heal, Shop, NPCs, Inspect)
   const actions = (room?.actions || []).filter((a) => !a.hide_when_unavailable || engine.checkConditions(a));
   const hasGrass = (room?.wild_encounters || []).length > 0;
+  const hasWater = Boolean(room?.has_water || (room?.water_encounters || []).length > 0);
   const hasCenter = Boolean(room?.pokecenter);
   const hasRestSpot = Boolean(room?.rest_spot);
   const hasMart = Array.isArray(room?.pokemart) && room.pokemart.length > 0;
 
-  if (hasGrass || hasCenter || hasRestSpot || hasMart || actions.length) {
+  if (hasGrass || hasWater || hasCenter || hasRestSpot || hasMart || actions.length) {
     deck += `<div class="deck-label">Actions</div><div class="btn-stack">`;
     if (hasCenter) {
       deck += `<button class="action-btn heal" data-pokecenter="1"><span>Talk to Nurse Joy</span><span class="btn-sub">Heal all</span></button>`;
@@ -230,6 +231,9 @@ function renderExploreTab(state) {
     }
     if (hasGrass) {
       deck += `<button class="action-btn primary" data-search-grass="1"><span>Search tall grass</span><span class="btn-sub">Wild encounter</span></button>`;
+    }
+    if (hasWater) {
+      deck += `<button class="action-btn primary" data-fish-water="1"><span>Cast Fishing Rod</span><span class="btn-sub">Fish water</span></button>`;
     }
     for (const act of actions) {
       const defeated = act.type === "trainer" && state.defeatedTrainers[act.trainer?.id];
@@ -649,6 +653,10 @@ document.addEventListener("click", (e) => {
   }
   if (btn.dataset.searchGrass) {
     engine.searchTallGrass();
+    return;
+  }
+  if (btn.dataset.fishWater) {
+    engine.fishWater();
     return;
   }
   if (btn.dataset.pokecenter) {

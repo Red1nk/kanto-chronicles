@@ -41,7 +41,7 @@ export function createInitialState() {
     money: 3000,
     party: [],
     pcBox: [],
-    bag: {},
+    bag: { "fishing-rod": 1 },
     badges: [],
     flags: {},
     defeatedTrainers: {},
@@ -161,6 +161,9 @@ export class GameEngine {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.currentRoomId) {
         this.state = { ...createInitialState(), ...parsed };
+        if (!this.state.bag["fishing-rod"]) {
+          this.state.bag["fishing-rod"] = 1;
+        }
       }
     } catch {
       // Fall back to fresh state
@@ -550,6 +553,63 @@ export class GameEngine {
     this.startBattle({
       isWild: true,
       name: `Wild ${mon.name}`,
+      team: [{ species: chosen.species, level }]
+    });
+    this.emit();
+  }
+
+  fishWater() {
+    if (this.state.activeBattle) return;
+    const room = this.getCurrentRoom();
+    if (!room?.has_water && !(room?.water_encounters || []).length) return;
+    if (!this.state.party.some((p) => p.currentHp > 0)) {
+      this.addLog("You have no healthy Pokémon! Visit a Pokémon Center first.", "danger");
+      this.emit();
+      return;
+    }
+
+    const defaultPool = [
+      { species: "magikarp", weight: 14 },
+      { species: "poliwag", weight: 10 },
+      { species: "goldeen", weight: 10 },
+      { species: "tentacool", weight: 10 },
+      { species: "psyduck", weight: 8 },
+      { species: "krabby", weight: 8 },
+      { species: "horsea", weight: 8 },
+      { species: "shellder", weight: 7 },
+      { species: "staryu", weight: 7 },
+      { species: "slowpoke", weight: 6 },
+      { species: "seel", weight: 5 },
+      { species: "poliwhirl", weight: 3 },
+      { species: "seadra", weight: 3 },
+      { species: "kingler", weight: 3 },
+      { species: "dratini", weight: 3 },
+      { species: "gyarados", weight: 2 },
+      { species: "lapras", weight: 2 }
+    ];
+
+    const pool = (room.water_encounters && room.water_encounters.length) ? room.water_encounters : defaultPool;
+    const totalWeight = pool.reduce((sum, e) => sum + (e.weight || 10), 0);
+    let roll = Math.random() * totalWeight;
+    let chosen = pool[0];
+    for (const entry of pool) {
+      roll -= entry.weight || 10;
+      if (roll <= 0) {
+        chosen = entry;
+        break;
+      }
+    }
+
+    const leadLv = this.state.party[0]?.level || 5;
+    const minLv = chosen.minLevel || Math.max(3, leadLv - 3);
+    const maxLv = chosen.maxLevel || Math.min(55, Math.max(minLv + 2, leadLv + 2));
+    const level = minLv + Math.floor(Math.random() * (maxLv - minLv + 1));
+    const mon = createPokemonInstance(this.db, chosen.species, level);
+
+    this.startBattle({
+      isWild: true,
+      name: `Wild ${mon.name}`,
+      intro: `You cast your Fishing Rod into the water... Oh! A bite! You reeled in a wild ${mon.name}!`,
       team: [{ species: chosen.species, level }]
     });
     this.emit();

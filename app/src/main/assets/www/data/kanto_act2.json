@@ -16,14 +16,40 @@
       "region": "Kanto",
       "description": "Terraced hillsides descend south from Cerulean City past the quiet Pokémon Day Care. A tiled stairwell descends into the North-South Underground Path, bypassing Saffron City's guarded northern checkpoint.",
       "wild_encounters": [
-        { "species": "pidgey", "minLevel": 13, "maxLevel": 16, "weight": 35 },
-        { "species": "oddish", "minLevel": 13, "maxLevel": 16, "weight": 25 },
-        { "species": "meowth", "minLevel": 12, "maxLevel": 16, "weight": 25 },
-        { "species": "bellsprout", "minLevel": 13, "maxLevel": 16, "weight": 15 }
+        {
+          "species": "pidgey",
+          "minLevel": 13,
+          "maxLevel": 16,
+          "weight": 35
+        },
+        {
+          "species": "oddish",
+          "minLevel": 13,
+          "maxLevel": 16,
+          "weight": 25
+        },
+        {
+          "species": "meowth",
+          "minLevel": 12,
+          "maxLevel": 16,
+          "weight": 25
+        },
+        {
+          "species": "bellsprout",
+          "minLevel": 13,
+          "maxLevel": 16,
+          "weight": 15
+        }
       ],
       "exits": [
-        { "direction": "North", "target": "cerulean_city" },
-        { "direction": "Underground Path", "target": "underground_path_ns" },
+        {
+          "direction": "North",
+          "target": "cerulean_city"
+        },
+        {
+          "direction": "Underground Path",
+          "target": "underground_path_ns"
+        },
         {
           "direction": "Saffron Gate",
           "target": "saffron_gate_north",
@@ -37,8 +63,14 @@
       "region": "Kanto",
       "description": "Cool fluorescent lamps hum overhead along a straight concrete walkway running deep beneath Saffron City. Footsteps echo briskly toward the southern exit.",
       "exits": [
-        { "direction": "North Stairs", "target": "route_5" },
-        { "direction": "South Stairs", "target": "route_6" }
+        {
+          "direction": "North Stairs",
+          "target": "route_5"
+        },
+        {
+          "direction": "South Stairs",
+          "target": "route_6"
+        }
       ]
     },
     "route_6": {
@@ -46,10 +78,30 @@
       "region": "Kanto",
       "description": "Salty harbor wind drifts northward across grassy verges as the road approaches Vermilion City. Young campers trade stories by the roadside fence.",
       "wild_encounters": [
-        { "species": "pidgey", "minLevel": 13, "maxLevel": 16, "weight": 35 },
-        { "species": "meowth", "minLevel": 12, "maxLevel": 16, "weight": 30 },
-        { "species": "oddish", "minLevel": 13, "maxLevel": 16, "weight": 20 },
-        { "species": "mankey", "minLevel": 12, "maxLevel": 16, "weight": 15 }
+        {
+          "species": "pidgey",
+          "minLevel": 13,
+          "maxLevel": 16,
+          "weight": 35
+        },
+        {
+          "species": "meowth",
+          "minLevel": 12,
+          "maxLevel": 16,
+          "weight": 30
+        },
+        {
+          "species": "oddish",
+          "minLevel": 13,
+          "maxLevel": 16,
+          "weight": 20
+        },
+        {
+          "species": "mankey",
+          "minLevel": 12,
+          "maxLevel": 16,
+          "weight": 15
+        }
       ],
       "actions": [
         {
@@ -64,35 +116,68 @@
             "after_text": "Ugh! I hate losing!",
             "prizeMoney": 320,
             "team": [
-              { "species": "rattata", "level": 16 },
-              { "species": "pikachu", "level": 16 }
+              {
+                "species": "rattata",
+                "level": 16
+              },
+              {
+                "species": "pikachu",
+                "level": 16
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "Underground Path", "target": "underground_path_ns" },
-        { "direction": "South", "target": "vermilion_city" }
+        {
+          "direction": "Underground Path",
+          "target": "underground_path_ns"
+        },
+        {
+          "direction": "South",
+          "target": "vermilion_city"
+        }
       ]
     },
     "vermilion_city": {
       "name": "Vermilion City",
       "region": "Vermilion City",
       "pokecenter": true,
-      "pokemart": ["poke-ball", "super-potion", "antidote", "paralyze-heal", "awakening", "ice-heal", "escape-rope"],
+      "pokemart": [
+        "poke-ball",
+        "super-potion",
+        "antidote",
+        "paralyze-heal",
+        "awakening",
+        "ice-heal",
+        "escape-rope"
+      ],
       "description": "The port of exquisite sunsets. Gulls wheel above timber piers while the white hull of the S.S. Anne gleams in the harbor. Across the plaza stand the Pokémon Fan Club and Lt. Surge's fortified Gym, shielded behind a slender sapling.",
       "exits": [
-        { "direction": "North", "target": "route_6" },
-        { "direction": "Fan Club", "target": "vermilion_fan_club" },
-        { "direction": "Harbor", "target": "vermilion_harbor" },
+        {
+          "direction": "North",
+          "target": "route_6"
+        },
+        {
+          "direction": "Fan Club",
+          "target": "vermilion_fan_club"
+        },
+        {
+          "direction": "Harbor",
+          "target": "vermilion_harbor"
+        },
         {
           "direction": "Vermilion Gym (Cut)",
           "target": "vermilion_gym",
           "requires_hm": "cut",
           "blocked_text": "A tough sapling blocks the steps to Vermilion Gym. You need HM01 Cut and the Cascade Badge to clear it."
         },
-        { "direction": "East", "target": "route_11" }
-      ]
+        {
+          "direction": "East",
+          "target": "route_11"
+        }
+      ],
+      "has_water": true
     },
     "vermilion_fan_club": {
       "name": "Pokémon Fan Club",
@@ -116,7 +201,10 @@
                 "give_item": "bike-voucher",
                 "reply": "Oh, how delightful to meet a true enthusiast! Please take this Bike Voucher—redeem it at Miracle Cycle in Cerulean City for a free Bicycle!"
               },
-              { "label": "Politely excuse yourself", "reply": "Come back whenever you have a spare moment!" }
+              {
+                "label": "Politely excuse yourself",
+                "reply": "Come back whenever you have a spare moment!"
+              }
             ]
           }
         },
@@ -128,7 +216,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "vermilion_city" }
+        {
+          "direction": "Outside",
+          "target": "vermilion_city"
+        }
       ]
     },
     "vermilion_harbor": {
@@ -136,7 +227,10 @@
       "region": "Vermilion City",
       "description": "Salt spray mists the wooden jetty where sailors coil thick mooring ropes. A uniformed ticket attendant inspects passengers before the gangplank of the luxury cruise liner S.S. Anne.",
       "exits": [
-        { "direction": "North", "target": "vermilion_city" },
+        {
+          "direction": "North",
+          "target": "vermilion_city"
+        },
         {
           "direction": "Board S.S. Anne",
           "target": "ss_anne_deck",
@@ -150,7 +244,8 @@
           "requires_flag": "kanto_champion",
           "blocked_text": "The Seagallop Ferry to the Sevii Islands departs for Pokémon League Champions. Enter the Hall of Fame first to receive Bill's invitation!"
         }
-      ]
+      ],
+      "has_water": true
     },
     "ss_anne_deck": {
       "name": "S.S. Anne — Promenade & Cabins",
@@ -169,8 +264,14 @@
             "after_text": "You knocked the wind out of my sails!",
             "prizeMoney": 576,
             "team": [
-              { "species": "machop", "level": 17 },
-              { "species": "tentacool", "level": 17 }
+              {
+                "species": "machop",
+                "level": 17
+              },
+              {
+                "species": "tentacool",
+                "level": 17
+              }
             ]
           }
         },
@@ -186,8 +287,14 @@
             "after_text": "Splendid form, young trainer!",
             "prizeMoney": 1260,
             "team": [
-              { "species": "growlithe", "level": 18 },
-              { "species": "growlithe", "level": 18 }
+              {
+                "species": "growlithe",
+                "level": 18
+              },
+              {
+                "species": "growlithe",
+                "level": 18
+              }
             ]
           }
         },
@@ -200,8 +307,14 @@
         }
       ],
       "exits": [
-        { "direction": "Disembark", "target": "vermilion_harbor" },
-        { "direction": "Captain's Hall", "target": "ss_anne_captains_hall" }
+        {
+          "direction": "Disembark",
+          "target": "vermilion_harbor"
+        },
+        {
+          "direction": "Captain's Hall",
+          "target": "ss_anne_captains_hall"
+        }
       ]
     },
     "ss_anne_captains_hall": {
@@ -223,17 +336,34 @@
             "after_text": "Humph! At least you're raising your Pokémon properly. Go see the Captain—I'm off to the next Gym. Smell ya later!",
             "prizeMoney": 700,
             "team": [
-              { "species": "pidgeotto", "level": 19 },
-              { "species": "raticate", "level": 16 },
-              { "species": "kadabra", "level": 18 },
-              { "species": "rival_starter_2", "level": 20 }
+              {
+                "species": "pidgeotto",
+                "level": 19
+              },
+              {
+                "species": "raticate",
+                "level": 16
+              },
+              {
+                "species": "kadabra",
+                "level": 18
+              },
+              {
+                "species": "rival_starter_2",
+                "level": 20
+              }
             ],
-            "win_effects": { "set_flag": "rival_4_defeated" }
+            "win_effects": {
+              "set_flag": "rival_4_defeated"
+            }
           }
         }
       ],
       "exits": [
-        { "direction": "Lower Deck", "target": "ss_anne_deck" },
+        {
+          "direction": "Lower Deck",
+          "target": "ss_anne_deck"
+        },
         {
           "direction": "Captain's Room",
           "target": "ss_anne_captains_room",
@@ -260,7 +390,10 @@
             "choices": [
               {
                 "label": "Keep rubbing until he recovers",
-                "set_flag": ["has_hm01_cut", "ss_anne_departed"],
+                "set_flag": [
+                  "has_hm01_cut",
+                  "ss_anne_departed"
+                ],
                 "give_item": "hm01-cut",
                 "teleport": "vermilion_harbor",
                 "reply": "Whew! Thank you! I'm feeling much better. Take HM01 Cut as my thanks—now I'd better sound the horn! You step back onto Vermilion Pier just as the S.S. Anne blows its whistle and glides out to sea."
@@ -270,7 +403,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "ss_anne_captains_hall" }
+        {
+          "direction": "Outside",
+          "target": "ss_anne_captains_hall"
+        }
       ]
     },
     "vermilion_gym": {
@@ -299,8 +435,14 @@
             "after_text": "Whoa! Surprised me!",
             "prizeMoney": 672,
             "team": [
-              { "species": "pikachu", "level": 21 },
-              { "species": "pikachu", "level": 21 }
+              {
+                "species": "pikachu",
+                "level": 21
+              },
+              {
+                "species": "pikachu",
+                "level": 21
+              }
             ]
           }
         },
@@ -318,9 +460,18 @@
             "after_text": "Whoa! You're the real deal, kid! Fine then—take the Thunder Badge and TM34 Shock Wave!",
             "prizeMoney": 2400,
             "team": [
-              { "species": "voltorb", "level": 21 },
-              { "species": "pikachu", "level": 18 },
-              { "species": "raichu", "level": 24 }
+              {
+                "species": "voltorb",
+                "level": 21
+              },
+              {
+                "species": "pikachu",
+                "level": 18
+              },
+              {
+                "species": "raichu",
+                "level": 24
+              }
             ],
             "win_effects": {
               "set_flag": "surge_defeated",
@@ -331,7 +482,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "vermilion_city" }
+        {
+          "direction": "Outside",
+          "target": "vermilion_city"
+        }
       ]
     },
     "route_11": {
@@ -339,14 +493,38 @@
       "region": "Kanto",
       "description": "A dry coastal road stretching east from Vermilion City. To the north gapes the earthen mouth of Diglett's Cave, while far to the east the road meets the wooden boardwalk of Route 12.",
       "wild_encounters": [
-        { "species": "ekans", "minLevel": 12, "maxLevel": 15, "weight": 30 },
-        { "species": "spearow", "minLevel": 13, "maxLevel": 17, "weight": 30 },
-        { "species": "drowzee", "minLevel": 11, "maxLevel": 15, "weight": 40 }
+        {
+          "species": "ekans",
+          "minLevel": 12,
+          "maxLevel": 15,
+          "weight": 30
+        },
+        {
+          "species": "spearow",
+          "minLevel": 13,
+          "maxLevel": 17,
+          "weight": 30
+        },
+        {
+          "species": "drowzee",
+          "minLevel": 11,
+          "maxLevel": 15,
+          "weight": 40
+        }
       ],
       "exits": [
-        { "direction": "West", "target": "vermilion_city" },
-        { "direction": "Diglett's Cave", "target": "digletts_cave_south" },
-        { "direction": "East", "target": "route_12_snorlax" }
+        {
+          "direction": "West",
+          "target": "vermilion_city"
+        },
+        {
+          "direction": "Diglett's Cave",
+          "target": "digletts_cave_south"
+        },
+        {
+          "direction": "East",
+          "target": "route_12_snorlax"
+        }
       ]
     },
     "digletts_cave_south": {
@@ -354,12 +532,28 @@
       "region": "Diglett's Cave",
       "description": "A long, smooth-walled earthen burrow carved entirely by wild Diglett. Fresh soil tumbles from the ceiling as unseen tunnelers dart beneath your boots.",
       "wild_encounters": [
-        { "species": "diglett", "minLevel": 15, "maxLevel": 22, "weight": 92 },
-        { "species": "dugtrio", "minLevel": 29, "maxLevel": 31, "weight": 8 }
+        {
+          "species": "diglett",
+          "minLevel": 15,
+          "maxLevel": 22,
+          "weight": 92
+        },
+        {
+          "species": "dugtrio",
+          "minLevel": 29,
+          "maxLevel": 31,
+          "weight": 8
+        }
       ],
       "exits": [
-        { "direction": "Exit South", "target": "route_11" },
-        { "direction": "North Tunnel", "target": "digletts_cave_north" }
+        {
+          "direction": "Exit South",
+          "target": "route_11"
+        },
+        {
+          "direction": "North Tunnel",
+          "target": "digletts_cave_north"
+        }
       ]
     },
     "digletts_cave_north": {
@@ -367,12 +561,28 @@
       "region": "Diglett's Cave",
       "description": "Cool woodland daylight pours down a sloped earthen shaft, emerging along the secluded eastern side of Route 2.",
       "wild_encounters": [
-        { "species": "diglett", "minLevel": 15, "maxLevel": 22, "weight": 92 },
-        { "species": "dugtrio", "minLevel": 29, "maxLevel": 31, "weight": 8 }
+        {
+          "species": "diglett",
+          "minLevel": 15,
+          "maxLevel": 22,
+          "weight": 92
+        },
+        {
+          "species": "dugtrio",
+          "minLevel": 29,
+          "maxLevel": 31,
+          "weight": 8
+        }
       ],
       "exits": [
-        { "direction": "South Tunnel", "target": "digletts_cave_south" },
-        { "direction": "Exit to Route 2", "target": "route_2_east" }
+        {
+          "direction": "South Tunnel",
+          "target": "digletts_cave_south"
+        },
+        {
+          "direction": "Exit to Route 2",
+          "target": "route_2_east"
+        }
       ]
     },
     "route_2_east": {
@@ -402,8 +612,14 @@
         }
       ],
       "exits": [
-        { "direction": "Diglett's Cave", "target": "digletts_cave_north" },
-        { "direction": "West", "target": "route_2_south" }
+        {
+          "direction": "Diglett's Cave",
+          "target": "digletts_cave_north"
+        },
+        {
+          "direction": "West",
+          "target": "route_2_south"
+        }
       ]
     },
     "route_9": {
@@ -411,10 +627,30 @@
       "region": "Kanto",
       "description": "A rugged canyon road climbing east from Cerulean City past jagged boulders and switchback ledges. Hikers and Picnickers test travelers bound for Rock Tunnel.",
       "wild_encounters": [
-        { "species": "rattata", "minLevel": 14, "maxLevel": 17, "weight": 30 },
-        { "species": "spearow", "minLevel": 13, "maxLevel": 17, "weight": 35 },
-        { "species": "ekans", "minLevel": 11, "maxLevel": 17, "weight": 20 },
-        { "species": "voltorb", "minLevel": 14, "maxLevel": 17, "weight": 15 }
+        {
+          "species": "rattata",
+          "minLevel": 14,
+          "maxLevel": 17,
+          "weight": 30
+        },
+        {
+          "species": "spearow",
+          "minLevel": 13,
+          "maxLevel": 17,
+          "weight": 35
+        },
+        {
+          "species": "ekans",
+          "minLevel": 11,
+          "maxLevel": 17,
+          "weight": 20
+        },
+        {
+          "species": "voltorb",
+          "minLevel": 14,
+          "maxLevel": 17,
+          "weight": 15
+        }
       ],
       "actions": [
         {
@@ -429,15 +665,27 @@
             "after_text": "Keep walking, eh! You've got guts!",
             "prizeMoney": 720,
             "team": [
-              { "species": "machop", "level": 20 },
-              { "species": "onix", "level": 20 }
+              {
+                "species": "machop",
+                "level": 20
+              },
+              {
+                "species": "onix",
+                "level": 20
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "West", "target": "cerulean_city" },
-        { "direction": "East", "target": "route_10_north" }
+        {
+          "direction": "West",
+          "target": "cerulean_city"
+        },
+        {
+          "direction": "East",
+          "target": "route_10_north"
+        }
       ]
     },
     "route_10_north": {
@@ -446,24 +694,66 @@
       "pokecenter": true,
       "description": "A windswept mountain ledge overlooking a rushing river beside the Kanto Power Plant. A welcome Pokémon Center stands right beside the dark, cavernous entrance to Rock Tunnel.",
       "wild_encounters": [
-        { "species": "voltorb", "minLevel": 14, "maxLevel": 17, "weight": 40 },
-        { "species": "spearow", "minLevel": 13, "maxLevel": 17, "weight": 35 },
-        { "species": "ekans", "minLevel": 11, "maxLevel": 17, "weight": 25 }
+        {
+          "species": "voltorb",
+          "minLevel": 14,
+          "maxLevel": 17,
+          "weight": 40
+        },
+        {
+          "species": "spearow",
+          "minLevel": 13,
+          "maxLevel": 17,
+          "weight": 35
+        },
+        {
+          "species": "ekans",
+          "minLevel": 11,
+          "maxLevel": 17,
+          "weight": 25
+        }
       ],
       "exits": [
-        { "direction": "West", "target": "route_9" },
-        { "direction": "Enter Rock Tunnel", "target": "rock_tunnel_1f" }
-      ]
+        {
+          "direction": "West",
+          "target": "route_9"
+        },
+        {
+          "direction": "Enter Rock Tunnel",
+          "target": "rock_tunnel_1f"
+        }
+      ],
+      "has_water": true
     },
     "rock_tunnel_1f": {
       "name": "Rock Tunnel — 1F",
       "region": "Rock Tunnel",
       "description": "Near-total darkness swallows the narrow granite passages. Without HM05 Flash, only faint outlines of boulders and the rustle of wild Machop and Zubat guide your steps.",
       "wild_encounters": [
-        { "species": "zubat", "minLevel": 15, "maxLevel": 17, "weight": 35 },
-        { "species": "geodude", "minLevel": 15, "maxLevel": 17, "weight": 30 },
-        { "species": "machop", "minLevel": 15, "maxLevel": 17, "weight": 20 },
-        { "species": "onix", "minLevel": 13, "maxLevel": 17, "weight": 15 }
+        {
+          "species": "zubat",
+          "minLevel": 15,
+          "maxLevel": 17,
+          "weight": 35
+        },
+        {
+          "species": "geodude",
+          "minLevel": 15,
+          "maxLevel": 17,
+          "weight": 30
+        },
+        {
+          "species": "machop",
+          "minLevel": 15,
+          "maxLevel": 17,
+          "weight": 20
+        },
+        {
+          "species": "onix",
+          "minLevel": 13,
+          "maxLevel": 17,
+          "weight": 15
+        }
       ],
       "actions": [
         {
@@ -488,15 +778,27 @@
             "after_text": "Whoa! Your team is tougher than my Cubone!",
             "prizeMoney": 1104,
             "team": [
-              { "species": "cubone", "level": 23 },
-              { "species": "slowpoke", "level": 23 }
+              {
+                "species": "cubone",
+                "level": 23
+              },
+              {
+                "species": "slowpoke",
+                "level": 23
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "Exit North", "target": "route_10_north" },
-        { "direction": "Ladder Down (B1F)", "target": "rock_tunnel_b1f" }
+        {
+          "direction": "Exit North",
+          "target": "route_10_north"
+        },
+        {
+          "direction": "Ladder Down (B1F)",
+          "target": "rock_tunnel_b1f"
+        }
       ]
     },
     "rock_tunnel_b1f": {
@@ -504,10 +806,30 @@
       "region": "Rock Tunnel",
       "description": "Cold subterranean drafts sweep through lower basalt chambers. Faint echoes of distant bells drift in from the southern exit toward Lavender Town.",
       "wild_encounters": [
-        { "species": "zubat", "minLevel": 15, "maxLevel": 17, "weight": 35 },
-        { "species": "geodude", "minLevel": 15, "maxLevel": 17, "weight": 30 },
-        { "species": "machop", "minLevel": 15, "maxLevel": 17, "weight": 20 },
-        { "species": "onix", "minLevel": 15, "maxLevel": 17, "weight": 15 }
+        {
+          "species": "zubat",
+          "minLevel": 15,
+          "maxLevel": 17,
+          "weight": 35
+        },
+        {
+          "species": "geodude",
+          "minLevel": 15,
+          "maxLevel": 17,
+          "weight": 30
+        },
+        {
+          "species": "machop",
+          "minLevel": 15,
+          "maxLevel": 17,
+          "weight": 20
+        },
+        {
+          "species": "onix",
+          "minLevel": 15,
+          "maxLevel": 17,
+          "weight": 15
+        }
       ],
       "actions": [
         {
@@ -522,16 +844,31 @@
             "after_text": "Whew! You're almost out to Lavender Town!",
             "prizeMoney": 756,
             "team": [
-              { "species": "geodude", "level": 21 },
-              { "species": "geodude", "level": 21 },
-              { "species": "graveler", "level": 21 }
+              {
+                "species": "geodude",
+                "level": 21
+              },
+              {
+                "species": "geodude",
+                "level": 21
+              },
+              {
+                "species": "graveler",
+                "level": 21
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "Ladder Up (1F)", "target": "rock_tunnel_1f" },
-        { "direction": "Exit South", "target": "route_10_south" }
+        {
+          "direction": "Ladder Up (1F)",
+          "target": "rock_tunnel_1f"
+        },
+        {
+          "direction": "Exit South",
+          "target": "route_10_south"
+        }
       ]
     },
     "route_10_south": {
@@ -539,15 +876,30 @@
       "region": "Route 10",
       "description": "You emerge from Rock Tunnel into cool twilight air. Just ahead, the pale purple rooftops and towering spire of Lavender Town rise in solemn silence.",
       "exits": [
-        { "direction": "Rock Tunnel", "target": "rock_tunnel_b1f" },
-        { "direction": "South", "target": "lavender_town" }
+        {
+          "direction": "Rock Tunnel",
+          "target": "rock_tunnel_b1f"
+        },
+        {
+          "direction": "South",
+          "target": "lavender_town"
+        }
       ]
     },
     "lavender_town": {
       "name": "Lavender Town",
       "region": "Lavender Town",
       "pokecenter": true,
-      "pokemart": ["great-ball", "super-potion", "revive", "escape-rope", "antidote", "paralyze-heal", "burn-heal", "awakening"],
+      "pokemart": [
+        "great-ball",
+        "super-potion",
+        "revive",
+        "escape-rope",
+        "antidote",
+        "paralyze-heal",
+        "burn-heal",
+        "awakening"
+      ],
       "description": "The noble purple town. A melancholy stillness hangs over quiet stone lanes shadowed by the seven-story Pokémon Tower. Locals whisper that Team Rocket marched into the tower and abducted gentle Mr. Fuji.",
       "actions": [
         {
@@ -558,10 +910,22 @@
         }
       ],
       "exits": [
-        { "direction": "North", "target": "route_10_south" },
-        { "direction": "Pokémon Tower", "target": "pokemon_tower_1f" },
-        { "direction": "West", "target": "route_8" },
-        { "direction": "South", "target": "route_12_north" }
+        {
+          "direction": "North",
+          "target": "route_10_south"
+        },
+        {
+          "direction": "Pokémon Tower",
+          "target": "pokemon_tower_1f"
+        },
+        {
+          "direction": "West",
+          "target": "route_8"
+        },
+        {
+          "direction": "South",
+          "target": "route_12_north"
+        }
       ]
     },
     "pokemon_tower_1f": {
@@ -576,7 +940,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "lavender_town" },
+        {
+          "direction": "Outside",
+          "target": "lavender_town"
+        },
         {
           "direction": "Stairs to 2F",
           "target": "pokemon_tower_2f",
@@ -590,14 +957,40 @@
       "region": "Kanto",
       "description": "A brisk westbound road bordered by white picket fences and tall grass where Vulpix and Growlithe dart between wildflowers. An Underground Path stairwell offers passage beneath Saffron City.",
       "wild_encounters": [
-        { "species": "pidgey", "minLevel": 18, "maxLevel": 20, "weight": 30 },
-        { "species": "meowth", "minLevel": 18, "maxLevel": 20, "weight": 25 },
-        { "species": "vulpix", "minLevel": 15, "maxLevel": 18, "weight": 25 },
-        { "species": "growlithe", "minLevel": 15, "maxLevel": 18, "weight": 20 }
+        {
+          "species": "pidgey",
+          "minLevel": 18,
+          "maxLevel": 20,
+          "weight": 30
+        },
+        {
+          "species": "meowth",
+          "minLevel": 18,
+          "maxLevel": 20,
+          "weight": 25
+        },
+        {
+          "species": "vulpix",
+          "minLevel": 15,
+          "maxLevel": 18,
+          "weight": 25
+        },
+        {
+          "species": "growlithe",
+          "minLevel": 15,
+          "maxLevel": 18,
+          "weight": 20
+        }
       ],
       "exits": [
-        { "direction": "East", "target": "lavender_town" },
-        { "direction": "Underground Path", "target": "underground_path_ew" },
+        {
+          "direction": "East",
+          "target": "lavender_town"
+        },
+        {
+          "direction": "Underground Path",
+          "target": "underground_path_ew"
+        },
         {
           "direction": "Saffron Gate",
           "target": "saffron_gate_east",
@@ -611,8 +1004,14 @@
       "region": "Kanto",
       "description": "A long subterranean corridor humming softly beneath the skyscrapers of Saffron City, linking Route 8 directly to Route 7.",
       "exits": [
-        { "direction": "East Stairs", "target": "route_8" },
-        { "direction": "West Stairs", "target": "route_7" }
+        {
+          "direction": "East Stairs",
+          "target": "route_8"
+        },
+        {
+          "direction": "West Stairs",
+          "target": "route_7"
+        }
       ]
     },
     "route_7": {
@@ -620,14 +1019,40 @@
       "region": "Kanto",
       "description": "A compact patch of urban greenery sandwiched between Saffron City's western gate and the vibrant avenues of Celadon City.",
       "wild_encounters": [
-        { "species": "pidgey", "minLevel": 19, "maxLevel": 22, "weight": 35 },
-        { "species": "meowth", "minLevel": 17, "maxLevel": 20, "weight": 25 },
-        { "species": "vulpix", "minLevel": 18, "maxLevel": 20, "weight": 20 },
-        { "species": "growlithe", "minLevel": 18, "maxLevel": 20, "weight": 20 }
+        {
+          "species": "pidgey",
+          "minLevel": 19,
+          "maxLevel": 22,
+          "weight": 35
+        },
+        {
+          "species": "meowth",
+          "minLevel": 17,
+          "maxLevel": 20,
+          "weight": 25
+        },
+        {
+          "species": "vulpix",
+          "minLevel": 18,
+          "maxLevel": 20,
+          "weight": 20
+        },
+        {
+          "species": "growlithe",
+          "minLevel": 18,
+          "maxLevel": 20,
+          "weight": 20
+        }
       ],
       "exits": [
-        { "direction": "Underground Path", "target": "underground_path_ew" },
-        { "direction": "West", "target": "celadon_city" },
+        {
+          "direction": "Underground Path",
+          "target": "underground_path_ew"
+        },
+        {
+          "direction": "West",
+          "target": "celadon_city"
+        },
         {
           "direction": "Saffron Gate",
           "target": "saffron_gate_west",
@@ -642,17 +1067,32 @@
       "pokecenter": true,
       "description": "The city of rainbow dreams. Towering glass storefronts of the Celadon Department Store catch the afternoon sun, while neon lights flicker over the Rocket Game Corner. South of the boulevard, Erika's fragrant Gym hides behind trimmed saplings.",
       "exits": [
-        { "direction": "East", "target": "route_7" },
-        { "direction": "Dept. Store", "target": "celadon_dept_store" },
-        { "direction": "Condominiums", "target": "celadon_condos" },
-        { "direction": "Game Corner", "target": "celadon_game_corner" },
+        {
+          "direction": "East",
+          "target": "route_7"
+        },
+        {
+          "direction": "Dept. Store",
+          "target": "celadon_dept_store"
+        },
+        {
+          "direction": "Condominiums",
+          "target": "celadon_condos"
+        },
+        {
+          "direction": "Game Corner",
+          "target": "celadon_game_corner"
+        },
         {
           "direction": "Celadon Gym (Cut)",
           "target": "celadon_gym",
           "requires_hm": "cut",
           "blocked_text": "A neatly trimmed sapling blocks the garden path to Celadon Gym. Use HM01 Cut to clear it."
         },
-        { "direction": "West", "target": "route_16" }
+        {
+          "direction": "West",
+          "target": "route_16"
+        }
       ]
     },
     "celadon_dept_store": {
@@ -672,7 +1112,10 @@
       ],
       "description": "Five bustling floors of Kanto's finest trainer gear—from Great Balls and Hyper Potions to genuine Evolution Stones and refreshing rooftop vending machines.",
       "exits": [
-        { "direction": "Outside", "target": "celadon_city" }
+        {
+          "direction": "Outside",
+          "target": "celadon_city"
+        }
       ]
     },
     "celadon_condos": {
@@ -707,12 +1150,18 @@
           "requires_flag_missing": "eevee_taken",
           "hide_when_unavailable": true,
           "set_flag": "eevee_taken",
-          "give_pokemon": { "species": "eevee", "level": 25 },
+          "give_pokemon": {
+            "species": "eevee",
+            "level": 25
+          },
           "log": "On a sunlit rooftop table rests an unattended Poké Ball with a note: 'Please raise this rare Eevee well!' Eevee (Lv. 25) joins you!"
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "celadon_city" }
+        {
+          "direction": "Outside",
+          "target": "celadon_city"
+        }
       ]
     },
     "celadon_gym": {
@@ -732,9 +1181,18 @@
             "after_text": "Oh, how fierce!",
             "prizeMoney": 1540,
             "team": [
-              { "species": "oddish", "level": 21 },
-              { "species": "bellsprout", "level": 21 },
-              { "species": "gloom", "level": 21 }
+              {
+                "species": "oddish",
+                "level": 21
+              },
+              {
+                "species": "bellsprout",
+                "level": 21
+              },
+              {
+                "species": "gloom",
+                "level": 21
+              }
             ]
           }
         },
@@ -750,9 +1208,18 @@
             "after_text": "Oh! I concede defeat. You are remarkably strong—I must confer on you the Rainbow Badge and TM19 Giga Drain.",
             "prizeMoney": 2900,
             "team": [
-              { "species": "victreebel", "level": 29 },
-              { "species": "tangela", "level": 24 },
-              { "species": "vileplume", "level": 29 }
+              {
+                "species": "victreebel",
+                "level": 29
+              },
+              {
+                "species": "tangela",
+                "level": 24
+              },
+              {
+                "species": "vileplume",
+                "level": 29
+              }
             ],
             "win_effects": {
               "set_flag": "erika_defeated",
@@ -763,7 +1230,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "celadon_city" }
+        {
+          "direction": "Outside",
+          "target": "celadon_city"
+        }
       ]
     },
     "celadon_game_corner": {
@@ -785,10 +1255,18 @@
             "after_text": "Dang! Our secret base is blown!",
             "prizeMoney": 640,
             "team": [
-              { "species": "raticate", "level": 20 },
-              { "species": "zubat", "level": 20 }
+              {
+                "species": "raticate",
+                "level": 20
+              },
+              {
+                "species": "zubat",
+                "level": 20
+              }
             ],
-            "win_effects": { "set_flag": "game_corner_grunt_defeated" }
+            "win_effects": {
+              "set_flag": "game_corner_grunt_defeated"
+            }
           }
         },
         {
@@ -803,7 +1281,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "celadon_city" },
+        {
+          "direction": "Outside",
+          "target": "celadon_city"
+        },
         {
           "direction": "Secret Stairs (B1F)",
           "target": "rocket_hideout_b1f",
@@ -829,15 +1310,27 @@
             "after_text": "Oww! Beaten by a kid!",
             "prizeMoney": 672,
             "team": [
-              { "species": "raticate", "level": 21 },
-              { "species": "raticate", "level": 21 }
+              {
+                "species": "raticate",
+                "level": 21
+              },
+              {
+                "species": "raticate",
+                "level": 21
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "Stairs Up (Game Corner)", "target": "celadon_game_corner" },
-        { "direction": "Stairs Down (B2F)", "target": "rocket_hideout_b2f" },
+        {
+          "direction": "Stairs Up (Game Corner)",
+          "target": "celadon_game_corner"
+        },
+        {
+          "direction": "Stairs Down (B2F)",
+          "target": "rocket_hideout_b2f"
+        },
         {
           "direction": "Elevator to B4F",
           "target": "rocket_hideout_b4f",
@@ -863,17 +1356,35 @@
             "after_text": "I surrender! Take the stairs down!",
             "prizeMoney": 544,
             "team": [
-              { "species": "zubat", "level": 17 },
-              { "species": "koffing", "level": 17 },
-              { "species": "grimer", "level": 17 },
-              { "species": "raticate", "level": 17 }
+              {
+                "species": "zubat",
+                "level": 17
+              },
+              {
+                "species": "koffing",
+                "level": 17
+              },
+              {
+                "species": "grimer",
+                "level": 17
+              },
+              {
+                "species": "raticate",
+                "level": 17
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "Stairs Up (B1F)", "target": "rocket_hideout_b1f" },
-        { "direction": "Stairs Down (B3F)", "target": "rocket_hideout_b3f" }
+        {
+          "direction": "Stairs Up (B1F)",
+          "target": "rocket_hideout_b1f"
+        },
+        {
+          "direction": "Stairs Down (B3F)",
+          "target": "rocket_hideout_b3f"
+        }
       ]
     },
     "rocket_hideout_b3f": {
@@ -895,8 +1406,14 @@
             "after_text": "Oh no! I dropped the Lift Key!",
             "prizeMoney": 672,
             "team": [
-              { "species": "koffing", "level": 21 },
-              { "species": "zubat", "level": 21 }
+              {
+                "species": "koffing",
+                "level": 21
+              },
+              {
+                "species": "zubat",
+                "level": 21
+              }
             ],
             "win_effects": {
               "set_flag": "has_lift_key",
@@ -906,7 +1423,10 @@
         }
       ],
       "exits": [
-        { "direction": "Stairs Up (B2F)", "target": "rocket_hideout_b2f" }
+        {
+          "direction": "Stairs Up (B2F)",
+          "target": "rocket_hideout_b2f"
+        }
       ]
     },
     "rocket_hideout_b4f": {
@@ -928,9 +1448,18 @@
             "after_text": "What?! This cannot be! I see that you raise Pokémon with utmost care. A child like you would never understand what I hope to achieve. I shall step aside this time—we shall meet again!",
             "prizeMoney": 2900,
             "team": [
-              { "species": "onix", "level": 25 },
-              { "species": "rhyhorn", "level": 24 },
-              { "species": "kangaskhan", "level": 29 }
+              {
+                "species": "onix",
+                "level": 25
+              },
+              {
+                "species": "rhyhorn",
+                "level": 24
+              },
+              {
+                "species": "kangaskhan",
+                "level": 29
+              }
             ],
             "win_effects": {
               "set_flag": "giovanni_1_defeated",
@@ -941,7 +1470,10 @@
         }
       ],
       "exits": [
-        { "direction": "Elevator to B1F", "target": "rocket_hideout_b1f" }
+        {
+          "direction": "Elevator to B1F",
+          "target": "rocket_hideout_b1f"
+        }
       ]
     }
   }

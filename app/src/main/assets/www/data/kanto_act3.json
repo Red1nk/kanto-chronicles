@@ -8,8 +8,18 @@
       "region": "Lavender Town",
       "description": "Candlelight flickers against pale stone pillars as mist drifts down the stairwell. Ahead stands Blue, staring thoughtfully at the memorial plaques before turning with a sharp grin.",
       "wild_encounters": [
-        { "species": "gastly", "minLevel": 18, "maxLevel": 24, "weight": 85 },
-        { "species": "cubone", "minLevel": 20, "maxLevel": 22, "weight": 15 }
+        {
+          "species": "gastly",
+          "minLevel": 18,
+          "maxLevel": 24,
+          "weight": 85
+        },
+        {
+          "species": "cubone",
+          "minLevel": 20,
+          "maxLevel": 22,
+          "weight": 15
+        }
       ],
       "actions": [
         {
@@ -26,18 +36,38 @@
             "after_text": "What?! You've gotten seriously tough! Catch ya later—I've got a Pokédex to fill!",
             "prizeMoney": 875,
             "team": [
-              { "species": "pidgeotto", "level": 25 },
-              { "species": "gyarados", "level": 23 },
-              { "species": "growlithe", "level": 22 },
-              { "species": "kadabra", "level": 20 },
-              { "species": "rival_starter_2", "level": 25 }
+              {
+                "species": "pidgeotto",
+                "level": 25
+              },
+              {
+                "species": "gyarados",
+                "level": 23
+              },
+              {
+                "species": "growlithe",
+                "level": 22
+              },
+              {
+                "species": "kadabra",
+                "level": 20
+              },
+              {
+                "species": "rival_starter_2",
+                "level": 25
+              }
             ],
-            "win_effects": { "set_flag": "rival_5_defeated" }
+            "win_effects": {
+              "set_flag": "rival_5_defeated"
+            }
           }
         }
       ],
       "exits": [
-        { "direction": "Stairs to 1F", "target": "pokemon_tower_1f" },
+        {
+          "direction": "Stairs to 1F",
+          "target": "pokemon_tower_1f"
+        },
         {
           "direction": "Stairs to 5F",
           "target": "pokemon_tower_5f",
@@ -54,13 +84,34 @@
       "rest_log": "A gentle warmth washes over your team inside the warded sanctuary. All HP, PP, and status conditions are restored!",
       "description": "A serene warded circle glows softly on the stone floor, radiating warmth that dispels the tower's chill. Channelers chant quietly in the corners while Haunter drift through the gloom.",
       "wild_encounters": [
-        { "species": "gastly", "minLevel": 20, "maxLevel": 24, "weight": 65 },
-        { "species": "haunter", "minLevel": 23, "maxLevel": 25, "weight": 20 },
-        { "species": "cubone", "minLevel": 22, "maxLevel": 24, "weight": 15 }
+        {
+          "species": "gastly",
+          "minLevel": 20,
+          "maxLevel": 24,
+          "weight": 65
+        },
+        {
+          "species": "haunter",
+          "minLevel": 23,
+          "maxLevel": 25,
+          "weight": 20
+        },
+        {
+          "species": "cubone",
+          "minLevel": 22,
+          "maxLevel": 24,
+          "weight": 15
+        }
       ],
       "exits": [
-        { "direction": "Stairs to 2F", "target": "pokemon_tower_2f" },
-        { "direction": "Stairs to 6F", "target": "pokemon_tower_6f" }
+        {
+          "direction": "Stairs to 2F",
+          "target": "pokemon_tower_2f"
+        },
+        {
+          "direction": "Stairs to 6F",
+          "target": "pokemon_tower_6f"
+        }
       ]
     },
     "pokemon_tower_6f": {
@@ -68,9 +119,24 @@
       "region": "Lavender Town",
       "description": "A mournful wail echoes before the final staircase. Through the lens of your Silph Scope, the towering phantom resolves into the grieving spirit of a mother Marowak.",
       "wild_encounters": [
-        { "species": "gastly", "minLevel": 21, "maxLevel": 24, "weight": 65 },
-        { "species": "haunter", "minLevel": 24, "maxLevel": 26, "weight": 25 },
-        { "species": "cubone", "minLevel": 22, "maxLevel": 24, "weight": 10 }
+        {
+          "species": "gastly",
+          "minLevel": 21,
+          "maxLevel": 24,
+          "weight": 65
+        },
+        {
+          "species": "haunter",
+          "minLevel": 24,
+          "maxLevel": 26,
+          "weight": 25
+        },
+        {
+          "species": "cubone",
+          "minLevel": 22,
+          "maxLevel": 24,
+          "weight": 10
+        }
       ],
       "actions": [
         {
@@ -88,7 +154,12 @@
             "after_text": "The mother's restless soul finally finds peace and fades gently into golden light.",
             "prizeMoney": 0,
             "uncatchable": true,
-            "team": [{ "species": "marowak", "level": 30 }],
+            "team": [
+              {
+                "species": "marowak",
+                "level": 30
+              }
+            ],
             "win_effects": {
               "set_flag": "marowak_calmed",
               "log": "The ghostly barrier lifts! The staircase to the 7th floor is now clear."
@@ -97,7 +168,10 @@
         }
       ],
       "exits": [
-        { "direction": "Stairs to 5F", "target": "pokemon_tower_5f" },
+        {
+          "direction": "Stairs to 5F",
+          "target": "pokemon_tower_5f"
+        },
         {
           "direction": "Stairs to 7F",
           "target": "pokemon_tower_7f",
@@ -125,12 +199,26 @@
             "after_text": "Tch! Forget this haunted tower! Retreat!",
             "prizeMoney": 1440,
             "team": [
-              { "species": "zubat", "level": 25 },
-              { "species": "golbat", "level": 25 },
-              { "species": "koffing", "level": 26 },
-              { "species": "drowzee", "level": 26 }
+              {
+                "species": "zubat",
+                "level": 25
+              },
+              {
+                "species": "golbat",
+                "level": 25
+              },
+              {
+                "species": "koffing",
+                "level": 26
+              },
+              {
+                "species": "drowzee",
+                "level": 26
+              }
             ],
-            "win_effects": { "set_flag": "tower_rockets_cleared" }
+            "win_effects": {
+              "set_flag": "tower_rockets_cleared"
+            }
           }
         },
         {
@@ -157,7 +245,10 @@
         }
       ],
       "exits": [
-        { "direction": "Stairs to 6F", "target": "pokemon_tower_6f" }
+        {
+          "direction": "Stairs to 6F",
+          "target": "pokemon_tower_6f"
+        }
       ]
     },
     "saffron_gate_north": {
@@ -174,8 +265,14 @@
         }
       ],
       "exits": [
-        { "direction": "North", "target": "route_5" },
-        { "direction": "South", "target": "saffron_city" }
+        {
+          "direction": "North",
+          "target": "route_5"
+        },
+        {
+          "direction": "South",
+          "target": "saffron_city"
+        }
       ]
     },
     "saffron_gate_east": {
@@ -192,8 +289,14 @@
         }
       ],
       "exits": [
-        { "direction": "East", "target": "route_8" },
-        { "direction": "West", "target": "saffron_city" }
+        {
+          "direction": "East",
+          "target": "route_8"
+        },
+        {
+          "direction": "West",
+          "target": "saffron_city"
+        }
       ]
     },
     "saffron_gate_west": {
@@ -210,22 +313,50 @@
         }
       ],
       "exits": [
-        { "direction": "West", "target": "route_7" },
-        { "direction": "East", "target": "saffron_city" }
+        {
+          "direction": "West",
+          "target": "route_7"
+        },
+        {
+          "direction": "East",
+          "target": "saffron_city"
+        }
       ]
     },
     "saffron_city": {
       "name": "Saffron City",
       "region": "Saffron City",
       "pokecenter": true,
-      "pokemart": ["great-ball", "hyper-potion", "max-potion", "full-heal", "revive", "escape-rope"],
+      "pokemart": [
+        "great-ball",
+        "hyper-potion",
+        "max-potion",
+        "full-heal",
+        "revive",
+        "escape-rope"
+      ],
       "description": "Kanto's shining golden metropolis. At its center looms the eleven-story Silph Co. headquarters—currently occupied by Team Rocket. To the northeast stand the Fighting Dojo and Sabrina's Psychic Gym.",
       "exits": [
-        { "direction": "North Gate", "target": "saffron_gate_north" },
-        { "direction": "East Gate", "target": "saffron_gate_east" },
-        { "direction": "West Gate", "target": "saffron_gate_west" },
-        { "direction": "Fighting Dojo", "target": "fighting_dojo" },
-        { "direction": "Silph Co.", "target": "silph_co_1f" },
+        {
+          "direction": "North Gate",
+          "target": "saffron_gate_north"
+        },
+        {
+          "direction": "East Gate",
+          "target": "saffron_gate_east"
+        },
+        {
+          "direction": "West Gate",
+          "target": "saffron_gate_west"
+        },
+        {
+          "direction": "Fighting Dojo",
+          "target": "fighting_dojo"
+        },
+        {
+          "direction": "Silph Co.",
+          "target": "silph_co_1f"
+        },
         {
           "direction": "Saffron Gym",
           "target": "saffron_gym",
@@ -253,10 +384,18 @@
             "after_text": "Hwa! Arrgh! Beaten! As promised, choose either Hitmonlee or Hitmonchan!",
             "prizeMoney": 1184,
             "team": [
-              { "species": "hitmonlee", "level": 37 },
-              { "species": "hitmonchan", "level": 37 }
+              {
+                "species": "hitmonlee",
+                "level": 37
+              },
+              {
+                "species": "hitmonchan",
+                "level": 37
+              }
             ],
-            "win_effects": { "set_flag": "dojo_master_defeated" }
+            "win_effects": {
+              "set_flag": "dojo_master_defeated"
+            }
           }
         },
         {
@@ -274,13 +413,19 @@
               {
                 "label": "Choose Hitmonlee (Lv. 25)",
                 "set_flag": "dojo_pokemon_taken",
-                "give_pokemon": { "species": "hitmonlee", "level": 25 },
+                "give_pokemon": {
+                  "species": "hitmonlee",
+                  "level": 25
+                },
                 "reply": "Train Hitmonlee well—its legs strike like thunder!"
               },
               {
                 "label": "Choose Hitmonchan (Lv. 25)",
                 "set_flag": "dojo_pokemon_taken",
-                "give_pokemon": { "species": "hitmonchan", "level": 25 },
+                "give_pokemon": {
+                  "species": "hitmonchan",
+                  "level": 25
+                },
                 "reply": "Train Hitmonchan well—its fists move faster than the eye!"
               }
             ]
@@ -288,7 +433,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "saffron_city" }
+        {
+          "direction": "Outside",
+          "target": "saffron_city"
+        }
       ]
     },
     "silph_co_1f": {
@@ -296,9 +444,18 @@
       "region": "Saffron City",
       "description": "The marble atrium of Kanto's premier technology giant lies eerily deserted. Security shutters seal the upper boardroom, and warp pads hum along the office corridors.",
       "exits": [
-        { "direction": "Outside", "target": "saffron_city" },
-        { "direction": "Elevator to 5F", "target": "silph_co_5f" },
-        { "direction": "Elevator to 7F", "target": "silph_co_7f" },
+        {
+          "direction": "Outside",
+          "target": "saffron_city"
+        },
+        {
+          "direction": "Elevator to 5F",
+          "target": "silph_co_5f"
+        },
+        {
+          "direction": "Elevator to 7F",
+          "target": "silph_co_7f"
+        },
         {
           "direction": "Boardroom Warp (11F)",
           "target": "silph_co_11f",
@@ -327,8 +484,14 @@
             "after_text": "No! The security doors are wide open now!",
             "prizeMoney": 1056,
             "team": [
-              { "species": "arbok", "level": 33 },
-              { "species": "hypno", "level": 33 }
+              {
+                "species": "arbok",
+                "level": 33
+              },
+              {
+                "species": "hypno",
+                "level": 33
+              }
             ],
             "win_effects": {
               "set_flag": "has_card_key",
@@ -339,8 +502,14 @@
         }
       ],
       "exits": [
-        { "direction": "Elevator to 1F", "target": "silph_co_1f" },
-        { "direction": "Stairs to 7F", "target": "silph_co_7f" }
+        {
+          "direction": "Elevator to 1F",
+          "target": "silph_co_1f"
+        },
+        {
+          "direction": "Stairs to 7F",
+          "target": "silph_co_7f"
+        }
       ]
     },
     "silph_co_7f": {
@@ -363,13 +532,30 @@
             "after_text": "Oh man! You're ready for Giovanni alright. I'm heading for the Pokémon League—smell ya later!",
             "prizeMoney": 1400,
             "team": [
-              { "species": "pidgeot", "level": 37 },
-              { "species": "gyarados", "level": 38 },
-              { "species": "growlithe", "level": 35 },
-              { "species": "alakazam", "level": 35 },
-              { "species": "rival_starter_3", "level": 40 }
+              {
+                "species": "pidgeot",
+                "level": 37
+              },
+              {
+                "species": "gyarados",
+                "level": 38
+              },
+              {
+                "species": "growlithe",
+                "level": 35
+              },
+              {
+                "species": "alakazam",
+                "level": 35
+              },
+              {
+                "species": "rival_starter_3",
+                "level": 40
+              }
             ],
-            "win_effects": { "set_flag": "rival_6_defeated" }
+            "win_effects": {
+              "set_flag": "rival_6_defeated"
+            }
           }
         },
         {
@@ -380,14 +566,23 @@
           "requires_flag_missing": "lapras_received",
           "hide_when_unavailable": true,
           "set_flag": "lapras_received",
-          "give_pokemon": { "species": "lapras", "level": 25 },
+          "give_pokemon": {
+            "species": "lapras",
+            "level": 25
+          },
           "heal_party": true,
           "log": "Silph Employee: 'Please take this rare Lapras—it's a wonderful swimmer and safe in your hands! Let me heal your team before you face Giovanni on 11F.'"
         }
       ],
       "exits": [
-        { "direction": "Elevator to 1F", "target": "silph_co_1f" },
-        { "direction": "Stairs to 5F", "target": "silph_co_5f" },
+        {
+          "direction": "Elevator to 1F",
+          "target": "silph_co_1f"
+        },
+        {
+          "direction": "Stairs to 5F",
+          "target": "silph_co_5f"
+        },
         {
           "direction": "Warp to 11F",
           "target": "silph_co_11f",
@@ -415,10 +610,22 @@
             "after_text": "Blast it all! Our takeover of Silph Co. is ruined! Team Rocket will withdraw for now—but we will never fall!",
             "prizeMoney": 4100,
             "team": [
-              { "species": "nidorino", "level": 37 },
-              { "species": "kangaskhan", "level": 35 },
-              { "species": "rhyhorn", "level": 37 },
-              { "species": "nidoqueen", "level": 41 }
+              {
+                "species": "nidorino",
+                "level": 37
+              },
+              {
+                "species": "kangaskhan",
+                "level": 35
+              },
+              {
+                "species": "rhyhorn",
+                "level": 37
+              },
+              {
+                "species": "nidoqueen",
+                "level": 41
+              }
             ],
             "win_effects": {
               "set_flag": "silph_co_liberated",
@@ -439,8 +646,14 @@
         }
       ],
       "exits": [
-        { "direction": "Warp to 7F", "target": "silph_co_7f" },
-        { "direction": "Elevator to 1F", "target": "silph_co_1f" }
+        {
+          "direction": "Warp to 7F",
+          "target": "silph_co_7f"
+        },
+        {
+          "direction": "Elevator to 1F",
+          "target": "silph_co_1f"
+        }
       ]
     },
     "saffron_gym": {
@@ -460,10 +673,22 @@
             "after_text": "Your power... it far exceeds what I foresaw! You have earned the Marsh Badge and TM29 Psychic.",
             "prizeMoney": 4300,
             "team": [
-              { "species": "kadabra", "level": 38 },
-              { "species": "mr-mime", "level": 37 },
-              { "species": "venomoth", "level": 38 },
-              { "species": "alakazam", "level": 43 }
+              {
+                "species": "kadabra",
+                "level": 38
+              },
+              {
+                "species": "mr-mime",
+                "level": 37
+              },
+              {
+                "species": "venomoth",
+                "level": 38
+              },
+              {
+                "species": "alakazam",
+                "level": 43
+              }
             ],
             "win_effects": {
               "set_flag": "sabrina_defeated",
@@ -474,7 +699,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "saffron_city" }
+        {
+          "direction": "Outside",
+          "target": "saffron_city"
+        }
       ]
     },
     "route_12_north": {
@@ -482,15 +710,42 @@
       "region": "Route 12",
       "description": "Long timber fishing piers stretch south from Lavender Town over still, glassy water. Anglers cast quiet lines as seabirds glide overhead.",
       "wild_encounters": [
-        { "species": "oddish", "minLevel": 22, "maxLevel": 26, "weight": 35 },
-        { "species": "pidgey", "minLevel": 23, "maxLevel": 27, "weight": 30 },
-        { "species": "venonat", "minLevel": 24, "maxLevel": 26, "weight": 20 },
-        { "species": "weepinbell", "minLevel": 26, "maxLevel": 28, "weight": 15 }
+        {
+          "species": "oddish",
+          "minLevel": 22,
+          "maxLevel": 26,
+          "weight": 35
+        },
+        {
+          "species": "pidgey",
+          "minLevel": 23,
+          "maxLevel": 27,
+          "weight": 30
+        },
+        {
+          "species": "venonat",
+          "minLevel": 24,
+          "maxLevel": 26,
+          "weight": 20
+        },
+        {
+          "species": "weepinbell",
+          "minLevel": 26,
+          "maxLevel": 28,
+          "weight": 15
+        }
       ],
       "exits": [
-        { "direction": "North", "target": "lavender_town" },
-        { "direction": "South", "target": "route_12_snorlax" }
-      ]
+        {
+          "direction": "North",
+          "target": "lavender_town"
+        },
+        {
+          "direction": "South",
+          "target": "route_12_snorlax"
+        }
+      ],
+      "has_water": true
     },
     "route_12_snorlax": {
       "name": "Route 12 — Crossroad Boardwalk",
@@ -510,7 +765,12 @@
             "name": "Wild Snorlax",
             "isWild": true,
             "intro": "You play a sweet melody on the Poké Flute! Snorlax wakes up in a grumpy rage and attacks!",
-            "team": [{ "species": "snorlax", "level": 30 }],
+            "team": [
+              {
+                "species": "snorlax",
+                "level": 30
+              }
+            ],
             "win_effects": {
               "set_flag": "snorlax_r12_cleared",
               "log": "With Snorlax cleared from the boardwalk, the coastal road south to Fuchsia City is wide open!"
@@ -519,30 +779,64 @@
         }
       ],
       "exits": [
-        { "direction": "North", "target": "route_12_north" },
-        { "direction": "West", "target": "route_11" },
+        {
+          "direction": "North",
+          "target": "route_12_north"
+        },
+        {
+          "direction": "West",
+          "target": "route_11"
+        },
         {
           "direction": "South",
           "target": "route_13_15",
           "requires_flag": "snorlax_r12_cleared",
           "blocked_text": "A huge sleeping Snorlax blocks the boardwalk! Play the Poké Flute from Mr. Fuji to wake it."
         }
-      ]
+      ],
+      "has_water": true
     },
     "route_13_15": {
       "name": "Routes 13–15 — Coastal Maze",
       "region": "Kanto",
       "description": "Wooden fences twist through sea-sprayed meadows teeming with Ditto, Venonat, and Pidgeotto along the long scenic sweep into Fuchsia City.",
       "wild_encounters": [
-        { "species": "oddish", "minLevel": 24, "maxLevel": 26, "weight": 25 },
-        { "species": "venonat", "minLevel": 24, "maxLevel": 26, "weight": 25 },
-        { "species": "pidgeotto", "minLevel": 27, "maxLevel": 29, "weight": 25 },
-        { "species": "ditto", "minLevel": 23, "maxLevel": 25, "weight": 25 }
+        {
+          "species": "oddish",
+          "minLevel": 24,
+          "maxLevel": 26,
+          "weight": 25
+        },
+        {
+          "species": "venonat",
+          "minLevel": 24,
+          "maxLevel": 26,
+          "weight": 25
+        },
+        {
+          "species": "pidgeotto",
+          "minLevel": 27,
+          "maxLevel": 29,
+          "weight": 25
+        },
+        {
+          "species": "ditto",
+          "minLevel": 23,
+          "maxLevel": 25,
+          "weight": 25
+        }
       ],
       "exits": [
-        { "direction": "North", "target": "route_12_snorlax" },
-        { "direction": "West", "target": "fuchsia_city" }
-      ]
+        {
+          "direction": "North",
+          "target": "route_12_snorlax"
+        },
+        {
+          "direction": "West",
+          "target": "fuchsia_city"
+        }
+      ],
+      "has_water": true
     },
     "route_16": {
       "name": "Route 16 — Cycling Road Gate",
@@ -562,7 +856,12 @@
             "name": "Wild Snorlax",
             "isWild": true,
             "intro": "The Poké Flute's melody echoes down the highway! Snorlax rolls upright and charges!",
-            "team": [{ "species": "snorlax", "level": 30 }],
+            "team": [
+              {
+                "species": "snorlax",
+                "level": 30
+              }
+            ],
             "win_effects": {
               "set_flag": "snorlax_r16_cleared",
               "log": "Snorlax clears the highway! Cycling Road south to Fuchsia City is now accessible."
@@ -582,7 +881,10 @@
         }
       ],
       "exits": [
-        { "direction": "East", "target": "celadon_city" },
+        {
+          "direction": "East",
+          "target": "celadon_city"
+        },
         {
           "direction": "Cycling Road",
           "target": "cycling_road",
@@ -597,21 +899,55 @@
       "region": "Cycling Road",
       "description": "An elevated oceanfront expressway sloping swiftly south toward Fuchsia City. Cool bay winds whip past Biker gangs roaring along the asphalt.",
       "wild_encounters": [
-        { "species": "doduo", "minLevel": 24, "maxLevel": 28, "weight": 35 },
-        { "species": "fearow", "minLevel": 25, "maxLevel": 29, "weight": 30 },
-        { "species": "raticate", "minLevel": 25, "maxLevel": 29, "weight": 20 },
-        { "species": "ponyta", "minLevel": 26, "maxLevel": 30, "weight": 15 }
+        {
+          "species": "doduo",
+          "minLevel": 24,
+          "maxLevel": 28,
+          "weight": 35
+        },
+        {
+          "species": "fearow",
+          "minLevel": 25,
+          "maxLevel": 29,
+          "weight": 30
+        },
+        {
+          "species": "raticate",
+          "minLevel": 25,
+          "maxLevel": 29,
+          "weight": 20
+        },
+        {
+          "species": "ponyta",
+          "minLevel": 26,
+          "maxLevel": 30,
+          "weight": 15
+        }
       ],
       "exits": [
-        { "direction": "North", "target": "route_16" },
-        { "direction": "South", "target": "fuchsia_city" }
-      ]
+        {
+          "direction": "North",
+          "target": "route_16"
+        },
+        {
+          "direction": "South",
+          "target": "fuchsia_city"
+        }
+      ],
+      "has_water": true
     },
     "fuchsia_city": {
       "name": "Fuchsia City",
       "region": "Fuchsia City",
       "pokecenter": true,
-      "pokemart": ["ultra-ball", "great-ball", "hyper-potion", "revive", "full-heal", "escape-rope"],
+      "pokemart": [
+        "ultra-ball",
+        "great-ball",
+        "hyper-potion",
+        "revive",
+        "full-heal",
+        "escape-rope"
+      ],
       "description": "Behold! It's passion pink. Wildlife preserves border the town's northern Safari Zone, while the Warden's House, Koga's ninja Gym, and the southern surf beaches of Route 19 frame the city.",
       "actions": [
         {
@@ -632,16 +968,31 @@
                 "give_item": "hm04-strength",
                 "reply": "Ah, my Gold Teeth! Thank you kindly, kid! Take HM04 Strength so your Pokémon can push heavy cave boulders!"
               },
-              { "label": "Leave for now", "reply": "Hefoo!" }
+              {
+                "label": "Leave for now",
+                "reply": "Hefoo!"
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "East", "target": "route_13_15" },
-        { "direction": "Cycling Road", "target": "cycling_road" },
-        { "direction": "Safari Zone", "target": "safari_zone_entrance" },
-        { "direction": "Fuchsia Gym", "target": "fuchsia_gym" },
+        {
+          "direction": "East",
+          "target": "route_13_15"
+        },
+        {
+          "direction": "Cycling Road",
+          "target": "cycling_road"
+        },
+        {
+          "direction": "Safari Zone",
+          "target": "safari_zone_entrance"
+        },
+        {
+          "direction": "Fuchsia Gym",
+          "target": "fuchsia_gym"
+        },
         {
           "direction": "South (Surf)",
           "target": "route_19_20",
@@ -655,17 +1006,54 @@
       "region": "Safari Zone",
       "description": "Vast grasslands and marsh lakes teem with rare wild Pokémon—Rhyhorn, Chansey, Scyther, and Dratini. A distant trail winds deep northwest toward the rumored Secret House.",
       "wild_encounters": [
-        { "species": "nidorino", "minLevel": 25, "maxLevel": 30, "weight": 25 },
-        { "species": "rhyhorn", "minLevel": 25, "maxLevel": 28, "weight": 25 },
-        { "species": "scyther", "minLevel": 25, "maxLevel": 28, "weight": 15 },
-        { "species": "tauros", "minLevel": 26, "maxLevel": 28, "weight": 15 },
-        { "species": "chansey", "minLevel": 23, "maxLevel": 26, "weight": 10 },
-        { "species": "dratini", "minLevel": 20, "maxLevel": 24, "weight": 10 }
+        {
+          "species": "nidorino",
+          "minLevel": 25,
+          "maxLevel": 30,
+          "weight": 25
+        },
+        {
+          "species": "rhyhorn",
+          "minLevel": 25,
+          "maxLevel": 28,
+          "weight": 25
+        },
+        {
+          "species": "scyther",
+          "minLevel": 25,
+          "maxLevel": 28,
+          "weight": 15
+        },
+        {
+          "species": "tauros",
+          "minLevel": 26,
+          "maxLevel": 28,
+          "weight": 15
+        },
+        {
+          "species": "chansey",
+          "minLevel": 23,
+          "maxLevel": 26,
+          "weight": 10
+        },
+        {
+          "species": "dratini",
+          "minLevel": 20,
+          "maxLevel": 24,
+          "weight": 10
+        }
       ],
       "exits": [
-        { "direction": "Exit South", "target": "fuchsia_city" },
-        { "direction": "Deep Trail", "target": "safari_zone_secret_house" }
-      ]
+        {
+          "direction": "Exit South",
+          "target": "fuchsia_city"
+        },
+        {
+          "direction": "Deep Trail",
+          "target": "safari_zone_secret_house"
+        }
+      ],
+      "has_water": true
     },
     "safari_zone_secret_house": {
       "name": "Safari Zone — Secret House",
@@ -694,7 +1082,10 @@
         }
       ],
       "exits": [
-        { "direction": "Back to Savanna", "target": "safari_zone_entrance" }
+        {
+          "direction": "Back to Savanna",
+          "target": "safari_zone_entrance"
+        }
       ]
     },
     "fuchsia_gym": {
@@ -714,10 +1105,22 @@
             "after_text": "Humph! You have proven your worth! Take the Soul Badge and TM06 Toxic!",
             "prizeMoney": 4300,
             "team": [
-              { "species": "koffing", "level": 37 },
-              { "species": "muk", "level": 39 },
-              { "species": "koffing", "level": 37 },
-              { "species": "weezing", "level": 43 }
+              {
+                "species": "koffing",
+                "level": 37
+              },
+              {
+                "species": "muk",
+                "level": 39
+              },
+              {
+                "species": "koffing",
+                "level": 37
+              },
+              {
+                "species": "weezing",
+                "level": 43
+              }
             ],
             "win_effects": {
               "set_flag": "koga_defeated",
@@ -728,7 +1131,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "fuchsia_city" }
+        {
+          "direction": "Outside",
+          "target": "fuchsia_city"
+        }
       ]
     },
     "route_19_20": {
@@ -736,25 +1142,70 @@
       "region": "Kanto Sea",
       "description": "Salt spray flies as your Pokémon surges smoothly across rolling turquoise swells. Midway between Fuchsia Beach and volcanic Cinnabar Island rise the frosty twin cliffs of the Seafoam Islands.",
       "wild_encounters": [
-        { "species": "tentacool", "minLevel": 25, "maxLevel": 32, "weight": 70 },
-        { "species": "tentacruel", "minLevel": 32, "maxLevel": 35, "weight": 15 },
-        { "species": "magikarp", "minLevel": 20, "maxLevel": 25, "weight": 15 }
+        {
+          "species": "tentacool",
+          "minLevel": 25,
+          "maxLevel": 32,
+          "weight": 70
+        },
+        {
+          "species": "tentacruel",
+          "minLevel": 32,
+          "maxLevel": 35,
+          "weight": 15
+        },
+        {
+          "species": "magikarp",
+          "minLevel": 20,
+          "maxLevel": 25,
+          "weight": 15
+        }
       ],
       "exits": [
-        { "direction": "North Beach", "target": "fuchsia_city" },
-        { "direction": "Seafoam Islands", "target": "seafoam_islands" },
-        { "direction": "West to Cinnabar", "target": "cinnabar_island" }
-      ]
+        {
+          "direction": "North Beach",
+          "target": "fuchsia_city"
+        },
+        {
+          "direction": "Seafoam Islands",
+          "target": "seafoam_islands"
+        },
+        {
+          "direction": "West to Cinnabar",
+          "target": "cinnabar_island"
+        }
+      ],
+      "has_water": true
     },
     "seafoam_islands": {
       "name": "Seafoam Islands — Glacial Cavern",
       "region": "Seafoam Islands",
       "description": "Crystalline ice stalactites ring like glass chimes above a roaring subterranean current. Pushing boulders down the frozen chutes calms the rapids leading to a serene icy roost.",
       "wild_encounters": [
-        { "species": "seel", "minLevel": 30, "maxLevel": 34, "weight": 35 },
-        { "species": "dewgong", "minLevel": 34, "maxLevel": 38, "weight": 15 },
-        { "species": "slowpoke", "minLevel": 30, "maxLevel": 34, "weight": 30 },
-        { "species": "golbat", "minLevel": 30, "maxLevel": 34, "weight": 20 }
+        {
+          "species": "seel",
+          "minLevel": 30,
+          "maxLevel": 34,
+          "weight": 35
+        },
+        {
+          "species": "dewgong",
+          "minLevel": 34,
+          "maxLevel": 38,
+          "weight": 15
+        },
+        {
+          "species": "slowpoke",
+          "minLevel": 30,
+          "maxLevel": 34,
+          "weight": 30
+        },
+        {
+          "species": "golbat",
+          "minLevel": 30,
+          "maxLevel": 34,
+          "weight": 20
+        }
       ],
       "actions": [
         {
@@ -780,32 +1231,60 @@
             "name": "Legendary Articuno",
             "isWild": true,
             "intro": "Gyaoooh! Frost swirls across the cavern as the Legendary Bird Articuno unfurls its translucent wings!",
-            "team": [{ "species": "articuno", "level": 50 }],
-            "win_effects": { "set_flag": "articuno_encountered" }
+            "team": [
+              {
+                "species": "articuno",
+                "level": 50
+              }
+            ],
+            "win_effects": {
+              "set_flag": "articuno_encountered"
+            }
           }
         }
       ],
       "exits": [
-        { "direction": "Exit to Sea", "target": "route_19_20" }
-      ]
+        {
+          "direction": "Exit to Sea",
+          "target": "route_19_20"
+        }
+      ],
+      "has_water": true
     },
     "cinnabar_island": {
       "name": "Cinnabar Island",
       "region": "Cinnabar Island",
       "pokecenter": true,
-      "pokemart": ["ultra-ball", "hyper-potion", "max-potion", "full-restore", "revive", "escape-rope"],
+      "pokemart": [
+        "ultra-ball",
+        "hyper-potion",
+        "max-potion",
+        "full-restore",
+        "revive",
+        "escape-rope"
+      ],
       "description": "The fiery town of burning desire. Geothermal steam rises beside the white Cinnabar Research Lab, the charred ruins of Pokémon Mansion, and Blaine's padlocked volcanic Gym.",
       "exits": [
-        { "direction": "East (Surf)", "target": "route_19_20" },
-        { "direction": "Fossil Lab", "target": "cinnabar_lab" },
-        { "direction": "Pokémon Mansion", "target": "pokemon_mansion_1f" },
+        {
+          "direction": "East (Surf)",
+          "target": "route_19_20"
+        },
+        {
+          "direction": "Fossil Lab",
+          "target": "cinnabar_lab"
+        },
+        {
+          "direction": "Pokémon Mansion",
+          "target": "pokemon_mansion_1f"
+        },
         {
           "direction": "Cinnabar Gym",
           "target": "cinnabar_gym",
           "requires_item": "secret-key",
           "blocked_text": "The doors of Cinnabar Gym are locked tight! Search the ruined Pokémon Mansion for the Secret Key."
         }
-      ]
+      ],
+      "has_water": true
     },
     "cinnabar_lab": {
       "name": "Cinnabar Island Research Lab",
@@ -818,7 +1297,10 @@
           "requires_item": "helix-fossil",
           "hide_when_unavailable": true,
           "take_item": "helix-fossil",
-          "give_pokemon": { "species": "omanyte", "level": 30 },
+          "give_pokemon": {
+            "species": "omanyte",
+            "level": 30
+          },
           "log": "The regeneration chamber chimes! Your Helix Fossil has been revived into a living Omanyte (Lv. 30)!"
         },
         {
@@ -827,7 +1309,10 @@
           "requires_item": "dome-fossil",
           "hide_when_unavailable": true,
           "take_item": "dome-fossil",
-          "give_pokemon": { "species": "kabuto", "level": 30 },
+          "give_pokemon": {
+            "species": "kabuto",
+            "level": 30
+          },
           "log": "The regeneration chamber chimes! Your Dome Fossil has been revived into a living Kabuto (Lv. 30)!"
         },
         {
@@ -836,7 +1321,10 @@
           "requires_item": "old-amber",
           "hide_when_unavailable": true,
           "take_item": "old-amber",
-          "give_pokemon": { "species": "aerodactyl", "level": 30 },
+          "give_pokemon": {
+            "species": "aerodactyl",
+            "level": 30
+          },
           "log": "The regeneration chamber chimes! Your Old Amber has been revived into a prehistoric Aerodactyl (Lv. 30)!"
         },
         {
@@ -847,7 +1335,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "cinnabar_island" }
+        {
+          "direction": "Outside",
+          "target": "cinnabar_island"
+        }
       ]
     },
     "pokemon_mansion_1f": {
@@ -855,10 +1346,30 @@
       "region": "Cinnabar Island",
       "description": "Scorched marble pillars and shattered lab glass litter the grand foyer. On a dusty plinth stands a stone Mewtwo statue with a concealed switch.",
       "wild_encounters": [
-        { "species": "growlithe", "minLevel": 30, "maxLevel": 34, "weight": 25 },
-        { "species": "vulpix", "minLevel": 30, "maxLevel": 34, "weight": 25 },
-        { "species": "koffing", "minLevel": 30, "maxLevel": 34, "weight": 25 },
-        { "species": "grimer", "minLevel": 30, "maxLevel": 34, "weight": 25 }
+        {
+          "species": "growlithe",
+          "minLevel": 30,
+          "maxLevel": 34,
+          "weight": 25
+        },
+        {
+          "species": "vulpix",
+          "minLevel": 30,
+          "maxLevel": 34,
+          "weight": 25
+        },
+        {
+          "species": "koffing",
+          "minLevel": 30,
+          "maxLevel": 34,
+          "weight": 25
+        },
+        {
+          "species": "grimer",
+          "minLevel": 30,
+          "maxLevel": 34,
+          "weight": 25
+        }
       ],
       "actions": [
         {
@@ -877,7 +1388,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "cinnabar_island" },
+        {
+          "direction": "Outside",
+          "target": "cinnabar_island"
+        },
         {
           "direction": "Basement (B1F)",
           "target": "pokemon_mansion_b1f",
@@ -891,10 +1405,30 @@
       "region": "Cinnabar Island",
       "description": "A flooded basement laboratory lined with cracked containment tanks. On a steel worktable at the far end gleams the brass Secret Key to Cinnabar Gym.",
       "wild_encounters": [
-        { "species": "magmar", "minLevel": 34, "maxLevel": 38, "weight": 25 },
-        { "species": "weezing", "minLevel": 34, "maxLevel": 38, "weight": 25 },
-        { "species": "muk", "minLevel": 34, "maxLevel": 38, "weight": 25 },
-        { "species": "ditto", "minLevel": 32, "maxLevel": 36, "weight": 25 }
+        {
+          "species": "magmar",
+          "minLevel": 34,
+          "maxLevel": 38,
+          "weight": 25
+        },
+        {
+          "species": "weezing",
+          "minLevel": 34,
+          "maxLevel": 38,
+          "weight": 25
+        },
+        {
+          "species": "muk",
+          "minLevel": 34,
+          "maxLevel": 38,
+          "weight": 25
+        },
+        {
+          "species": "ditto",
+          "minLevel": 32,
+          "maxLevel": 36,
+          "weight": 25
+        }
       ],
       "actions": [
         {
@@ -909,7 +1443,10 @@
         }
       ],
       "exits": [
-        { "direction": "Stairs Up (1F)", "target": "pokemon_mansion_1f" }
+        {
+          "direction": "Stairs Up (1F)",
+          "target": "pokemon_mansion_1f"
+        }
       ]
     },
     "cinnabar_gym": {
@@ -954,13 +1491,28 @@
             "after_text": "I have burned down to nothing! Not even ashes remain! You have earned the Volcano Badge and TM38 Fire Blast!",
             "prizeMoney": 4700,
             "team": [
-              { "species": "growlithe", "level": 42 },
-              { "species": "ponyta", "level": 40 },
-              { "species": "rapidash", "level": 42 },
-              { "species": "arcanine", "level": 47 }
+              {
+                "species": "growlithe",
+                "level": 42
+              },
+              {
+                "species": "ponyta",
+                "level": 40
+              },
+              {
+                "species": "rapidash",
+                "level": 42
+              },
+              {
+                "species": "arcanine",
+                "level": 47
+              }
             ],
             "win_effects": {
-              "set_flag": ["blaine_defeated", "viridian_gym_unlocked"],
+              "set_flag": [
+                "blaine_defeated",
+                "viridian_gym_unlocked"
+              ],
               "give_badge": "volcano-badge",
               "give_item": "tm38-fire-blast",
               "log": "With seven Kanto Badges in hand, word arrives that Viridian City's mysterious Gym Leader has finally returned!"
@@ -969,7 +1521,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "cinnabar_island" }
+        {
+          "direction": "Outside",
+          "target": "cinnabar_island"
+        }
       ]
     }
   }

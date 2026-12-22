@@ -32,7 +32,10 @@
         }
       ],
       "exits": [
-        { "direction": "Downstairs", "target": "pallet_house_1f" }
+        {
+          "direction": "Downstairs",
+          "target": "pallet_house_1f"
+        }
       ]
     },
     "pallet_house_1f": {
@@ -49,15 +52,28 @@
             "speaker": "Mom",
             "text": "Right—all young trainers leave home someday. It said so on TV! Professor Oak next door was looking for you earlier. Whenever your team gets tired, come home and rest.",
             "choices": [
-              { "label": "Rest for a moment", "heal_party": true, "reply": "There! You and your Pokémon look bright and rested. Be safe out there!" },
-              { "label": "Head out", "reply": "Take care of yourself, sweetheart." }
+              {
+                "label": "Rest for a moment",
+                "heal_party": true,
+                "reply": "There! You and your Pokémon look bright and rested. Be safe out there!"
+              },
+              {
+                "label": "Head out",
+                "reply": "Take care of yourself, sweetheart."
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "Upstairs", "target": "pallet_bedroom" },
-        { "direction": "Outside", "target": "pallet_town" }
+        {
+          "direction": "Upstairs",
+          "target": "pallet_bedroom"
+        },
+        {
+          "direction": "Outside",
+          "target": "pallet_town"
+        }
       ]
     },
     "pallet_town": {
@@ -80,11 +96,27 @@
         }
       ],
       "exits": [
-        { "direction": "Mom's House", "target": "pallet_house_1f", "kind": "building" },
-        { "direction": "Oak's Lab", "target": "oaks_lab", "kind": "building" },
-        { "direction": "Blue's House", "target": "daisy_house", "kind": "building" },
-        { "direction": "North", "target": "route_1" }
-      ]
+        {
+          "direction": "Mom's House",
+          "target": "pallet_house_1f",
+          "kind": "building"
+        },
+        {
+          "direction": "Oak's Lab",
+          "target": "oaks_lab",
+          "kind": "building"
+        },
+        {
+          "direction": "Blue's House",
+          "target": "daisy_house",
+          "kind": "building"
+        },
+        {
+          "direction": "North",
+          "target": "route_1"
+        }
+      ],
+      "has_water": true
     },
     "daisy_house": {
       "name": "Daisy's House",
@@ -116,7 +148,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "pallet_town" }
+        {
+          "direction": "Outside",
+          "target": "pallet_town"
+        }
       ]
     },
     "oaks_lab": {
@@ -135,7 +170,10 @@
             "speaker": "Blue (Oak's Grandson)",
             "text": "Yo, Red! Gramps isn't even here! He told both of us to come over today to get our first Pokémon, and now he's nowhere to be found. I'm fed up with waiting!",
             "choices": [
-              { "label": "I'll check outside for him", "reply": "Yeah, good idea. Maybe the old man wandered north toward the Route 1 tall grass again." }
+              {
+                "label": "I'll check outside for him",
+                "reply": "Yeah, good idea. Maybe the old man wandered north toward the Route 1 tall grass again."
+              }
             ]
           }
         },
@@ -170,22 +208,40 @@
               {
                 "label": "Choose Bulbasaur (Grass / Poison)",
                 "set_starter": "bulbasaur",
-                "set_flag": ["has_starter", "needs_lab_battle_block"],
-                "give_pokemon": { "species": "bulbasaur", "level": 5 },
+                "set_flag": [
+                  "has_starter",
+                  "needs_lab_battle_block"
+                ],
+                "give_pokemon": {
+                  "species": "bulbasaur",
+                  "level": 5
+                },
                 "reply": "A fine choice! Bulbasaur is calm and dependable. Blue grins and immediately snatches Charmander from the table: 'Then I'll take this Fire-type! Before you walk out that door, Red, let's test our new Pokémon in a real battle!'"
               },
               {
                 "label": "Choose Charmander (Fire)",
                 "set_starter": "charmander",
-                "set_flag": ["has_starter", "needs_lab_battle_block"],
-                "give_pokemon": { "species": "charmander", "level": 5 },
+                "set_flag": [
+                  "has_starter",
+                  "needs_lab_battle_block"
+                ],
+                "give_pokemon": {
+                  "species": "charmander",
+                  "level": 5
+                },
                 "reply": "A fiery partner! Charmander burns with fierce ambition. Blue smirks and claims Squirtle from the table: 'I'll take this Water-type then! Hold on, Red—let's battle before you leave!'"
               },
               {
                 "label": "Choose Squirtle (Water)",
                 "set_starter": "squirtle",
-                "set_flag": ["has_starter", "needs_lab_battle_block"],
-                "give_pokemon": { "species": "squirtle", "level": 5 },
+                "set_flag": [
+                  "has_starter",
+                  "needs_lab_battle_block"
+                ],
+                "give_pokemon": {
+                  "species": "squirtle",
+                  "level": 5
+                },
                 "reply": "An excellent choice! Squirtle is resilient and sharp. Blue laughs and scoops up Bulbasaur: 'Grass beats Water—I'll take this one! Wait up, Red—let's check out our new Pokémon in a battle!'"
               }
             ]
@@ -205,7 +261,12 @@
             "intro": "Wait, Red! Let's check out our brand-new Pokémon! Come on, I'll take you on!",
             "after_text": "What?! Unbelievable! I picked the wrong Pokémon?! Okay—I'll make my Pokémon battle to toughen it up! Red! Gramps! Smell ya later!",
             "prizeMoney": 175,
-            "team": [{ "species": "rival_starter_1", "level": 5 }],
+            "team": [
+              {
+                "species": "rival_starter_1",
+                "level": 5
+              }
+            ],
             "win_effects": {
               "set_flag": "rival_1_defeated",
               "clear_flag": "needs_lab_battle_block",
@@ -237,10 +298,19 @@
               {
                 "label": "Accept the Pokédex & 5 Poké Balls",
                 "take_item": "oaks-parcel",
-                "set_flag": ["oaks_parcel_delivered", "has_pokedex"],
+                "set_flag": [
+                  "oaks_parcel_delivered",
+                  "has_pokedex"
+                ],
                 "give_item": [
-                  { "id": "pokedex", "qty": 1 },
-                  { "id": "poke-ball", "qty": 5 }
+                  {
+                    "id": "pokedex",
+                    "qty": 1
+                  },
+                  {
+                    "id": "poke-ball",
+                    "qty": 5
+                  }
                 ],
                 "reply": "Blue grins and pockets his Pokédex: 'Alright Gramps, leave it to me! I'll borrow a Town Map from my sister Daisy and tell her not to lend you one, Red—haha, just kidding! Smell ya later!' Oak chuckles: 'Stop by Daisy's house for a Town Map, then head north past Viridian City toward Pewter Gym!'"
               }
@@ -257,7 +327,10 @@
             "speaker": "Professor Oak",
             "text": "How is your Pokédex coming along? Remember, catching new species and challenging Kanto's eight Gym Leaders will push both you and your team to greatness.",
             "choices": [
-              { "label": "I'll keep exploring!", "reply": "Splendid! Come back anytime to share your progress." }
+              {
+                "label": "I'll keep exploring!",
+                "reply": "Splendid! Come back anytime to share your progress."
+              }
             ]
           }
         },
@@ -317,8 +390,18 @@
         }
       ],
       "wild_encounters": [
-        { "species": "pidgey", "minLevel": 2, "maxLevel": 5, "weight": 50 },
-        { "species": "rattata", "minLevel": 2, "maxLevel": 4, "weight": 50 }
+        {
+          "species": "pidgey",
+          "minLevel": 2,
+          "maxLevel": 5,
+          "weight": 50
+        },
+        {
+          "species": "rattata",
+          "minLevel": 2,
+          "maxLevel": 4,
+          "weight": 50
+        }
       ],
       "actions": [
         {
@@ -333,8 +416,14 @@
         }
       ],
       "exits": [
-        { "direction": "South", "target": "pallet_town" },
-        { "direction": "North", "target": "viridian_city" }
+        {
+          "direction": "South",
+          "target": "pallet_town"
+        },
+        {
+          "direction": "North",
+          "target": "viridian_city"
+        }
       ]
     },
     "viridian_city": {
@@ -357,18 +446,44 @@
         }
       ],
       "exits": [
-        { "direction": "Pokémon Center", "target": "viridian_pokecenter", "kind": "building" },
-        { "direction": "Poké Mart", "target": "viridian_mart", "kind": "building" },
-        { "direction": "Trainers' School", "target": "viridian_school", "kind": "building" },
+        {
+          "direction": "Pokémon Center",
+          "target": "viridian_pokecenter",
+          "kind": "building"
+        },
+        {
+          "direction": "Poké Mart",
+          "target": "viridian_mart",
+          "kind": "building"
+        },
+        {
+          "direction": "Trainers' School",
+          "target": "viridian_school",
+          "kind": "building"
+        },
         {
           "direction": "Viridian Gym",
           "target": "viridian_gym",
           "kind": "building",
-          "requires_badge": ["boulder-badge", "cascade-badge", "thunder-badge", "rainbow-badge", "soul-badge", "marsh-badge", "volcano-badge"],
+          "requires_badge": [
+            "boulder-badge",
+            "cascade-badge",
+            "thunder-badge",
+            "rainbow-badge",
+            "soul-badge",
+            "marsh-badge",
+            "volcano-badge"
+          ],
           "blocked_text": "Viridian Gym is locked. Earn all seven other Kanto Gym Badges before challenging its Leader."
         },
-        { "direction": "South", "target": "route_1" },
-        { "direction": "West", "target": "route_22" },
+        {
+          "direction": "South",
+          "target": "route_1"
+        },
+        {
+          "direction": "West",
+          "target": "route_22"
+        },
         {
           "direction": "North",
           "target": "route_2_south",
@@ -391,7 +506,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "viridian_city" }
+        {
+          "direction": "Outside",
+          "target": "viridian_city"
+        }
       ]
     },
     "viridian_school": {
@@ -407,13 +525,22 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "viridian_city" }
+        {
+          "direction": "Outside",
+          "target": "viridian_city"
+        }
       ]
     },
     "viridian_mart": {
       "name": "Viridian Poké Mart",
       "region": "Viridian City",
-      "pokemart": ["poke-ball", "potion", "antidote", "paralyze-heal", "burn-heal"],
+      "pokemart": [
+        "poke-ball",
+        "potion",
+        "antidote",
+        "paralyze-heal",
+        "burn-heal"
+      ],
       "description": "Neatly stacked shelves gleam with travel supplies, Poké Balls, and field medicine. The clerk behind the counter recognizes your Pallet Town accent immediately.",
       "on_enter": [
         {
@@ -433,7 +560,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "viridian_city" }
+        {
+          "direction": "Outside",
+          "target": "viridian_city"
+        }
       ]
     },
     "route_22": {
@@ -441,10 +571,30 @@
       "region": "Kanto",
       "description": "A rocky western approach leading toward the distant Indigo Plateau reception gates. Tall grass hugs the hillside where scrappy Mankey and Nidoran prowl.",
       "wild_encounters": [
-        { "species": "rattata", "minLevel": 2, "maxLevel": 4, "weight": 30 },
-        { "species": "spearow", "minLevel": 3, "maxLevel": 5, "weight": 25 },
-        { "species": "mankey", "minLevel": 3, "maxLevel": 5, "weight": 25 },
-        { "species": "nidoran-m", "minLevel": 3, "maxLevel": 4, "weight": 20 }
+        {
+          "species": "rattata",
+          "minLevel": 2,
+          "maxLevel": 4,
+          "weight": 30
+        },
+        {
+          "species": "spearow",
+          "minLevel": 3,
+          "maxLevel": 5,
+          "weight": 25
+        },
+        {
+          "species": "mankey",
+          "minLevel": 3,
+          "maxLevel": 5,
+          "weight": 25
+        },
+        {
+          "species": "nidoran-m",
+          "minLevel": 3,
+          "maxLevel": 4,
+          "weight": 20
+        }
       ],
       "actions": [
         {
@@ -462,19 +612,39 @@
             "after_text": "What?! You're just lucky! The League guards won't let anyone through without all eight Badges anyway.",
             "prizeMoney": 315,
             "team": [
-              { "species": "pidgey", "level": 9 },
-              { "species": "rival_starter_1", "level": 9 }
+              {
+                "species": "pidgey",
+                "level": 9
+              },
+              {
+                "species": "rival_starter_1",
+                "level": 9
+              }
             ],
-            "win_effects": { "set_flag": "rival_2_defeated" }
+            "win_effects": {
+              "set_flag": "rival_2_defeated"
+            }
           }
         }
       ],
       "exits": [
-        { "direction": "East", "target": "viridian_city" },
+        {
+          "direction": "East",
+          "target": "viridian_city"
+        },
         {
           "direction": "West",
           "target": "route_23",
-          "requires_badge": ["boulder-badge", "cascade-badge", "thunder-badge", "rainbow-badge", "soul-badge", "marsh-badge", "volcano-badge", "earth-badge"],
+          "requires_badge": [
+            "boulder-badge",
+            "cascade-badge",
+            "thunder-badge",
+            "rainbow-badge",
+            "soul-badge",
+            "marsh-badge",
+            "volcano-badge",
+            "earth-badge"
+          ],
           "blocked_text": "The Indigo Plateau Reception Guard steps forward: 'Only trainers carrying all 8 Kanto Gym Badges may pass onto Route 23.'"
         }
       ]
@@ -484,13 +654,34 @@
       "region": "Kanto",
       "description": "A shaded woodland track running north from Viridian City into the looming canopy of Viridian Forest. Thick cuttable saplings fence off an eastern side-path.",
       "wild_encounters": [
-        { "species": "pidgey", "minLevel": 3, "maxLevel": 5, "weight": 40 },
-        { "species": "rattata", "minLevel": 3, "maxLevel": 5, "weight": 35 },
-        { "species": "caterpie", "minLevel": 3, "maxLevel": 5, "weight": 25 }
+        {
+          "species": "pidgey",
+          "minLevel": 3,
+          "maxLevel": 5,
+          "weight": 40
+        },
+        {
+          "species": "rattata",
+          "minLevel": 3,
+          "maxLevel": 5,
+          "weight": 35
+        },
+        {
+          "species": "caterpie",
+          "minLevel": 3,
+          "maxLevel": 5,
+          "weight": 25
+        }
       ],
       "exits": [
-        { "direction": "South", "target": "viridian_city" },
-        { "direction": "North", "target": "viridian_forest" },
+        {
+          "direction": "South",
+          "target": "viridian_city"
+        },
+        {
+          "direction": "North",
+          "target": "viridian_forest"
+        },
         {
           "direction": "East (Cut)",
           "target": "route_2_east",
@@ -504,11 +695,36 @@
       "region": "Viridian Forest",
       "description": "Towering oaks knit together overhead, turning midday sun into dappled emerald light. Mossy trails wind past fallen logs where Bug Catchers lie in wait and static crackles faintly when a rare Pikachu darts through the ferns.",
       "wild_encounters": [
-        { "species": "caterpie", "minLevel": 3, "maxLevel": 5, "weight": 35 },
-        { "species": "weedle", "minLevel": 3, "maxLevel": 5, "weight": 35 },
-        { "species": "metapod", "minLevel": 4, "maxLevel": 6, "weight": 12 },
-        { "species": "kakuna", "minLevel": 4, "maxLevel": 6, "weight": 10 },
-        { "species": "pikachu", "minLevel": 3, "maxLevel": 5, "weight": 8 }
+        {
+          "species": "caterpie",
+          "minLevel": 3,
+          "maxLevel": 5,
+          "weight": 35
+        },
+        {
+          "species": "weedle",
+          "minLevel": 3,
+          "maxLevel": 5,
+          "weight": 35
+        },
+        {
+          "species": "metapod",
+          "minLevel": 4,
+          "maxLevel": 6,
+          "weight": 12
+        },
+        {
+          "species": "kakuna",
+          "minLevel": 4,
+          "maxLevel": 6,
+          "weight": 10
+        },
+        {
+          "species": "pikachu",
+          "minLevel": 3,
+          "maxLevel": 5,
+          "weight": 8
+        }
       ],
       "actions": [
         {
@@ -523,8 +739,14 @@
             "after_text": "No! Caterpie couldn't hack it!",
             "prizeMoney": 72,
             "team": [
-              { "species": "weedle", "level": 6 },
-              { "species": "caterpie", "level": 6 }
+              {
+                "species": "weedle",
+                "level": 6
+              },
+              {
+                "species": "caterpie",
+                "level": 6
+              }
             ]
           }
         },
@@ -539,7 +761,12 @@
             "intro": "Hey, wait up! What's the hurry? Let's test your squad!",
             "after_text": "I give! You're good at this!",
             "prizeMoney": 108,
-            "team": [{ "species": "weedle", "level": 9 }]
+            "team": [
+              {
+                "species": "weedle",
+                "level": 9
+              }
+            ]
           }
         },
         {
@@ -550,15 +777,27 @@
           "hide_when_unavailable": true,
           "set_flag": "vf_antidote_taken",
           "give_item": [
-            { "id": "antidote", "qty": 1 },
-            { "id": "potion", "qty": 1 }
+            {
+              "id": "antidote",
+              "qty": 1
+            },
+            {
+              "id": "potion",
+              "qty": 1
+            }
           ],
           "log": "Tucked beside a mossy stump, you discover an Antidote and a Potion."
         }
       ],
       "exits": [
-        { "direction": "South", "target": "route_2_south" },
-        { "direction": "North", "target": "route_2_north" }
+        {
+          "direction": "South",
+          "target": "route_2_south"
+        },
+        {
+          "direction": "North",
+          "target": "route_2_north"
+        }
       ]
     },
     "route_2_north": {
@@ -566,8 +805,14 @@
       "region": "Kanto",
       "description": "The forest canopy breaks open onto cool mountain air and slate-grey paving stones leading straight into Pewter City.",
       "exits": [
-        { "direction": "South", "target": "viridian_forest" },
-        { "direction": "North", "target": "pewter_city" }
+        {
+          "direction": "South",
+          "target": "viridian_forest"
+        },
+        {
+          "direction": "North",
+          "target": "pewter_city"
+        }
       ]
     },
     "pewter_city": {
@@ -584,11 +829,30 @@
         }
       ],
       "exits": [
-        { "direction": "Pokémon Center", "target": "pewter_pokecenter", "kind": "building" },
-        { "direction": "Poké Mart", "target": "pewter_mart", "kind": "building" },
-        { "direction": "Museum", "target": "pewter_museum", "kind": "building" },
-        { "direction": "Pewter Gym", "target": "pewter_gym", "kind": "building" },
-        { "direction": "South", "target": "route_2_north" },
+        {
+          "direction": "Pokémon Center",
+          "target": "pewter_pokecenter",
+          "kind": "building"
+        },
+        {
+          "direction": "Poké Mart",
+          "target": "pewter_mart",
+          "kind": "building"
+        },
+        {
+          "direction": "Museum",
+          "target": "pewter_museum",
+          "kind": "building"
+        },
+        {
+          "direction": "Pewter Gym",
+          "target": "pewter_gym",
+          "kind": "building"
+        },
+        {
+          "direction": "South",
+          "target": "route_2_north"
+        },
         {
           "direction": "East",
           "target": "route_3",
@@ -611,16 +875,29 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "pewter_city" }
+        {
+          "direction": "Outside",
+          "target": "pewter_city"
+        }
       ]
     },
     "pewter_mart": {
       "name": "Pewter Poké Mart",
       "region": "Pewter City",
-      "pokemart": ["poke-ball", "potion", "antidote", "paralyze-heal", "awakening", "escape-rope"],
+      "pokemart": [
+        "poke-ball",
+        "potion",
+        "antidote",
+        "paralyze-heal",
+        "awakening",
+        "escape-rope"
+      ],
       "description": "Mountain hiking gear and neatly arranged Poké Balls line the wooden shelves. A hiker inspects Escape Ropes near the counter.",
       "exits": [
-        { "direction": "Outside", "target": "pewter_city" }
+        {
+          "direction": "Outside",
+          "target": "pewter_city"
+        }
       ]
     },
     "pewter_museum": {
@@ -646,7 +923,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "pewter_city" }
+        {
+          "direction": "Outside",
+          "target": "pewter_city"
+        }
       ]
     },
     "pewter_gym": {
@@ -666,8 +946,14 @@
             "after_text": "Darn! Light-years isn't time—it measures distance!",
             "prizeMoney": 220,
             "team": [
-              { "species": "diglett", "level": 10 },
-              { "species": "sandshrew", "level": 11 }
+              {
+                "species": "diglett",
+                "level": 10
+              },
+              {
+                "species": "sandshrew",
+                "level": 11
+              }
             ]
           }
         },
@@ -683,8 +969,14 @@
             "after_text": "I took you for granted. As proof of your victory, take the Boulder Badge and TM39 Rock Tomb!",
             "prizeMoney": 1400,
             "team": [
-              { "species": "geodude", "level": 12 },
-              { "species": "onix", "level": 14 }
+              {
+                "species": "geodude",
+                "level": 12
+              },
+              {
+                "species": "onix",
+                "level": 14
+              }
             ],
             "win_effects": {
               "set_flag": "brock_defeated",
@@ -695,7 +987,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "pewter_city" }
+        {
+          "direction": "Outside",
+          "target": "pewter_city"
+        }
       ]
     },
     "route_3": {
@@ -720,10 +1015,30 @@
         }
       ],
       "wild_encounters": [
-        { "species": "pidgey", "minLevel": 6, "maxLevel": 7, "weight": 30 },
-        { "species": "spearow", "minLevel": 6, "maxLevel": 8, "weight": 30 },
-        { "species": "nidoran-f", "minLevel": 6, "maxLevel": 7, "weight": 20 },
-        { "species": "jigglypuff", "minLevel": 5, "maxLevel": 7, "weight": 20 }
+        {
+          "species": "pidgey",
+          "minLevel": 6,
+          "maxLevel": 7,
+          "weight": 30
+        },
+        {
+          "species": "spearow",
+          "minLevel": 6,
+          "maxLevel": 8,
+          "weight": 30
+        },
+        {
+          "species": "nidoran-f",
+          "minLevel": 6,
+          "maxLevel": 7,
+          "weight": 20
+        },
+        {
+          "species": "jigglypuff",
+          "minLevel": 5,
+          "maxLevel": 7,
+          "weight": 20
+        }
       ],
       "actions": [
         {
@@ -738,8 +1053,14 @@
             "after_text": "You're mean!",
             "prizeMoney": 144,
             "team": [
-              { "species": "pidgey", "level": 9 },
-              { "species": "pidgey", "level": 9 }
+              {
+                "species": "pidgey",
+                "level": 9
+              },
+              {
+                "species": "pidgey",
+                "level": 9
+              }
             ]
           }
         },
@@ -755,15 +1076,27 @@
             "after_text": "I don't believe it!",
             "prizeMoney": 176,
             "team": [
-              { "species": "rattata", "level": 11 },
-              { "species": "ekans", "level": 11 }
+              {
+                "species": "rattata",
+                "level": 11
+              },
+              {
+                "species": "ekans",
+                "level": 11
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "West", "target": "pewter_city" },
-        { "direction": "East", "target": "mt_moon_entrance" }
+        {
+          "direction": "West",
+          "target": "pewter_city"
+        },
+        {
+          "direction": "East",
+          "target": "mt_moon_entrance"
+        }
       ]
     },
     "mt_moon_entrance": {
@@ -787,17 +1120,29 @@
                 "label": "Buy Magikarp (₽500)",
                 "set_flag": "magikarp_bought",
                 "give_money": -500,
-                "give_pokemon": { "species": "magikarp", "level": 5 },
+                "give_pokemon": {
+                  "species": "magikarp",
+                  "level": 5
+                },
                 "reply": "Pleasure doing business! No refunds!"
               },
-              { "label": "Decline", "reply": "Your loss, kid!" }
+              {
+                "label": "Decline",
+                "reply": "Your loss, kid!"
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "West", "target": "route_3" },
-        { "direction": "Enter Cave", "target": "mt_moon_1f" }
+        {
+          "direction": "West",
+          "target": "route_3"
+        },
+        {
+          "direction": "Enter Cave",
+          "target": "mt_moon_1f"
+        }
       ]
     },
     "mt_moon_1f": {
@@ -805,10 +1150,30 @@
       "region": "Mt. Moon",
       "description": "Water drips rhythmically from limestone stalactites. The echo of Zubat wings fills the damp galleries, and black-uniformed Team Rocket grunts stalk the shadows searching for rare fossils.",
       "wild_encounters": [
-        { "species": "zubat", "minLevel": 7, "maxLevel": 10, "weight": 50 },
-        { "species": "geodude", "minLevel": 7, "maxLevel": 9, "weight": 25 },
-        { "species": "paras", "minLevel": 8, "maxLevel": 10, "weight": 15 },
-        { "species": "clefairy", "minLevel": 8, "maxLevel": 10, "weight": 10 }
+        {
+          "species": "zubat",
+          "minLevel": 7,
+          "maxLevel": 10,
+          "weight": 50
+        },
+        {
+          "species": "geodude",
+          "minLevel": 7,
+          "maxLevel": 9,
+          "weight": 25
+        },
+        {
+          "species": "paras",
+          "minLevel": 8,
+          "maxLevel": 10,
+          "weight": 15
+        },
+        {
+          "species": "clefairy",
+          "minLevel": 8,
+          "maxLevel": 10,
+          "weight": 10
+        }
       ],
       "actions": [
         {
@@ -823,9 +1188,18 @@
             "after_text": "Urgh! Now I'm mad!",
             "prizeMoney": 416,
             "team": [
-              { "species": "sandshrew", "level": 11 },
-              { "species": "rattata", "level": 11 },
-              { "species": "zubat", "level": 11 }
+              {
+                "species": "sandshrew",
+                "level": 11
+              },
+              {
+                "species": "rattata",
+                "level": 11
+              },
+              {
+                "species": "zubat",
+                "level": 11
+              }
             ]
           }
         },
@@ -841,8 +1215,14 @@
         }
       ],
       "exits": [
-        { "direction": "Exit West", "target": "mt_moon_entrance" },
-        { "direction": "Deeper (B2F)", "target": "mt_moon_b2f" }
+        {
+          "direction": "Exit West",
+          "target": "mt_moon_entrance"
+        },
+        {
+          "direction": "Deeper (B2F)",
+          "target": "mt_moon_b2f"
+        }
       ]
     },
     "mt_moon_b2f": {
@@ -850,10 +1230,30 @@
       "region": "Mt. Moon",
       "description": "At the heart of the mountain sits a quiet basalt chamber where two ancient fossils rest side by side on a rocky pedestal. A wide tunnel leads east toward daylight.",
       "wild_encounters": [
-        { "species": "zubat", "minLevel": 9, "maxLevel": 11, "weight": 45 },
-        { "species": "paras", "minLevel": 10, "maxLevel": 12, "weight": 30 },
-        { "species": "geodude", "minLevel": 9, "maxLevel": 11, "weight": 15 },
-        { "species": "clefairy", "minLevel": 10, "maxLevel": 12, "weight": 10 }
+        {
+          "species": "zubat",
+          "minLevel": 9,
+          "maxLevel": 11,
+          "weight": 45
+        },
+        {
+          "species": "paras",
+          "minLevel": 10,
+          "maxLevel": 12,
+          "weight": 30
+        },
+        {
+          "species": "geodude",
+          "minLevel": 9,
+          "maxLevel": 11,
+          "weight": 15
+        },
+        {
+          "species": "clefairy",
+          "minLevel": 10,
+          "maxLevel": 12,
+          "weight": 10
+        }
       ],
       "actions": [
         {
@@ -868,8 +1268,14 @@
             "after_text": "You blew it!",
             "prizeMoney": 416,
             "team": [
-              { "species": "rattata", "level": 13 },
-              { "species": "zubat", "level": 13 }
+              {
+                "species": "rattata",
+                "level": 13
+              },
+              {
+                "species": "zubat",
+                "level": 13
+              }
             ]
           }
         },
@@ -887,11 +1293,22 @@
             "after_text": "Okay! I'll share—you take one, and I'll take the other!",
             "prizeMoney": 288,
             "team": [
-              { "species": "grimer", "level": 12 },
-              { "species": "voltorb", "level": 12 },
-              { "species": "koffing", "level": 12 }
+              {
+                "species": "grimer",
+                "level": 12
+              },
+              {
+                "species": "voltorb",
+                "level": 12
+              },
+              {
+                "species": "koffing",
+                "level": 12
+              }
             ],
-            "win_effects": { "set_flag": "miguel_defeated" }
+            "win_effects": {
+              "set_flag": "miguel_defeated"
+            }
           }
         },
         {
@@ -908,13 +1325,19 @@
             "choices": [
               {
                 "label": "Take the Helix Fossil",
-                "set_flag": ["fossil_chosen", "chose_helix_fossil"],
+                "set_flag": [
+                  "fossil_chosen",
+                  "chose_helix_fossil"
+                ],
                 "give_item": "helix-fossil",
                 "reply": "You carefully stow the Helix Fossil in your pack. Miguel claims the Dome Fossil."
               },
               {
                 "label": "Take the Dome Fossil",
-                "set_flag": ["fossil_chosen", "chose_dome_fossil"],
+                "set_flag": [
+                  "fossil_chosen",
+                  "chose_dome_fossil"
+                ],
                 "give_item": "dome-fossil",
                 "reply": "You carefully stow the Dome Fossil in your pack. Miguel claims the Helix Fossil."
               }
@@ -923,7 +1346,10 @@
         }
       ],
       "exits": [
-        { "direction": "Back to 1F", "target": "mt_moon_1f" },
+        {
+          "direction": "Back to 1F",
+          "target": "mt_moon_1f"
+        },
         {
           "direction": "Exit East",
           "target": "route_4",
@@ -937,14 +1363,40 @@
       "region": "Kanto",
       "description": "Warm sea breezes greet you as you descend Mt. Moon's eastern slope. Below, the blue rooftops and sparkling canals of Cerulean City shimmer in the afternoon sun.",
       "wild_encounters": [
-        { "species": "rattata", "minLevel": 8, "maxLevel": 12, "weight": 35 },
-        { "species": "spearow", "minLevel": 8, "maxLevel": 12, "weight": 35 },
-        { "species": "ekans", "minLevel": 8, "maxLevel": 12, "weight": 15 },
-        { "species": "sandshrew", "minLevel": 8, "maxLevel": 12, "weight": 15 }
+        {
+          "species": "rattata",
+          "minLevel": 8,
+          "maxLevel": 12,
+          "weight": 35
+        },
+        {
+          "species": "spearow",
+          "minLevel": 8,
+          "maxLevel": 12,
+          "weight": 35
+        },
+        {
+          "species": "ekans",
+          "minLevel": 8,
+          "maxLevel": 12,
+          "weight": 15
+        },
+        {
+          "species": "sandshrew",
+          "minLevel": 8,
+          "maxLevel": 12,
+          "weight": 15
+        }
       ],
       "exits": [
-        { "direction": "West", "target": "mt_moon_b2f" },
-        { "direction": "East", "target": "cerulean_city" }
+        {
+          "direction": "West",
+          "target": "mt_moon_b2f"
+        },
+        {
+          "direction": "East",
+          "target": "cerulean_city"
+        }
       ]
     },
     "cerulean_city": {
@@ -953,13 +1405,39 @@
       "flyable": true,
       "description": "A mysterious blue aura surrounds this waterside city. Stone bridges cross clear canals toward Nugget Bridge to the north, while Misty's aquatic Gym, the Pokémon Center, the Poké Mart, and Miracle Cycle line the waterfront.",
       "exits": [
-        { "direction": "Pokémon Center", "target": "cerulean_pokecenter", "kind": "building" },
-        { "direction": "Poké Mart", "target": "cerulean_mart", "kind": "building" },
-        { "direction": "Miracle Cycle", "target": "cerulean_bike_shop", "kind": "building" },
-        { "direction": "Cerulean Gym", "target": "cerulean_gym", "kind": "building" },
-        { "direction": "Burgled House", "target": "cerulean_burgled_house", "kind": "building" },
-        { "direction": "West", "target": "route_4" },
-        { "direction": "North", "target": "nugget_bridge" },
+        {
+          "direction": "Pokémon Center",
+          "target": "cerulean_pokecenter",
+          "kind": "building"
+        },
+        {
+          "direction": "Poké Mart",
+          "target": "cerulean_mart",
+          "kind": "building"
+        },
+        {
+          "direction": "Miracle Cycle",
+          "target": "cerulean_bike_shop",
+          "kind": "building"
+        },
+        {
+          "direction": "Cerulean Gym",
+          "target": "cerulean_gym",
+          "kind": "building"
+        },
+        {
+          "direction": "Burgled House",
+          "target": "cerulean_burgled_house",
+          "kind": "building"
+        },
+        {
+          "direction": "West",
+          "target": "route_4"
+        },
+        {
+          "direction": "North",
+          "target": "nugget_bridge"
+        },
         {
           "direction": "East (Cut)",
           "target": "route_9",
@@ -979,7 +1457,8 @@
           "requires_hm": "surf",
           "blocked_text": "A League guard stands before the misty cavern entrance: 'Only the Pokémon League Champion who has restored Celio's Sevii Network Machine may enter Cerulean Cave.'"
         }
-      ]
+      ],
+      "has_water": true
     },
     "cerulean_pokecenter": {
       "name": "Cerulean Pokémon Center",
@@ -987,16 +1466,31 @@
       "pokecenter": true,
       "description": "Sunlight dances off blue ceramic tiles inside Cerulean's busy Pokémon Center. Trainers swap stories about Bill the Pokémaniac up at Cerulean Cape.",
       "exits": [
-        { "direction": "Outside", "target": "cerulean_city" }
+        {
+          "direction": "Outside",
+          "target": "cerulean_city"
+        }
       ]
     },
     "cerulean_mart": {
       "name": "Cerulean Poké Mart",
       "region": "Cerulean City",
-      "pokemart": ["poke-ball", "super-potion", "potion", "antidote", "paralyze-heal", "awakening", "burn-heal", "escape-rope"],
+      "pokemart": [
+        "poke-ball",
+        "super-potion",
+        "potion",
+        "antidote",
+        "paralyze-heal",
+        "awakening",
+        "burn-heal",
+        "escape-rope"
+      ],
       "description": "Shelves gleam with Super Potions and fresh Poké Balls stocked for trainers heading north across Nugget Bridge.",
       "exits": [
-        { "direction": "Outside", "target": "cerulean_city" }
+        {
+          "direction": "Outside",
+          "target": "cerulean_city"
+        }
       ]
     },
     "cerulean_bike_shop": {
@@ -1022,13 +1516,19 @@
                 "give_item": "bicycle",
                 "reply": "A genuine Bike Voucher! Here is your brand-new folding Bicycle—enjoy Cycling Road!"
               },
-              { "label": "Just browsing", "reply": "Come back anytime!" }
+              {
+                "label": "Just browsing",
+                "reply": "Come back anytime!"
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "cerulean_city" }
+        {
+          "direction": "Outside",
+          "target": "cerulean_city"
+        }
       ]
     },
     "cerulean_gym": {
@@ -1048,8 +1548,14 @@
             "after_text": "That can't be!",
             "prizeMoney": 256,
             "team": [
-              { "species": "horsea", "level": 16 },
-              { "species": "shellder", "level": 16 }
+              {
+                "species": "horsea",
+                "level": 16
+              },
+              {
+                "species": "shellder",
+                "level": 16
+              }
             ]
           }
         },
@@ -1065,8 +1571,14 @@
             "after_text": "Wow! You're too much! Take the Cascade Badge and TM03 Water Pulse as proof of your victory!",
             "prizeMoney": 2100,
             "team": [
-              { "species": "staryu", "level": 18 },
-              { "species": "starmie", "level": 21 }
+              {
+                "species": "staryu",
+                "level": 18
+              },
+              {
+                "species": "starmie",
+                "level": 21
+              }
             ],
             "win_effects": {
               "set_flag": "misty_defeated",
@@ -1077,7 +1589,10 @@
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "cerulean_city" }
+        {
+          "direction": "Outside",
+          "target": "cerulean_city"
+        }
       ]
     },
     "nugget_bridge": {
@@ -1085,10 +1600,30 @@
       "region": "Route 24",
       "description": "A long timber bridge arching north over Cerulean's golden bay. Five young trainers wait in formation along the planks, promising a solid gold Nugget to anyone who defeats them all.",
       "wild_encounters": [
-        { "species": "oddish", "minLevel": 12, "maxLevel": 14, "weight": 30 },
-        { "species": "bellsprout", "minLevel": 12, "maxLevel": 14, "weight": 25 },
-        { "species": "pidgey", "minLevel": 12, "maxLevel": 14, "weight": 25 },
-        { "species": "abra", "minLevel": 8, "maxLevel": 12, "weight": 20 }
+        {
+          "species": "oddish",
+          "minLevel": 12,
+          "maxLevel": 14,
+          "weight": 30
+        },
+        {
+          "species": "bellsprout",
+          "minLevel": 12,
+          "maxLevel": 14,
+          "weight": 25
+        },
+        {
+          "species": "pidgey",
+          "minLevel": 12,
+          "maxLevel": 14,
+          "weight": 25
+        },
+        {
+          "species": "abra",
+          "minLevel": 8,
+          "maxLevel": 12,
+          "weight": 20
+        }
       ],
       "actions": [
         {
@@ -1105,12 +1640,26 @@
             "after_text": "Humph! I heard Bill up at the Cape is a real Pokémaniac. I'm heading to see his rare collection—smell ya later!",
             "prizeMoney": 630,
             "team": [
-              { "species": "pidgeotto", "level": 17 },
-              { "species": "abra", "level": 15 },
-              { "species": "rattata", "level": 15 },
-              { "species": "rival_starter_2", "level": 18 }
+              {
+                "species": "pidgeotto",
+                "level": 17
+              },
+              {
+                "species": "abra",
+                "level": 15
+              },
+              {
+                "species": "rattata",
+                "level": 15
+              },
+              {
+                "species": "rival_starter_2",
+                "level": 18
+              }
             ],
-            "win_effects": { "set_flag": "rival_3_defeated" }
+            "win_effects": {
+              "set_flag": "rival_3_defeated"
+            }
           }
         },
         {
@@ -1128,11 +1677,26 @@
             "after_text": "Incredible! You swept all five challengers on Nugget Bridge!",
             "prizeMoney": 1120,
             "team": [
-              { "species": "caterpie", "level": 14 },
-              { "species": "pidgey", "level": 14 },
-              { "species": "rattata", "level": 14 },
-              { "species": "oddish", "level": 15 },
-              { "species": "mankey", "level": 18 }
+              {
+                "species": "caterpie",
+                "level": 14
+              },
+              {
+                "species": "pidgey",
+                "level": 14
+              },
+              {
+                "species": "rattata",
+                "level": 14
+              },
+              {
+                "species": "oddish",
+                "level": 15
+              },
+              {
+                "species": "mankey",
+                "level": 18
+              }
             ],
             "win_effects": {
               "set_flag": "nugget_gauntlet_won",
@@ -1156,37 +1720,76 @@
             "after_text": "Arrgh! With your ability, you could've been a top Rocket executive!",
             "prizeMoney": 480,
             "team": [
-              { "species": "ekans", "level": 15 },
-              { "species": "zubat", "level": 15 }
+              {
+                "species": "ekans",
+                "level": 15
+              },
+              {
+                "species": "zubat",
+                "level": 15
+              }
             ],
-            "win_effects": { "set_flag": "nugget_rocket_defeated" }
+            "win_effects": {
+              "set_flag": "nugget_rocket_defeated"
+            }
           }
         }
       ],
       "exits": [
-        { "direction": "South", "target": "cerulean_city" },
+        {
+          "direction": "South",
+          "target": "cerulean_city"
+        },
         {
           "direction": "East",
           "target": "route_25",
           "requires_flag": "nugget_rocket_defeated",
           "blocked_text": "Complete the Nugget Bridge challenge and clear the Team Rocket recruiter before heading east to Cerulean Cape."
         }
-      ]
+      ],
+      "has_water": true
     },
     "route_25": {
       "name": "Route 25 — Cerulean Cape",
       "region": "Route 25",
       "description": "A windswept cliffside trail overlooking the northern sea. Wildflowers sway beside the path leading straight to the eccentric inventor Bill's timber Sea Cottage.",
       "wild_encounters": [
-        { "species": "oddish", "minLevel": 12, "maxLevel": 14, "weight": 30 },
-        { "species": "bellsprout", "minLevel": 12, "maxLevel": 14, "weight": 25 },
-        { "species": "abra", "minLevel": 10, "maxLevel": 12, "weight": 20 },
-        { "species": "pidgey", "minLevel": 13, "maxLevel": 14, "weight": 25 }
+        {
+          "species": "oddish",
+          "minLevel": 12,
+          "maxLevel": 14,
+          "weight": 30
+        },
+        {
+          "species": "bellsprout",
+          "minLevel": 12,
+          "maxLevel": 14,
+          "weight": 25
+        },
+        {
+          "species": "abra",
+          "minLevel": 10,
+          "maxLevel": 12,
+          "weight": 20
+        },
+        {
+          "species": "pidgey",
+          "minLevel": 13,
+          "maxLevel": 14,
+          "weight": 25
+        }
       ],
       "exits": [
-        { "direction": "West", "target": "nugget_bridge" },
-        { "direction": "Sea Cottage", "target": "bills_cottage" }
-      ]
+        {
+          "direction": "West",
+          "target": "nugget_bridge"
+        },
+        {
+          "direction": "Sea Cottage",
+          "target": "bills_cottage"
+        }
+      ],
+      "has_water": true
     },
     "bills_cottage": {
       "name": "Bill's Sea Cottage",
@@ -1210,7 +1813,10 @@
                 "give_item": "ss-ticket",
                 "reply": "A blinding flash fills the room, and Bill steps out fully human again! 'Whew, thanks a million! I can't stand fancy parties, so take my S.S. Ticket for the luxury cruise liner S.S. Anne in Vermilion City!'"
               },
-              { "label": "Wait a moment", "reply": "Come on, pal—don't leave me stuck like this!" }
+              {
+                "label": "Wait a moment",
+                "reply": "Come on, pal—don't leave me stuck like this!"
+              }
             ]
           }
         },
@@ -1223,13 +1829,19 @@
             "speaker": "Bill",
             "text": "Head back through Cerulean City and down to Vermilion Harbor with that S.S. Ticket. The S.S. Anne's Captain knows secrets every trainer needs!",
             "choices": [
-              { "label": "Thanks, Bill!", "reply": "See ya around, buddy!" }
+              {
+                "label": "Thanks, Bill!",
+                "reply": "See ya around, buddy!"
+              }
             ]
           }
         }
       ],
       "exits": [
-        { "direction": "Outside", "target": "route_25" }
+        {
+          "direction": "Outside",
+          "target": "route_25"
+        }
       ]
     },
     "cerulean_burgled_house": {
@@ -1244,8 +1856,14 @@
         }
       ],
       "exits": [
-        { "direction": "Front Door", "target": "cerulean_city" },
-        { "direction": "Backyard Hole", "target": "cerulean_backyard" }
+        {
+          "direction": "Front Door",
+          "target": "cerulean_city"
+        },
+        {
+          "direction": "Backyard Hole",
+          "target": "cerulean_backyard"
+        }
       ]
     },
     "cerulean_backyard": {
@@ -1267,8 +1885,14 @@
             "after_text": "Okay, okay! I'll give back the TM! I'm outta here!",
             "prizeMoney": 544,
             "team": [
-              { "species": "machop", "level": 17 },
-              { "species": "drowzee", "level": 17 }
+              {
+                "species": "machop",
+                "level": 17
+              },
+              {
+                "species": "drowzee",
+                "level": 17
+              }
             ],
             "win_effects": {
               "set_flag": "cerulean_rocket_defeated",
@@ -1279,7 +1903,10 @@
         }
       ],
       "exits": [
-        { "direction": "Back Inside", "target": "cerulean_burgled_house" }
+        {
+          "direction": "Back Inside",
+          "target": "cerulean_burgled_house"
+        }
       ]
     }
   }
