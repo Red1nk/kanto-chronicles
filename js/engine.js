@@ -11,6 +11,41 @@ import {
   stageMultiplier
 } from "./battle.js";
 
+const NON_BATTLER_DECLINES = {
+  talk_mom: "Oh sweetheart, I'm not much of a battler—I'll leave the Pokémon battles to you! Just remember to rest whenever you're tired.",
+  talk_daisy: "Hehe, I prefer tea and Town Maps over battling! Save your energy for my little brother Blue!",
+  talk_oak_before_parcel: "Haha! In my youth I was a serious Trainer, but these old bones are retired from battling. Go test your partner on Route 1!",
+  talk_oak_general: "Haha! I'm retired from battling these days—show me your progress by filling that Pokédex!",
+  two_island_father: "I'm far too worried about Lostelle to battle right now—please check Berry Forest on Three Island!",
+  talk_homeowner: "My Pokémon are still shaken up from Team Rocket's break-in! Please stop that Grunt in the backyard!",
+  safari_warden_teeth: "Hefoo... my teeth! Once I can speak properly again, maybe—not right now!"
+};
+
+const SKIP_ASK_BATTLE_IDS = new Set([
+  "choose_starter",
+  "deliver_oaks_parcel",
+  "choose_fossil",
+  "choose_hitmon",
+  "cinnabar_quiz_machine",
+  "help_bill",
+  "help_captain",
+  "rescue_mr_fuji",
+  "magikarp_salesman",
+  "oaks_aide_flash",
+  "celadon_tea_lady"
+]);
+
+const REGION_NPC_POOLS = [
+  { match: /pallet|route 1|viridian/i, minLv: 4, maxLv: 8, count: 1, pool: ["pidgey", "rattata", "caterpie", "nidoran-m", "nidoran-f", "spearow", "pikachu"] },
+  { match: /pewter|mt\. moon|route 3|route 2/i, minLv: 10, maxLv: 14, count: 2, pool: ["geodude", "sandshrew", "jigglypuff", "clefairy", "zubat", "mankey"] },
+  { match: /cerulean|route 4|route 24|route 25/i, minLv: 16, maxLv: 20, count: 2, pool: ["psyduck", "oddish", "bellsprout", "abra", "horsea", "staryu", "pidgeotto"] },
+  { match: /vermilion|s\.s\. anne|rock tunnel|route 5|route 6|route 9|route 10|route 11/i, minLv: 20, maxLv: 25, count: 2, pool: ["pikachu", "voltorb", "machop", "drowzee", "growlithe", "diglett", "magnemite"] },
+  { match: /lavender|celadon|rocket hideout|route 7|route 8/i, minLv: 26, maxLv: 32, count: 2, pool: ["vulpix", "gloom", "meowth", "gastly", "cubone", "eevee", "poliwhirl", "kadabra"] },
+  { match: /saffron|silph|fuchsia|safari|cycling|route 12|route 13|route 16/i, minLv: 34, maxLv: 40, count: 3, pool: ["hypno", "machoke", "venomoth", "weezing", "scyther", "dodrio", "haunter", "golduck"] },
+  { match: /cinnabar|seafoam|victory|indigo|route 19|route 23/i, minLv: 42, maxLv: 50, count: 3, pool: ["rapidash", "arcanine", "dewgong", "magmar", "electabuzz", "rhydon", "alakazam", "lapras"] },
+  { match: /sevii|island|berry|cerulean cave/i, minLv: 46, maxLv: 56, count: 3, pool: ["rapidash", "fearow", "machamp", "gengar", "dragonair", "lapras", "snorlax", "rhydon"] }
+];
+
 const SAVE_KEY = "kanto_chronicles_save_v1";
 const MODS_KEY = "kanto_chronicles_mods_v1";
 
@@ -467,6 +502,58 @@ export class GameEngine {
     this.emit();
   }
 
+  isTalkableNpcAction(act) {
+    if (!act || SKIP_ASK_BATTLE_IDS.has(act.id)) return false;
+    if (act.type === "trainer") return false;
+    if (act.type === "dialogue") return true;
+    if (act.subtitle === "NPC") return true;
+    return /^(talk to|chat with|speak with)/i.test(act.label || "");
+  }
+
+  buildNpcBattleConfig(actionId, speakerName) {
+    const room = this.getCurrentRoom();
+    const regionKey = `${room?.region || ""} ${room?.name || ""}`;
+    const tier = REGION_NPC_POOLS.find((t) => t.match.test(regionKey)) || REGION_NPC_POOLS[0];
+    const team = [];
+    const used = new Set();
+    for (let i = 0; i < tier.count; i++) {
+      let pick = tier.pool[Math.floor(Math.random() * tier.pool.length)];
+      if (used.has(pick)) {
+        pick = tier.pool[(i + Math.floor(Math.random() * tier.pool.length)) % tier.pool.length];
+      }
+      used.add(pick);
+      const level = tier.minLv + Math.floor(Math.random() * (tier.maxLv - tier.minLv + 1));
+      team.push({ species: pick, level });
+    }
+    const maxLv = Math.max(...team.map((t) => t.level));
+    return {
+      id: `npc_spar_${actionId}_${Date.now()}`,
+      name: speakerName || "Local Trainer",
+      intro: "You want a friendly Pokémon battle? Sure thing—let's see what your team can do!",
+      after_text: "Whoa, great match! Your Pokémon are really well trained—come spar again anytime!",
+      prizeMoney: maxLv * 24,
+      team
+    };
+  }
+
+  attachNpcBattleChoice(actionId, dlg) {
+    if (!dlg || SKIP_ASK_BATTLE_IDS.has(actionId)) return dlg;
+    const hasAsk = (dlg.choices || []).some((c) => c._npcBattleOption);
+    if (hasAsk) return dlg;
+    const decline = NON_BATTLER_DECLINES[actionId];
+    const battleChoice = decline
+      ? { label: "Ask to battle", _npcBattleOption: true, reply: decline }
+      : {
+          label: "Ask to battle",
+          _npcBattleOption: true,
+          _startNpcSpar: { actionId, speaker: dlg.speaker }
+        };
+    return {
+      ...dlg,
+      choices: [...(dlg.choices || []), battleChoice]
+    };
+  }
+
   triggerRoomAction(actionId) {
     if (this.state.activeBattle) return;
     const room = this.getCurrentRoom();
@@ -480,7 +567,7 @@ export class GameEngine {
     }
 
     if (act.type === "dialogue" && act.dialogue) {
-      this.state.activeDialogue = act.dialogue;
+      this.state.activeDialogue = this.attachNpcBattleChoice(act.id, act.dialogue);
       this.emit();
       return;
     }
@@ -492,6 +579,20 @@ export class GameEngine {
         return;
       }
       this.startBattle(act.trainer);
+      this.emit();
+      return;
+    }
+
+    // Turn plain log-only NPCs ("Talk to ...", subtitle: "NPC") into interactive dialogues with an optional "Ask to battle" choice!
+    if (this.isTalkableNpcAction(act) && act.log && !act.give_item && !act.give_pokemon && !act.set_flag) {
+      const colonIdx = act.log.indexOf(":");
+      const speaker = colonIdx > 0 && colonIdx < 32 ? act.log.slice(0, colonIdx).trim() : act.label.replace(/^(Talk to|Chat with|Speak with)\s+(the\s+)?/i, "");
+      const body = colonIdx > 0 && colonIdx < 32 ? act.log.slice(colonIdx + 1).trim().replace(/^["']|["']$/g, "") : act.log;
+      this.state.activeDialogue = this.attachNpcBattleChoice(act.id, {
+        speaker,
+        text: body,
+        choices: [{ label: "Say goodbye", reply: "Take care out there!" }]
+      });
       this.emit();
       return;
     }
@@ -508,6 +609,17 @@ export class GameEngine {
     if (!choice) return;
 
     this.state.activeDialogue = null;
+    if (choice._startNpcSpar) {
+      if (!this.state.party.some((p) => p.currentHp > 0)) {
+        this.addLog(`${dlg.speaker}: "Looks like you don't have a healthy Pokémon right now—come back once you're ready to battle!"`, "system");
+        this.emit();
+        return;
+      }
+      const cfg = this.buildNpcBattleConfig(choice._startNpcSpar.actionId, choice._startNpcSpar.speaker);
+      this.startBattle(cfg);
+      this.emit();
+      return;
+    }
     if (choice.reply) {
       this.addLog(`${dlg.speaker}: "${choice.reply}"`);
     }
