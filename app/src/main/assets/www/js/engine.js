@@ -335,18 +335,25 @@ export class GameEngine {
     if (eff.set_starter) {
       this.state.starterId = eff.set_starter;
     }
-    if (eff.give_item) {
-      const items = Array.isArray(eff.give_item) ? eff.give_item : [eff.give_item];
-      for (const entry of items) {
-        if (typeof entry === "string") this.addItem(entry, 1);
-        else this.addItem(entry.id, entry.qty || 1);
-      }
+    // Log narrative prose FIRST so rewards appear after the action description
+    if (eff.log) {
+      this.addLog(eff.log, eff.logKind || "normal");
     }
     if (eff.take_item) {
       const items = Array.isArray(eff.take_item) ? eff.take_item : [eff.take_item];
       for (const entry of items) {
         if (typeof entry === "string") this.removeItem(entry, 1);
         else this.removeItem(entry.id, entry.qty || 1);
+      }
+    }
+    if (eff.give_pokemon) {
+      this.givePokemon(eff.give_pokemon.species, eff.give_pokemon.level || 5);
+    }
+    if (eff.give_item) {
+      const items = Array.isArray(eff.give_item) ? eff.give_item : [eff.give_item];
+      for (const entry of items) {
+        if (typeof entry === "string") this.addItem(entry, 1);
+        else this.addItem(entry.id, entry.qty || 1);
       }
     }
     if (eff.give_badge) {
@@ -358,16 +365,13 @@ export class GameEngine {
     }
     if (eff.give_money) {
       this.state.money += eff.give_money;
-      this.addLog(`Received ₽${eff.give_money}.`, "important");
-    }
-    if (eff.give_pokemon) {
-      this.givePokemon(eff.give_pokemon.species, eff.give_pokemon.level || 5);
+      this.addLog(
+        eff.give_money >= 0 ? `Received ₽${eff.give_money}.` : `Paid ₽${Math.abs(eff.give_money)}.`,
+        "important"
+      );
     }
     if (eff.heal_party) {
       this.healParty();
-    }
-    if (eff.log) {
-      this.addLog(eff.log, eff.logKind || "normal");
     }
     if (eff.teleport) {
       this.moveToRoom(eff.teleport, true);
@@ -411,12 +415,24 @@ export class GameEngine {
       this.state.respawnRoomId = targetId;
     }
 
-    this.addLog(`— ${nextRoom.name} —`, "system");
-    if (nextRoom.description) {
-      this.addLog(nextRoom.description);
+    // Check if an on_enter trigger immediately teleports us (e.g., Oak's Route 1 ambush)
+    const teleportTrigger = (nextRoom.on_enter || []).find(
+      (t) => t.teleport && this.checkConditions(t)
+    );
+    if (teleportTrigger) {
+      this.applyEffects(teleportTrigger);
+      this.emit();
+      return;
     }
 
-    // Fire conditional on_enter events
+    // Keep log crisp: on normal travel start fresh for the new room; on story teleport preserve the trigger text
+    if (skipExitCheck) {
+      this.addLog(`Entered ${nextRoom.name}.`, "system");
+    } else {
+      this.state.log = [{ text: `Entered ${nextRoom.name}.`, kind: "system" }];
+    }
+
+    // Fire remaining conditional on_enter events
     for (const trigger of nextRoom.on_enter || []) {
       if (this.checkConditions(trigger)) {
         this.applyEffects(trigger);

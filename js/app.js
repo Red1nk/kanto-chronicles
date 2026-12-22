@@ -102,12 +102,30 @@ function renderExploreTab(state) {
     return;
   }
 
-  // Room prose
+  // Room prose (shown once cleanly at the top)
   if (room?.description) {
     html += `<p class="prose-block">${esc(room.description)}</p>`;
   }
 
-  // Active dialogue box
+  // Recent narrative log (events in this room in chronological order)
+  const recent = state.log.slice(-10);
+  if (recent.length) {
+    html += `<div class="log-stream">`;
+    for (const entry of recent) {
+      const cls =
+        entry.kind === "system"
+          ? "log-system"
+          : entry.kind === "important"
+          ? "log-important"
+          : entry.kind === "danger"
+          ? "log-danger"
+          : "";
+      html += `<div class="log-line ${cls}">${esc(entry.text)}</div>`;
+    }
+    html += `</div>`;
+  }
+
+  // Active dialogue box at the bottom so auto-scroll always keeps it visible
   if (dlg) {
     html += `
       <div class="dialogue-box">
@@ -116,22 +134,6 @@ function renderExploreTab(state) {
       </div>
     `;
   }
-
-  // Recent narrative log
-  const recent = state.log.slice(-14);
-  html += `<div class="log-stream">`;
-  for (const entry of recent) {
-    const cls =
-      entry.kind === "system"
-        ? "log-system"
-        : entry.kind === "important"
-        ? "log-important"
-        : entry.kind === "danger"
-        ? "log-danger"
-        : "";
-    html += `<div class="log-line ${cls}">${esc(entry.text)}</div>`;
-  }
-  html += `</div>`;
 
   mainPaneEl.innerHTML = html;
   mainPaneEl.scrollTop = mainPaneEl.scrollHeight;
