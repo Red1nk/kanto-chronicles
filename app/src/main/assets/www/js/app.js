@@ -96,6 +96,49 @@ function renderExploreTab(state) {
 
   let html = "";
 
+  if (state.activeSlots) {
+    const coins = state.coins || 0;
+    const res = state.lastSlotResult || { reels: ["7", "★", "7"], message: "Insert Coins and spin the reels! Match symbols to win Coins for the Prize Exchange.", kind: "system" };
+    const msgCls = res.kind === "important" ? "log-important" : res.kind === "danger" ? "log-danger" : "log-system";
+    html += `
+      <h2 class="section-heading">Celadon Game Corner</h2>
+      <div class="roster-item">
+        <div class="roster-header">
+          <span class="roster-name">Slot Machine</span>
+          <span class="combatant-sub">Coins: ${coins} · Money: ₽${state.money}</span>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:1.55rem;text-align:center;letter-spacing:0.18em;padding:14px 0;color:var(--accent-amber);">
+          [ ${esc(res.reels[0])} ] [ ${esc(res.reels[1])} ] [ ${esc(res.reels[2])} ]
+        </div>
+        <div class="log-line ${msgCls}" style="border-bottom:none;text-align:center;">${esc(res.message)}</div>
+        <div class="inline-actions">
+          <button class="action-btn primary center-label" data-slot-spin="3">Spin (3 Coins)</button>
+          <button class="action-btn primary center-label" data-slot-spin="15">5× Spin (15 Coins)</button>
+        </div>
+        <div class="inline-actions">
+          <button class="action-btn center-label" data-buy-coins="50:1000">Buy 50 Coins (₽1000)</button>
+          <button class="action-btn center-label" data-buy-coins="500:10000">Buy 500 Coins (₽10000)</button>
+        </div>
+      </div>
+
+      <h3 class="section-heading" style="margin-top:14px;">Prize Exchange</h3>
+      <div class="btn-stack">
+        <button class="action-btn" data-redeem-prize="abra" ${coins < 180 ? "disabled" : ""}><span>Abra (Lv. 9)</span><span class="btn-sub">180 Coins</span></button>
+        <button class="action-btn" data-redeem-prize="rare-candy" ${coins < 400 ? "disabled" : ""}><span>Rare Candy</span><span class="btn-sub">400 Coins</span></button>
+        <button class="action-btn" data-redeem-prize="clefairy" ${coins < 500 ? "disabled" : ""}><span>Clefairy (Lv. 12)</span><span class="btn-sub">500 Coins</span></button>
+        <button class="action-btn" data-redeem-prize="tm13-ice-beam" ${coins < 1500 ? "disabled" : ""}><span>TM13 Ice Beam</span><span class="btn-sub">1,500 Coins</span></button>
+        <button class="action-btn" data-redeem-prize="tm24-thunderbolt" ${coins < 1500 ? "disabled" : ""}><span>TM24 Thunderbolt</span><span class="btn-sub">1,500 Coins</span></button>
+        <button class="action-btn" data-redeem-prize="dratini" ${coins < 2800 ? "disabled" : ""}><span>Dratini (Lv. 18)</span><span class="btn-sub">2,800 Coins</span></button>
+        <button class="action-btn" data-redeem-prize="scyther" ${coins < 5500 ? "disabled" : ""}><span>Scyther (Lv. 25)</span><span class="btn-sub">5,500 Coins</span></button>
+        <button class="action-btn" data-redeem-prize="porygon" ${coins < 6500 ? "disabled" : ""}><span>Porygon (Lv. 26)</span><span class="btn-sub">6,500 Coins</span></button>
+      </div>
+    `;
+    mainPaneEl.innerHTML = html;
+    controlDeckEl.classList.remove("hidden");
+    controlDeckEl.innerHTML = `<button class="action-btn center-label" data-close-slots="1">Step away from the machines</button>`;
+    return;
+  }
+
   if (state.activePc) {
     html += `<h2 class="section-heading">Bill's PC — Pokémon Storage</h2>`;
     html += `<div class="deck-label" style="margin-bottom:6px;">Your Party (${state.party.length}/6)</div><div class="btn-stack" style="margin-bottom:14px;">`;
@@ -234,8 +277,9 @@ function renderExploreTab(state) {
   const hasCenter = Boolean(room?.pokecenter);
   const hasRestSpot = Boolean(room?.rest_spot);
   const hasMart = Array.isArray(room?.pokemart) && room.pokemart.length > 0;
+  const hasGameCorner = Boolean(room?.game_corner);
 
-  if (hasGrass || hasWater || hasCenter || hasRestSpot || hasMart || actions.length) {
+  if (hasGrass || hasWater || hasCenter || hasRestSpot || hasMart || hasGameCorner || actions.length) {
     deck += `<div class="deck-label">Actions</div><div class="btn-stack">`;
     if (hasCenter) {
       deck += `<button class="action-btn heal" data-pokecenter="1"><span>Talk to Nurse Joy</span><span class="btn-sub">Heal all</span></button>`;
@@ -245,6 +289,9 @@ function renderExploreTab(state) {
     }
     if (hasMart) {
       deck += `<button class="action-btn" data-open-shop="1"><span>Browse Poké Mart</span><span class="btn-sub">Buy supplies</span></button>`;
+    }
+    if (hasGameCorner) {
+      deck += `<button class="action-btn primary" data-open-slots="1"><span>Play Slots & Prize Exchange</span><span class="btn-sub">${state.coins || 0} Coins</span></button>`;
     }
     if (hasGrass) {
       deck += `<button class="action-btn primary" data-search-grass="1"><span>Search tall grass</span><span class="btn-sub">Wild encounter</span></button>`;
@@ -746,6 +793,27 @@ document.addEventListener("click", (e) => {
   }
   if (btn.dataset.pokecenter) {
     engine.usePokeCenter();
+    return;
+  }
+  if (btn.dataset.openSlots) {
+    engine.openSlots();
+    return;
+  }
+  if (btn.dataset.closeSlots) {
+    engine.closeSlots();
+    return;
+  }
+  if (btn.dataset.slotSpin) {
+    engine.spinSlots(Number(btn.dataset.slotSpin));
+    return;
+  }
+  if (btn.dataset.buyCoins) {
+    const [amt, cost] = btn.dataset.buyCoins.split(":").map(Number);
+    engine.buyGameCoins(amt, cost);
+    return;
+  }
+  if (btn.dataset.redeemPrize) {
+    engine.redeemGamePrize(btn.dataset.redeemPrize);
     return;
   }
   if (btn.dataset.openShop) {

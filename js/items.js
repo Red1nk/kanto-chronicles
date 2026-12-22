@@ -224,7 +224,9 @@ export const ITEMS = {
   "tm04-psychic": { id: "tm04-psychic", name: "TM29 Psychic", pocket: "tmhm", price: 0, moveId: "psychic", description: "Teaches Psychic. A powerful telekinetic blast." },
   "tm06-toxic": { id: "tm06-toxic", name: "TM06 Toxic", pocket: "tmhm", price: 0, moveId: "toxic", description: "Teaches Toxic. Inflicts severe poison." },
   "tm38-fire-blast": { id: "tm38-fire-blast", name: "TM38 Fire Blast", pocket: "tmhm", price: 0, moveId: "fire-blast", description: "Teaches Fire Blast. An intense inferno that may burn." },
-  "tm26-earthquake": { id: "tm26-earthquake", name: "TM26 Earthquake", pocket: "tmhm", price: 0, moveId: "earthquake", description: "Teaches Earthquake. A devastating seismic tremor." }
+  "tm26-earthquake": { id: "tm26-earthquake", name: "TM26 Earthquake", pocket: "tmhm", price: 0, moveId: "earthquake", description: "Teaches Earthquake. A devastating seismic tremor." },
+  "tm13-ice-beam": { id: "tm13-ice-beam", name: "TM13 Ice Beam", pocket: "tmhm", price: 0, moveId: "ice-beam", description: "Teaches Ice Beam. Fires a freezing beam that may freeze the target." },
+  "tm24-thunderbolt": { id: "tm24-thunderbolt", name: "TM24 Thunderbolt", pocket: "tmhm", price: 0, moveId: "thunderbolt", description: "Teaches Thunderbolt. A strong electric blast that may paralyze." }
 };
 
 export const BADGE_RANKS = [

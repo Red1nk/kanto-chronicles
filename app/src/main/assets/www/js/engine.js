@@ -138,6 +138,7 @@ export function createInitialState() {
     currentRoomId: "pallet_bedroom",
     respawnRoomId: "pallet_house_1f",
     money: 3000,
+    coins: 0,
     party: [],
     pcBox: [],
     bag: { "fishing-rod": 1 },
@@ -160,6 +161,8 @@ export function createInitialState() {
     activeShop: null,
     activePc: false,
     activeFly: false,
+    activeSlots: false,
+    lastSlotResult: null,
     expShareEnabled: true,
     pendingMoveLearns: []
   };
@@ -521,6 +524,7 @@ export class GameEngine {
     this.state.activeDialogue = null;
     this.state.activePc = false;
     this.state.activeFly = false;
+    this.state.activeSlots = false;
 
     if (!skipExitCheck) {
       const cur = this.getCurrentRoom();
@@ -906,6 +910,126 @@ export class GameEngine {
       this.addLog(room.rest_log || "You take a brief rest. Your Pokémon are restored to full health and PP.", "important");
     } else {
       this.addLog("Nurse Joy: \"Thank you for waiting. We've restored your fighting Pokémon to full health!\"");
+    }
+    this.emit();
+  }
+
+  openSlots() {
+    this.state.activeSlots = true;
+    this.state.activeShop = null;
+    this.state.activeDialogue = null;
+    this.state.activePc = false;
+    this.state.activeFly = false;
+    this.emit();
+  }
+
+  closeSlots() {
+    this.state.activeSlots = false;
+    this.emit();
+  }
+
+  buyGameCoins(amount, cost) {
+    if (this.state.money < cost) {
+      this.state.lastSlotResult = { reels: ["—", "—", "—"], message: `Not enough Pokédollars! Need ₽${cost}.`, kind: "danger" };
+      this.emit();
+      return;
+    }
+    this.state.money -= cost;
+    this.state.coins = (this.state.coins || 0) + amount;
+    this.state.lastSlotResult = { reels: ["★", "★", "★"], message: `Bought ${amount} Coins for ₽${cost}.`, kind: "important" };
+    this.emit();
+  }
+
+  spinSlots(bet = 3) {
+    const coins = this.state.coins || 0;
+    if (coins < bet) {
+      this.state.lastSlotResult = { reels: ["—", "—", "—"], message: `You need at least ${bet} Coins to spin! Buy more at the cashier below.`, kind: "danger" };
+      this.emit();
+      return;
+    }
+    this.state.coins = coins - bet;
+    const mult = Math.max(1, Math.floor(bet / 3));
+    const symbols = ["7", "★", "BAR", "⚡", "●", "🍒"];
+    const weights = [10, 14, 18, 20, 20, 18];
+    const pick = () => {
+      let r = Math.random() * 100;
+      for (let i = 0; i < symbols.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return symbols[i];
+      }
+      return "🍒";
+    };
+    const reels = [pick(), pick(), pick()];
+    let payout = 0;
+    let message = "No match this spin. Try again!";
+    let kind = "normal";
+
+    if (reels[0] === reels[1] && reels[1] === reels[2]) {
+      if (reels[0] === "7") {
+        payout = 300 * mult;
+        message = `JACKPOT!! 7-7-7! You won ${payout} Coins!`;
+        kind = "important";
+      } else if (reels[0] === "★") {
+        payout = 100 * mult;
+        message = `Triple Stars! You won ${payout} Coins!`;
+        kind = "important";
+      } else if (reels[0] === "BAR") {
+        payout = 60 * mult;
+        message = `Triple BAR! You won ${payout} Coins!`;
+        kind = "important";
+      } else if (reels[0] === "🍒") {
+        payout = 45 * mult;
+        message = `Triple Cherries! You won ${payout} Coins!`;
+        kind = "important";
+      } else {
+        payout = 30 * mult;
+        message = `Three of a kind! You won ${payout} Coins!`;
+        kind = "important";
+      }
+    } else if (reels.filter((s) => s === "🍒").length === 2) {
+      payout = 12 * mult;
+      message = `Double Cherries! Won ${payout} Coins!`;
+      kind = "important";
+    } else if (reels[0] === "🍒") {
+      payout = 6 * mult;
+      message = `Cherry on reel 1! Won ${payout} Coins.`;
+      kind = "system";
+    } else if (reels[0] === "7" && reels[1] === "7") {
+      payout = 15 * mult;
+      message = `Double 7s! Won ${payout} Coins!`;
+      kind = "important";
+    }
+
+    this.state.coins += payout;
+    this.state.lastSlotResult = { reels, message, kind };
+    this.emit();
+  }
+
+  redeemGamePrize(prizeId) {
+    const prizes = {
+      abra: { cost: 180, type: "pokemon", species: "abra", level: 9, label: "Abra (Lv. 9)" },
+      clefairy: { cost: 500, type: "pokemon", species: "clefairy", level: 12, label: "Clefairy (Lv. 12)" },
+      dratini: { cost: 2800, type: "pokemon", species: "dratini", level: 18, label: "Dratini (Lv. 18)" },
+      scyther: { cost: 5500, type: "pokemon", species: "scyther", level: 25, label: "Scyther (Lv. 25)" },
+      porygon: { cost: 6500, type: "pokemon", species: "porygon", level: 26, label: "Porygon (Lv. 26)" },
+      "rare-candy": { cost: 400, type: "item", itemId: "rare-candy", label: "Rare Candy" },
+      "tm13-ice-beam": { cost: 1500, type: "item", itemId: "tm13-ice-beam", label: "TM13 Ice Beam" },
+      "tm24-thunderbolt": { cost: 1500, type: "item", itemId: "tm24-thunderbolt", label: "TM24 Thunderbolt" }
+    };
+    const p = prizes[prizeId];
+    if (!p) return;
+    if ((this.state.coins || 0) < p.cost) {
+      this.state.lastSlotResult = { reels: ["—", "—", "—"], message: `Not enough Coins for ${p.label} (need ${p.cost} Coins).`, kind: "danger" };
+      this.emit();
+      return;
+    }
+    this.state.coins -= p.cost;
+    if (p.type === "pokemon") {
+      this.givePokemon(p.species, p.level);
+      this.state.lastSlotResult = { reels: ["★", "★", "★"], message: `Redeemed ${p.label} for ${p.cost} Coins!`, kind: "important" };
+    } else {
+      this.addItem(p.itemId, 1);
+      this.state.lastSlotResult = { reels: ["★", "★", "★"], message: `Redeemed ${p.label} for ${p.cost} Coins!`, kind: "important" };
     }
     this.emit();
   }

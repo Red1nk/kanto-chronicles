@@ -1242,6 +1242,7 @@
     "celadon_game_corner": {
       "name": "Rocket Game Corner",
       "region": "Celadon City",
+      "game_corner": true,
       "description": "Rows of chiming slot machines bathe the smoky hall in amber light. Along the back wall, a nervous Team Rocket Grunt stands stiffly in front of a suspiciously crooked poster.",
       "actions": [
         {
