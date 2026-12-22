@@ -1291,7 +1291,7 @@
             "id": "super_nerd_miguel",
             "name": "Super Nerd Miguel",
             "intro": "Hey, stop! I found these fossils! They're both mine!",
-            "after_text": "Okay! I'll share—you take one, and I'll take the other!",
+            "after_text": "Okay! You won fair and square—go ahead and take both fossils!",
             "prizeMoney": 288,
             "team": [
               {
@@ -1314,36 +1314,74 @@
         },
         {
           "id": "choose_fossil",
-          "label": "Claim an Ancient Fossil",
-          "subtitle": "Helix or Dome",
+          "label": "Claim the Ancient Fossils",
+          "subtitle": "Helix & Dome Fossils",
           "requires_flag": "miguel_defeated",
-          "requires_flag_missing": "fossil_chosen",
+          "requires_flag_missing": [
+            "chose_helix_fossil",
+            "chose_dome_fossil"
+          ],
           "hide_when_unavailable": true,
           "type": "dialogue",
           "dialogue": {
             "speaker": "Fossil Pedestal",
-            "text": "Two prehistoric stones rest before you: the spiral Helix Fossil and the armored Dome Fossil. Miguel watches closely—you may take only one.",
+            "text": "Two prehistoric stones rest before you: the spiral Helix Fossil and the armored Dome Fossil. Miguel steps back in defeat—you can take both fossils to the Cinnabar Island Lab!",
             "choices": [
               {
-                "label": "Take the Helix Fossil",
+                "label": "Take both the Helix Fossil and Dome Fossil",
                 "set_flag": [
                   "fossil_chosen",
-                  "chose_helix_fossil"
-                ],
-                "give_item": "helix-fossil",
-                "reply": "You carefully stow the Helix Fossil in your pack. Miguel claims the Dome Fossil."
-              },
-              {
-                "label": "Take the Dome Fossil",
-                "set_flag": [
-                  "fossil_chosen",
+                  "chose_helix_fossil",
                   "chose_dome_fossil"
                 ],
-                "give_item": "dome-fossil",
-                "reply": "You carefully stow the Dome Fossil in your pack. Miguel claims the Helix Fossil."
+                "give_item": [
+                  {
+                    "id": "helix-fossil",
+                    "qty": 1
+                  },
+                  {
+                    "id": "dome-fossil",
+                    "qty": 1
+                  }
+                ],
+                "reply": "You carefully stow both the Helix Fossil and the Dome Fossil in your pack!"
               }
             ]
           }
+        },
+        {
+          "id": "claim_remaining_helix",
+          "label": "Claim the Remaining Helix Fossil",
+          "subtitle": "Helix Fossil",
+          "requires_flag": [
+            "miguel_defeated",
+            "chose_dome_fossil"
+          ],
+          "requires_flag_missing": "chose_helix_fossil",
+          "hide_when_unavailable": true,
+          "set_flag": [
+            "fossil_chosen",
+            "chose_helix_fossil"
+          ],
+          "give_item": "helix-fossil",
+          "log": "The spiral Helix Fossil still rests on the pedestal—you carefully pack it alongside your other treasures!"
+        },
+        {
+          "id": "claim_remaining_dome",
+          "label": "Claim the Remaining Dome Fossil",
+          "subtitle": "Dome Fossil",
+          "requires_flag": [
+            "miguel_defeated",
+            "chose_helix_fossil"
+          ],
+          "requires_flag_missing": "chose_dome_fossil",
+          "hide_when_unavailable": true,
+          "set_flag": [
+            "fossil_chosen",
+            "chose_dome_fossil"
+          ],
+          "give_item": "dome-fossil",
+          "log": "The armored Dome Fossil still rests on the pedestal—you carefully pack it alongside your other treasures!"
         }
       ],
       "exits": [

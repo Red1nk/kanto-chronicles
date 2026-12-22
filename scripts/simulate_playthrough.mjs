@@ -222,7 +222,7 @@ engine.triggerRoomAction("super_nerd_miguel");
 autoWinCurrentBattle(18);
 engine.triggerRoomAction("choose_fossil");
 engine.chooseDialogueOption(0);
-assert(engine.hasItem("helix-fossil"), "Should claim Helix Fossil");
+assert(engine.hasItem("helix-fossil") && engine.hasItem("dome-fossil"), "Should claim both Helix and Dome Fossils");
 
 stepTo("route_4");
 stepTo("cerulean_city");
