@@ -14,11 +14,40 @@ import {
 const NON_BATTLER_DECLINES = {
   talk_mom: "Oh sweetheart, I'm not much of a battler—I'll leave the Pokémon battles to you! Just remember to rest whenever you're tired.",
   talk_daisy: "Hehe, I prefer tea and Town Maps over battling! Save your energy for my little brother Blue!",
-  talk_oak_before_parcel: "Haha! In my youth I was a serious Trainer, but these old bones are retired from battling. Go test your partner on Route 1!",
-  talk_oak_general: "Haha! I'm retired from battling these days—show me your progress by filling that Pokédex!",
   two_island_father: "I'm far too worried about Lostelle to battle right now—please check Berry Forest on Three Island!",
   talk_homeowner: "My Pokémon are still shaken up from Team Rocket's break-in! Please stop that Grunt in the backyard!",
   safari_warden_teeth: "Hefoo... my teeth! Once I can speak properly again, maybe—not right now!"
+};
+
+const SPECIAL_NPC_TEAMS = {
+  talk_oak_before_parcel: {
+    name: "Professor Oak",
+    intro: "Oho! Challenging me already?! Very well—I still keep my old championship squad sharp. I won't hold back!",
+    after_text: "Magnificent!! Truly magnificent! Your bond with your Pokémon surpasses even my prime! That was the finest battle I've had in decades!",
+    prizeMoney: 10000,
+    team: [
+      { species: "tauros", level: 66, moves: ["body-slam", "hyper-beam", "earthquake", "blizzard"] },
+      { species: "exeggutor", level: 67, moves: ["psychic", "giga-drain", "sleep-powder", "solar-beam"] },
+      { species: "arcanine", level: 68, moves: ["fire-blast", "body-slam", "dig", "take-down"] },
+      { species: "gyarados", level: 68, moves: ["hydro-pump", "hyper-beam", "blizzard", "bite"] },
+      { species: "alakazam", level: 69, moves: ["psychic", "recover", "thunder-wave", "seismic-toss"] },
+      { species: "nidoking", level: 72, moves: ["earthquake", "sludge-bomb", "ice-beam", "thunderbolt"] }
+    ]
+  },
+  talk_oak_general: {
+    name: "Professor Oak",
+    intro: "Oho! You want to test your mettle against my full team? Splendid—Tauros, Nidoking, and the rest have been itching for a real challenge!",
+    after_text: "Magnificent!! Truly magnificent! You defeated my Nidoking and my entire championship squad! Kanto's future is in extraordinary hands!",
+    prizeMoney: 10000,
+    team: [
+      { species: "tauros", level: 66, moves: ["body-slam", "hyper-beam", "earthquake", "blizzard"] },
+      { species: "exeggutor", level: 67, moves: ["psychic", "giga-drain", "sleep-powder", "solar-beam"] },
+      { species: "arcanine", level: 68, moves: ["fire-blast", "body-slam", "dig", "take-down"] },
+      { species: "gyarados", level: 68, moves: ["hydro-pump", "hyper-beam", "blizzard", "bite"] },
+      { species: "alakazam", level: 69, moves: ["psychic", "recover", "thunder-wave", "seismic-toss"] },
+      { species: "nidoking", level: 72, moves: ["earthquake", "sludge-bomb", "ice-beam", "thunderbolt"] }
+    ]
+  }
 };
 
 const SKIP_ASK_BATTLE_IDS = new Set([
@@ -511,6 +540,13 @@ export class GameEngine {
   }
 
   buildNpcBattleConfig(actionId, speakerName) {
+    if (SPECIAL_NPC_TEAMS[actionId]) {
+      const s = SPECIAL_NPC_TEAMS[actionId];
+      return {
+        id: `npc_special_${actionId}_${Date.now()}`,
+        ...s
+      };
+    }
     const room = this.getCurrentRoom();
     const regionKey = `${room?.region || ""} ${room?.name || ""}`;
     const tier = REGION_NPC_POOLS.find((t) => t.match.test(regionKey)) || REGION_NPC_POOLS[0];
