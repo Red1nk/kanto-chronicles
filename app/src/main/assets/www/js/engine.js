@@ -415,7 +415,7 @@ export class GameEngine {
     if (!this.state.visitedRooms.includes(targetId)) {
       this.state.visitedRooms.push(targetId);
     }
-    if (nextRoom.pokecenter) {
+    if (nextRoom.pokecenter || nextRoom.respawn) {
       this.state.respawnRoomId = targetId;
     }
 
@@ -545,10 +545,16 @@ export class GameEngine {
 
   usePokeCenter() {
     const room = this.getCurrentRoom();
-    if (!room?.pokecenter) return;
-    this.state.respawnRoomId = room.id;
-    this.healParty();
-    this.addLog("Nurse Joy: \"Thank you for waiting. We've restored your fighting Pokémon to full health!\"");
+    if (!room?.pokecenter && !room?.rest_spot) return;
+    if (room.pokecenter || room.respawn) {
+      this.state.respawnRoomId = room.id;
+    }
+    this.healParty(Boolean(room.rest_log));
+    if (room.rest_spot) {
+      this.addLog(room.rest_log || "You take a brief rest. Your Pokémon are restored to full health and PP.", "important");
+    } else {
+      this.addLog("Nurse Joy: \"Thank you for waiting. We've restored your fighting Pokémon to full health!\"");
+    }
     this.emit();
   }
 

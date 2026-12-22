@@ -49,7 +49,9 @@
     "pokemon_tower_5f": {
       "name": "Pokémon Tower — 5F Sanctuary",
       "region": "Lavender Town",
-      "pokecenter": true,
+      "rest_spot": true,
+      "rest_label": "Step into the Purified Circle",
+      "rest_log": "A gentle warmth washes over your team inside the warded sanctuary. All HP, PP, and status conditions are restored!",
       "description": "A serene warded circle glows softly on the stone floor, radiating warmth that dispels the tower's chill. Channelers chant quietly in the corners while Haunter drift through the gloom.",
       "wild_encounters": [
         { "species": "gastly", "minLevel": 20, "maxLevel": 24, "weight": 65 },

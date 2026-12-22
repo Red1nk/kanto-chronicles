@@ -6,7 +6,7 @@
     "one_island_harbor": {
       "name": "One Island — Knot Island Harbor",
       "region": "Sevii Islands",
-      "pokecenter": true,
+      "flyable": true,
       "description": "Warm volcanic breezes roll off the southern archipelago. Bill waves from the timber dock beside the gleaming Pokémon Network Center, while the Seagallop Ferry idles ready to sail between Kanto and the Sevii Islands.",
       "on_enter": [
         {
@@ -97,7 +97,9 @@
     "kindle_road": {
       "name": "Kindle Road & Ember Spa",
       "region": "One Island",
-      "pokecenter": true,
+      "rest_spot": true,
+      "rest_label": "Soak in Ember Spa Hot Springs",
+      "rest_log": "The steaming geothermal spring restores your entire party to full health and PP!",
       "description": "Steaming geothermal pools bubble beside black basalt cliffs leading north to the smoking cone of Mt. Ember. Soaking briefly in Ember Spa restores every ounce of your team's stamina.",
       "wild_encounters": [
         { "species": "ponyta", "minLevel": 34, "maxLevel": 38, "weight": 35 },
@@ -307,7 +309,8 @@
     "six_island_dotted_hole": {
       "name": "Six Island — Dotted Hole",
       "region": "Sevii Islands",
-      "pokecenter": true,
+      "rest_spot": true,
+      "rest_label": "Rest at Ruin Valley Camp",
       "description": "Ancient Braille inscriptions line a sealed steel door tucked inside Ruin Valley. Using HM01 Cut splits the weathered seal open, revealing a shimmering azure gem—before a sly Rocket Scientist snatches it!",
       "actions": [
         {
@@ -328,7 +331,8 @@
     "five_island_meadow": {
       "name": "Five Island — Rocket Warehouse",
       "region": "Sevii Islands",
-      "pokecenter": true,
+      "rest_spot": true,
+      "rest_label": "Rest at Five Island Harbor",
       "description": "Salt marshes frame an armored steel warehouse bearing the faded red 'R'. With both passwords in hand, the reinforced blast door slides open to reveal Team Rocket's final holdout.",
       "actions": [
         {

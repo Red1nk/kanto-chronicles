@@ -406,7 +406,6 @@
     "hall_of_fame": {
       "name": "Pokémon League — Hall of Fame",
       "region": "Indigo Plateau",
-      "pokecenter": true,
       "description": "A hushed white sanctuary gleaming with gilded pedestals. Professor Oak places your six Poké Balls onto the recording console as chime after chime immortalizes your team in Kanto history.",
       "actions": [
         {

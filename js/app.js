@@ -214,13 +214,16 @@ function renderExploreTab(state) {
   const actions = (room?.actions || []).filter((a) => !a.hide_when_unavailable || engine.checkConditions(a));
   const hasGrass = (room?.wild_encounters || []).length > 0;
   const hasCenter = Boolean(room?.pokecenter);
+  const hasRestSpot = Boolean(room?.rest_spot);
   const hasMart = Array.isArray(room?.pokemart) && room.pokemart.length > 0;
 
-  if (hasGrass || hasCenter || hasMart || actions.length) {
+  if (hasGrass || hasCenter || hasRestSpot || hasMart || actions.length) {
     deck += `<div class="deck-label">Actions</div><div class="btn-stack">`;
     if (hasCenter) {
       deck += `<button class="action-btn heal" data-pokecenter="1"><span>Talk to Nurse Joy</span><span class="btn-sub">Heal all</span></button>`;
       deck += `<button class="action-btn" data-open-pc="1"><span>Access Bill's PC</span><span class="btn-sub">Box (${state.pcBox.length})</span></button>`;
+    } else if (hasRestSpot) {
+      deck += `<button class="action-btn heal" data-pokecenter="1"><span>${esc(room.rest_label || "Rest & recover")}</span><span class="btn-sub">Heal all</span></button>`;
     }
     if (hasMart) {
       deck += `<button class="action-btn" data-open-shop="1"><span>Browse Poké Mart</span><span class="btn-sub">Buy supplies</span></button>`;

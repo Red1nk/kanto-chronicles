@@ -38,7 +38,7 @@
     "pallet_house_1f": {
       "name": "Mom's House",
       "region": "Pallet Town",
-      "pokecenter": true,
+      "respawn": true,
       "description": "The living room smells of toasted bread and fresh cedar. Your mother sits by the table watching a travelogue on television. A warm doorway opens out onto Pallet Town's quiet dirt lane.",
       "actions": [
         {
