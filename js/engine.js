@@ -50,7 +50,7 @@ export function createInitialState() {
     pokedexCaught: [],
     log: [
       {
-        text: "Welcome to Kanto. Your journey begins in a quiet second-floor bedroom in Pallet Town.",
+        text: "Today is the day you finally set out as a Pokémon Trainer. Professor Oak next door invited both you and his grandson Blue to his lab to receive your very first Pokémon.",
         kind: "system"
       }
     ],
@@ -469,12 +469,9 @@ export class GameEngine {
 
     if (act.type === "trainer" && act.trainer) {
       if (this.state.defeatedTrainers[act.trainer.id]) {
-        this.addLog(act.trainer.after_text || `${act.trainer.name}: "You're a strong trainer!"`, "normal");
+        this.addLog(act.trainer.after_text ? `${act.trainer.name}: "${act.trainer.after_text}"` : `${act.trainer.name}: "You're a strong trainer!"`, "normal");
         this.emit();
         return;
-      }
-      if (act.trainer.intro) {
-        this.addLog(`${act.trainer.name}: "${act.trainer.intro}"`);
       }
       this.startBattle(act.trainer);
       this.emit();
@@ -609,14 +606,25 @@ export class GameEngine {
 
     const isWild = Boolean(config.isWild);
     const firstEnemy = enemyTeam[0];
-    const introLine = isWild
-      ? `A wild ${firstEnemy.name} (Lv. ${firstEnemy.level}) appeared!`
-      : `${config.name || "Trainer"} wants to battle! ${config.name || "Trainer"} sent out ${firstEnemy.name} (Lv. ${firstEnemy.level})!`;
+    const introLogs = [];
+    if (config.intro) {
+      introLogs.push({
+        text: isWild ? config.intro : `${config.name || "Trainer"}: "${config.intro}"`,
+        kind: "normal"
+      });
+    }
+    introLogs.push({
+      text: isWild
+        ? `A wild ${firstEnemy.name} (Lv. ${firstEnemy.level}) appeared!`
+        : `${config.name || "Trainer"} sent out ${firstEnemy.name} (Lv. ${firstEnemy.level})!`,
+      kind: "important"
+    });
 
     this.state.activeBattle = {
       isWild,
       id: config.id || null,
       trainerName: config.name || "Wild",
+      afterText: config.after_text || null,
       prizeMoney: config.prizeMoney || 0,
       winEffects: config.win_effects || null,
       uncatchable: Boolean(config.uncatchable),
@@ -627,7 +635,7 @@ export class GameEngine {
       enemyStages: { attack: 0, defense: 0, speed: 0 },
       mustSwitch: false,
       subMenu: null,
-      logs: [{ text: introLine, kind: "important" }]
+      logs: introLogs
     };
   }
 
@@ -812,13 +820,19 @@ export class GameEngine {
         if (!b.isWild) {
           if (b.id) this.state.defeatedTrainers[b.id] = true;
           if (b.prizeMoney > 0) {
-            this.state.money += b.prizeMoney;
             this.addLog(`Defeated ${b.trainerName}! Won ₽${b.prizeMoney}.`, "important");
+            this.state.money += b.prizeMoney;
           } else {
             this.addLog(`Defeated ${b.trainerName}!`, "important");
           }
+          if (b.afterText) {
+            this.addLog(`${b.trainerName}: "${b.afterText}"`, "normal");
+          }
         } else {
           this.addLog(`Defeated wild ${enemyMon.name}!`, "normal");
+          if (b.afterText) {
+            this.addLog(b.afterText, "normal");
+          }
         }
         const winEff = b.winEffects;
         this.state.activeBattle = null;

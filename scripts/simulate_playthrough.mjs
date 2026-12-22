@@ -116,9 +116,20 @@ assert(engine.hasItem("potion"), "Should withdraw Potion from bedroom PC");
 stepTo("pallet_house_1f");
 stepTo("pallet_town");
 
-// Walk north to Route 1 -> Oak ambush teleports to oaks_lab
-engine.moveToRoom("route_1");
-assert(engine.state.currentRoomId === "oaks_lab", "Oak ambush should teleport to oaks_lab");
+// Visit Oak's Lab BEFORE Route 1 -> verify Blue & Aide explain Oak stepped out!
+stepTo("oaks_lab");
+engine.triggerRoomAction("lab_blue_waiting");
+assert(engine.state.activeDialogue?.speaker.includes("Blue"), "Blue should be waiting in Oak's Lab");
+engine.chooseDialogueOption(0);
+stepTo("pallet_town");
+
+// Walk north to Route 1 -> Oak's interactive dialogue stops you -> follow him to Oak's Lab -> 3-beat intro with Blue & Oak!
+stepTo("route_1");
+assert(engine.state.activeDialogue?.speaker === "Professor Oak", "Oak should stop you in dialogue on Route 1");
+engine.chooseDialogueOption(0); // Follow Professor Oak to his Lab
+assert(engine.state.currentRoomId === "oaks_lab", "Following Oak should bring you into oaks_lab");
+engine.chooseDialogueOption(0); // Listen to Professor Oak
+engine.chooseDialogueOption(0); // Approach the table to choose
 
 // Choose Bulbasaur
 engine.triggerRoomAction("choose_starter");
@@ -139,6 +150,8 @@ engine.moveToRoom("route_2_south");
 assert(engine.state.currentRoomId === "viridian_city", "Route 2 must be blocked before Oak's Parcel");
 
 stepTo("viridian_mart");
+assert(engine.state.activeDialogue?.speaker === "Poké Mart Clerk", "Clerk should open dialogue for Oak's Parcel");
+engine.chooseDialogueOption(0);
 assert(engine.hasItem("oaks-parcel"), "Should receive Oak's Parcel in Viridian Mart");
 stepTo("viridian_city");
 stepTo("route_1");
@@ -196,9 +209,11 @@ engine.triggerRoomAction("gym_leader_brock");
 autoWinCurrentBattle(16);
 assert(engine.hasBadge("boulder-badge"), "Should earn Boulder Badge (#1)");
 
-// Route 3 (Running Shoes) -> Mt. Moon (Helix Fossil) -> Route 4 -> Cerulean
+// Route 3 (Running Shoes dialogue) -> Mt. Moon (Helix Fossil) -> Route 4 -> Cerulean
 stepTo("pewter_city");
 stepTo("route_3");
+assert(engine.state.activeDialogue?.speaker === "Professor Oak's Aide", "Oak's Aide should present Running Shoes");
+engine.chooseDialogueOption(0);
 assert(engine.hasItem("running-shoes"), "Should receive Running Shoes on Route 3");
 stepTo("mt_moon_entrance");
 stepTo("mt_moon_1f");
@@ -554,6 +569,8 @@ stepTo("route_6");
 stepTo("vermilion_city");
 stepTo("vermilion_harbor");
 stepTo("one_island_harbor");
+assert(engine.state.activeDialogue?.speaker === "Bill", "Bill should welcome you to One Island");
+engine.chooseDialogueOption(0);
 assert(engine.hasItem("tri-pass"), "Should receive Tri-Pass on One Island");
 
 // Mt. Ember Ruby

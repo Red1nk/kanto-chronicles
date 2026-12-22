@@ -838,6 +838,12 @@
           "take_item": "old-amber",
           "give_pokemon": { "species": "aerodactyl", "level": 30 },
           "log": "The regeneration chamber chimes! Your Old Amber has been revived into a prehistoric Aerodactyl (Lv. 30)!"
+        },
+        {
+          "id": "talk_fossil_scientist",
+          "label": "Talk to the Fossil Researcher",
+          "subtitle": "NPC",
+          "log": "Scientist: \"Bring us any prehistoric fossils—like the Helix Fossil, Dome Fossil from Mt. Moon, or Old Amber from Pewter Museum—and our regeneration pods will restore them to life!\""
         }
       ],
       "exits": [

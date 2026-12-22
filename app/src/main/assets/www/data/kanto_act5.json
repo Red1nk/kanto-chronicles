@@ -11,10 +11,18 @@
       "on_enter": [
         {
           "requires_flag_missing": "tri_pass_received",
-          "set_flag": "tri_pass_received",
-          "give_item": "tri-pass",
-          "log": "Bill greets you at the dock: 'Welcome to One Island, Champion! Take this Tri-Pass so you can ferry across the first three islands—and stop by the Network Center to meet my friend Celio!'",
-          "logKind": "important"
+          "open_dialogue": {
+            "speaker": "Bill",
+            "text": "Welcome to One Island, Champion! Thanks for taking the Seagallop Ferry out here. My friend Celio inside the Network Center is building a machine to link Kanto's PC network with distant regions—take this Tri-Pass so you can sail freely between One, Two, and Three Island!",
+            "choices": [
+              {
+                "label": "Accept the Tri-Pass",
+                "set_flag": "tri_pass_received",
+                "give_item": "tri-pass",
+                "reply": "Head right into the One Island Pokémon Network Center whenever you're ready to meet Celio!"
+              }
+            ]
+          }
         }
       ],
       "exits": [

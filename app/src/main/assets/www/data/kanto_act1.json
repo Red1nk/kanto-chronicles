@@ -125,37 +125,68 @@
       "description": "Tall bookshelves groan under decades of ecological journals, while a polished oak table in the center displays three gleaming Poké Balls. Sunlight slants across humming diagnostic terminals.",
       "actions": [
         {
+          "id": "lab_blue_waiting",
+          "label": "Talk to Blue",
+          "subtitle": "Your next-door rival",
+          "requires_flag_missing": "oak_ambush_done",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Blue (Oak's Grandson)",
+            "text": "Yo, Red! Gramps isn't even here! He told both of us to come over today to get our first Pokémon, and now he's nowhere to be found. I'm fed up with waiting!",
+            "choices": [
+              { "label": "I'll check outside for him", "reply": "Yeah, good idea. Maybe the old man wandered north toward the Route 1 tall grass again." }
+            ]
+          }
+        },
+        {
+          "id": "lab_aide_before_oak",
+          "label": "Talk to Oak's Lab Aide",
+          "subtitle": "Where is Oak?",
+          "requires_flag_missing": "oak_ambush_done",
+          "hide_when_unavailable": true,
+          "log": "Lab Aide: \"Professor Oak stepped out a few minutes ago to check the tall grass at the northern edge of Pallet Town (Route 1). Try heading north out of town—he'll spot you right away!\""
+        },
+        {
+          "id": "lab_balls_locked",
+          "label": "Inspect the three Poké Balls",
+          "subtitle": "On Oak's table",
+          "requires_flag_missing": "oak_ambush_done",
+          "hide_when_unavailable": true,
+          "log": "Three Poké Balls sit neatly labeled on the research table: Bulbasaur, Charmander, and Squirtle. You should wait for Professor Oak to return before taking one."
+        },
+        {
           "id": "choose_starter",
-          "label": "Approach the three Poké Balls",
-          "subtitle": "Choose your partner",
+          "label": "Choose your first Pokémon",
+          "subtitle": "Bulbasaur, Charmander, or Squirtle",
           "requires_flag": "oak_ambush_done",
           "requires_flag_missing": "has_starter",
           "hide_when_unavailable": true,
           "type": "dialogue",
           "dialogue": {
             "speaker": "Professor Oak",
-            "text": "Inside these three Poké Balls are rare Pokémon I raised myself. Choose one to be your partner—Blue will pick right after you.",
+            "text": "Here they are! Three rare Pokémon I raised myself: Bulbasaur (Grass/Poison — steady and great against Rock and Water Gyms), Charmander (Fire — fierce offense that rewards careful training), and Squirtle (Water — sturdy defense and strong against Rock and Fire). Go ahead—pick your partner!",
             "choices": [
               {
                 "label": "Choose Bulbasaur (Grass / Poison)",
                 "set_starter": "bulbasaur",
-                "set_flag": "has_starter",
+                "set_flag": ["has_starter", "needs_lab_battle_block"],
                 "give_pokemon": { "species": "bulbasaur", "level": 5 },
-                "reply": "Bulbasaur is steady and easy to raise! Blue grins and snatches Charmander from the table."
+                "reply": "A fine choice! Bulbasaur is calm and dependable. Blue grins and immediately snatches Charmander from the table: 'Then I'll take this Fire-type! Before you walk out that door, Red, let's test our new Pokémon in a real battle!'"
               },
               {
                 "label": "Choose Charmander (Fire)",
                 "set_starter": "charmander",
-                "set_flag": "has_starter",
+                "set_flag": ["has_starter", "needs_lab_battle_block"],
                 "give_pokemon": { "species": "charmander", "level": 5 },
-                "reply": "Charmander burns with fierce ambition! Blue smirks and claims Squirtle for himself."
+                "reply": "A fiery partner! Charmander burns with fierce ambition. Blue smirks and claims Squirtle from the table: 'I'll take this Water-type then! Hold on, Red—let's battle before you leave!'"
               },
               {
                 "label": "Choose Squirtle (Water)",
                 "set_starter": "squirtle",
-                "set_flag": "has_starter",
+                "set_flag": ["has_starter", "needs_lab_battle_block"],
                 "give_pokemon": { "species": "squirtle", "level": 5 },
-                "reply": "Squirtle is resilient and sharp! Blue laughs and scoops up Bulbasaur."
+                "reply": "An excellent choice! Squirtle is resilient and sharp. Blue laughs and scoops up Bulbasaur: 'Grass beats Water—I'll take this one! Wait up, Red—let's check out our new Pokémon in a battle!'"
               }
             ]
           }
@@ -171,16 +202,25 @@
           "trainer": {
             "id": "rival_1",
             "name": "Rival Blue",
-            "intro": "Wait a second! Let's check out our new Pokémon! Come on, I'll take you on!",
-            "after_text": "Okay! I'll make my Pokémon fight to toughen it up! Smell ya later!",
+            "intro": "Wait, Red! Let's check out our brand-new Pokémon! Come on, I'll take you on!",
+            "after_text": "What?! Unbelievable! I picked the wrong Pokémon?! Okay—I'll make my Pokémon battle to toughen it up! Red! Gramps! Smell ya later!",
             "prizeMoney": 175,
             "team": [{ "species": "rival_starter_1", "level": 5 }],
             "win_effects": {
               "set_flag": "rival_1_defeated",
+              "clear_flag": "needs_lab_battle_block",
               "heal_party": true,
-              "log": "Blue grins despite the loss and heads north toward Viridian City. Professor Oak heals your partner before you set out."
+              "log": "Blue strides out the lab door heading north toward Viridian City. Professor Oak smiles and restores your partner to full health: 'That was a splendid first battle! Head north up Route 1 to Viridian City to train—and drop by the Viridian Poké Mart while you're there!'"
             }
           }
+        },
+        {
+          "id": "talk_oak_before_parcel",
+          "label": "Talk to Professor Oak",
+          "requires_flag": "rival_1_defeated",
+          "requires_flag_missing": "oaks_parcel_delivered",
+          "hide_when_unavailable": true,
+          "log": "Professor Oak: \"Your new partner is already growing attached to you! Head north up Route 1 to Viridian City to battle wild Pokémon—and if you visit the Viridian Poké Mart, let me know if my custom order arrived.\""
         },
         {
           "id": "deliver_oaks_parcel",
@@ -192,7 +232,7 @@
           "type": "dialogue",
           "dialogue": {
             "speaker": "Professor Oak",
-            "text": "Ah! That's the custom Poké Ball order I requested from Viridian Mart! Thank you—and just in time. Blue just walked in too. I have a lifelong dream to record every Pokémon in Kanto. Take this Pokédex and five Poké Balls!",
+            "text": "Ah! That's the custom Poké Ball order I requested from Viridian Mart! Thank you—and just in time, Blue just walked in too. Listen, you two: my lifelong dream is to create a complete guide to every Pokémon in Kanto. I'm too old to travel, so I want you both to carry on my dream. Take this Pokédex and five Poké Balls!",
             "choices": [
               {
                 "label": "Accept the Pokédex & 5 Poké Balls",
@@ -202,7 +242,7 @@
                   { "id": "pokedex", "qty": 1 },
                   { "id": "poke-ball", "qty": 5 }
                 ],
-                "reply": "The Pokédex automatically logs every species you meet or catch. Drop by Daisy's house for a Town Map, then head north past Viridian City!"
+                "reply": "Blue grins and pockets his Pokédex: 'Alright Gramps, leave it to me! I'll borrow a Town Map from my sister Daisy and tell her not to lend you one, Red—haha, just kidding! Smell ya later!' Oak chuckles: 'Stop by Daisy's house for a Town Map, then head north past Viridian City toward Pewter Gym!'"
               }
             ]
           }
@@ -211,6 +251,7 @@
           "id": "talk_oak_general",
           "label": "Talk to Professor Oak",
           "requires_flag": "oaks_parcel_delivered",
+          "hide_when_unavailable": true,
           "type": "dialogue",
           "dialogue": {
             "speaker": "Professor Oak",
@@ -219,6 +260,12 @@
               { "label": "I'll keep exploring!", "reply": "Splendid! Come back anytime to share your progress." }
             ]
           }
+        },
+        {
+          "id": "lab_pc_inspect",
+          "label": "Check Oak's Research PC",
+          "subtitle": "Inspect",
+          "log": "Oak's PC displays an email from the Indigo Plateau Pokémon League: 'The Elite Four are ready to take on all challengers who collect Kanto's 8 Gym Badges!'"
         }
       ],
       "exits": [
@@ -226,7 +273,7 @@
           "direction": "Outside",
           "target": "pallet_town",
           "requires_flag_missing": "needs_lab_battle_block",
-          "blocked_text": "Blue blocks the doorway!"
+          "blocked_text": "Blue steps in front of the lab door: 'Hold it, Red! Let's test our brand-new Pokémon in a battle before you walk out!'"
         }
       ]
     },
@@ -237,10 +284,36 @@
       "on_enter": [
         {
           "requires_flag_missing": "has_starter",
-          "set_flag": "oak_ambush_done",
-          "log": "Professor Oak shouts from behind you: \"Hey! Wait! Don't go out! It's unsafe—wild Pokémon live in tall grass! You need your own Pokémon for protection. Come with me!\"",
-          "logKind": "important",
-          "teleport": "oaks_lab"
+          "open_dialogue": {
+            "speaker": "Professor Oak",
+            "text": "Hey! Wait! Don't go out into the tall grass! It's unsafe—wild Pokémon live in there, and you don't have a Pokémon of your own for protection! I know—here, come with me back to my Lab!",
+            "choices": [
+              {
+                "label": "Follow Professor Oak to his Lab",
+                "set_flag": "oak_ambush_done",
+                "teleport": "oaks_lab",
+                "next": {
+                  "speaker": "Blue (Oak's Grandson)",
+                  "text": "Gramps! I'm fed up with waiting! You told me to come here today too—why did you drag Red in first?",
+                  "choices": [
+                    {
+                      "label": "Listen to Professor Oak",
+                      "next": {
+                        "speaker": "Professor Oak",
+                        "text": "Blue? Let me think... Oh, that's right! I told you to come! Just wait a second! Look here, Red—there are three Pokémon sitting on this table. When I was young, I was a serious Trainer, and in my old age I have only these three left: Bulbasaur, Charmander, and Squirtle. Go ahead—you choose first, and Blue will pick right after you!",
+                        "choices": [
+                          {
+                            "label": "Approach the table to choose",
+                            "reply": "Blue scoffs impatiently: 'Hey! Gramps! What about me?!' Oak laughs: 'Be patient, Blue—you can have one too!'"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
         }
       ],
       "wild_encounters": [
@@ -345,10 +418,18 @@
       "on_enter": [
         {
           "requires_flag_missing": "parcel_received",
-          "set_flag": "parcel_received",
-          "give_item": "oaks-parcel",
-          "log": "Clerk: \"Hey! You came from Pallet Town, right? You know Professor Oak? His order just arrived—could you please deliver Oak's Parcel back to his lab?\"",
-          "logKind": "important"
+          "open_dialogue": {
+            "speaker": "Poké Mart Clerk",
+            "text": "Hey! You came from Pallet Town, right? You know Professor Oak? His custom order just arrived—could you please deliver Oak's Parcel back to his laboratory?",
+            "choices": [
+              {
+                "label": "Accept Oak's Parcel",
+                "set_flag": "parcel_received",
+                "give_item": "oaks-parcel",
+                "reply": "Thanks a bunch! Say hi to Professor Oak for me—once you deliver that, the old man north of town should let you head toward Viridian Forest!"
+              }
+            ]
+          }
         }
       ],
       "exits": [
@@ -624,10 +705,18 @@
       "on_enter": [
         {
           "requires_flag_missing": "has_running_shoes",
-          "set_flag": "has_running_shoes",
-          "give_item": "running-shoes",
-          "log": "Professor Oak's Aide jogs up to meet you: \"Congratulations on the Boulder Badge! Your Mom asked me to deliver these Running Shoes for the mountain road ahead.\"",
-          "logKind": "important"
+          "open_dialogue": {
+            "speaker": "Professor Oak's Aide",
+            "text": "Hey, wait up! Congratulations on earning the Boulder Badge from Brock! Your Mom asked me to catch up with you here and deliver a pair of Running Shoes for the mountain road ahead.",
+            "choices": [
+              {
+                "label": "Accept the Running Shoes",
+                "set_flag": "has_running_shoes",
+                "give_item": "running-shoes",
+                "reply": "You lace up the Running Shoes! They'll serve you well on the climb east toward Mt. Moon and Cerulean City."
+              }
+            ]
+          }
         }
       ],
       "wild_encounters": [
