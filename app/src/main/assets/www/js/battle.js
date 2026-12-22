@@ -116,7 +116,7 @@ export function renderTextHpBar(current, max, width = 12) {
   };
 }
 
-export function applyExpAndGrowth(db, mon, gainedExp, logs) {
+export function applyExpAndGrowth(db, mon, gainedExp, logs, pendingMovesQueue = null) {
   mon.exp += gainedExp;
   logs.push({ text: `${mon.name} gained ${gainedExp} EXP.`, kind: "system" });
 
@@ -135,8 +135,20 @@ export function applyExpAndGrowth(db, mon, gainedExp, logs) {
         if (mon.moves.length < 4) {
           mon.moves.push(slot);
           logs.push({ text: `${mon.name} learned ${moveData.name}!`, kind: "important" });
+        } else if (pendingMovesQueue) {
+          const alreadyQueued = pendingMovesQueue.some(
+            (q) => q.partyUid === mon.uid && q.moveId === moveData.id
+          );
+          if (!alreadyQueued) {
+            pendingMovesQueue.push({
+              partyUid: mon.uid,
+              pokemonName: mon.name,
+              moveId: moveData.id
+            });
+            logs.push({ text: `${mon.name} wants to learn ${moveData.name}!`, kind: "important" });
+          }
         } else {
-          // Prefer replacing a status/0-power move so players don't lose their strongest attacks
+          // Fallback only if called without a queue (e.g., headless)
           let replaceIdx = mon.moves.findIndex((s) => (db.moves[s.moveId]?.power || 0) === 0);
           if (replaceIdx === -1) replaceIdx = 0;
           const forgotten = db.moves[mon.moves[replaceIdx].moveId]?.name || mon.moves[replaceIdx].moveId;

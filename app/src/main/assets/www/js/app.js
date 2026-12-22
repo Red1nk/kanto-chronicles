@@ -21,6 +21,21 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
+function scrollMainToBottom() {
+  const doScroll = () => {
+    mainPaneEl.scrollTop = mainPaneEl.scrollHeight;
+    const last = mainPaneEl.lastElementChild;
+    if (last && typeof last.scrollIntoView === "function") {
+      last.scrollIntoView({ block: "end", behavior: "auto" });
+    }
+  };
+  doScroll();
+  requestAnimationFrame(() => {
+    doScroll();
+    requestAnimationFrame(doScroll);
+  });
+}
+
 function renderTopBar(state) {
   if (state.activeBattle) {
     const b = state.activeBattle;
@@ -190,7 +205,7 @@ function renderExploreTab(state) {
   }
 
   mainPaneEl.innerHTML = html;
-  mainPaneEl.scrollTop = mainPaneEl.scrollHeight;
+  scrollMainToBottom();
 
   // Thumb-zone control deck
   controlDeckEl.classList.remove("hidden");
@@ -304,7 +319,7 @@ function renderBattleView(state) {
   }
   html += `</div>`;
   mainPaneEl.innerHTML = html;
-  mainPaneEl.scrollTop = mainPaneEl.scrollHeight;
+  scrollMainToBottom();
 
   // Bottom 2x2 grid or sub-menu
   controlDeckEl.classList.remove("hidden");
@@ -610,18 +625,65 @@ function renderSystemTab(state) {
   `;
 }
 
+function renderPendingMoveLearn(state) {
+  const req = state.pendingMoveLearns[0];
+  const mon = state.party.find((p) => p.uid === req.partyUid);
+  const newMove = engine.db.moves[req.moveId];
+  if (!mon || !newMove) {
+    engine.resolvePendingMoveLearn(-1);
+    return;
+  }
+
+  const powerTxt = newMove.power > 0 ? `Power ${newMove.power}` : "Status";
+  mainPaneEl.innerHTML = `
+    <h2 class="section-heading">${esc(mon.name)} wants to learn ${esc(newMove.name)}!</h2>
+    <p class="prose-block">
+      ${esc(mon.name)} already knows 4 moves. Choose an existing move to replace, or keep its current moveset.
+    </p>
+    <div class="roster-item">
+      <div class="roster-header">
+        <span class="roster-name">New: ${esc(newMove.name)}</span>
+        <span class="combatant-sub">${esc(newMove.type)} · ${esc(newMove.category)}</span>
+      </div>
+      <div class="roster-stats">${powerTxt} · Accuracy ${newMove.accuracy || 100}% · PP ${newMove.maxPp}</div>
+    </div>
+  `;
+
+  controlDeckEl.classList.remove("hidden");
+  let deck = `<div class="deck-label">Replace which move?</div><div class="btn-stack">`;
+  mon.moves.forEach((slot, idx) => {
+    const m = engine.db.moves[slot.moveId] || { name: slot.moveId, type: "normal", power: 0 };
+    const pTxt = m.power > 0 ? `Pow ${m.power}` : "Status";
+    deck += `
+      <button class="action-btn primary" data-replace-move="${idx}">
+        <span>Forget ${esc(m.name)}</span>
+        <span class="btn-sub">${esc(m.type)} · ${pTxt}</span>
+      </button>
+    `;
+  });
+  deck += `<button class="action-btn center-label" data-replace-move="-1">Do not learn ${esc(newMove.name)}</button></div>`;
+  controlDeckEl.innerHTML = deck;
+  scrollMainToBottom();
+}
+
 function render(state) {
   renderTopBar(state);
 
-  // Lock tabs during battle
+  // Lock tabs during battle or move-learn choice
   const inBattle = Boolean(state.activeBattle);
+  const hasPendingMove = !inBattle && Array.isArray(state.pendingMoveLearns) && state.pendingMoveLearns.length > 0;
   for (const btn of tabBarEl.querySelectorAll(".tab-btn")) {
-    btn.disabled = inBattle;
-    btn.classList.toggle("active", !inBattle && btn.dataset.tab === activeTab);
+    btn.disabled = inBattle || hasPendingMove;
+    btn.classList.toggle("active", !inBattle && !hasPendingMove && btn.dataset.tab === activeTab);
   }
 
   if (inBattle) {
     renderBattleView(state);
+    return;
+  }
+
+  if (hasPendingMove) {
+    renderPendingMoveLearn(state);
     return;
   }
 
@@ -710,6 +772,10 @@ document.addEventListener("click", (e) => {
   }
 
   // Battle controls
+  if (btn.dataset.replaceMove !== undefined) {
+    engine.resolvePendingMoveLearn(Number(btn.dataset.replaceMove));
+    return;
+  }
   if (btn.dataset.battleMenu) {
     engine.setBattleSubMenu(btn.dataset.battleMenu === "root" ? null : btn.dataset.battleMenu);
     return;

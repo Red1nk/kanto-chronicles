@@ -123,7 +123,8 @@ export function createInitialState() {
     activeShop: null,
     activePc: false,
     activeFly: false,
-    expShareEnabled: true
+    expShareEnabled: true,
+    pendingMoveLearns: []
   };
 }
 
@@ -1028,8 +1029,9 @@ export class GameEngine {
         Math.floor(((sp.baseExpYield || 64) * enemyMon.level) / 5 * (b.isWild ? 1 : 1.5))
       );
       const growthLogs = [];
+      if (!Array.isArray(this.state.pendingMoveLearns)) this.state.pendingMoveLearns = [];
       if (playerMon.currentHp > 0) {
-        applyExpAndGrowth(this.db, playerMon, expGain, growthLogs);
+        applyExpAndGrowth(this.db, playerMon, expGain, growthLogs, this.state.pendingMoveLearns);
         this.registerPokedexSeen(playerMon.speciesId, growthLogs);
         if (!this.state.pokedexCaught.includes(playerMon.speciesId)) {
           this.state.pokedexCaught.push(playerMon.speciesId);
@@ -1043,7 +1045,7 @@ export class GameEngine {
         if (bench.length) {
           growthLogs.push({ text: `Exp. Share distributed ${sharedExp} EXP to the rest of your party!`, kind: "system" });
           for (const mon of bench) {
-            applyExpAndGrowth(this.db, mon, sharedExp, growthLogs);
+            applyExpAndGrowth(this.db, mon, sharedExp, growthLogs, this.state.pendingMoveLearns);
             this.registerPokedexSeen(mon.speciesId, growthLogs);
             if (!this.state.pokedexCaught.includes(mon.speciesId)) {
               this.state.pokedexCaught.push(mon.speciesId);
@@ -1150,7 +1152,8 @@ export class GameEngine {
       this.removeItem(itemId, 1);
       const needed = Math.max(1, Math.floor(Math.pow(mon.level + 1, 3) * 0.85) - mon.exp);
       const tempLogs = [];
-      applyExpAndGrowth(this.db, mon, needed, tempLogs);
+      if (!Array.isArray(this.state.pendingMoveLearns)) this.state.pendingMoveLearns = [];
+      applyExpAndGrowth(this.db, mon, needed, tempLogs, this.state.pendingMoveLearns);
       for (const l of tempLogs) logOut(l.text, l.kind);
       return true;
     }
@@ -1207,13 +1210,20 @@ export class GameEngine {
         return;
       }
       const slot = { moveId: move.id, currentPp: move.maxPp, maxPp: move.maxPp };
-      if (mon.moves.length < 4) mon.moves.push(slot);
-      else {
-        mon.moves.shift();
+      if (mon.moves.length < 4) {
         mon.moves.push(slot);
+        if (!item.isHm) this.removeItem(itemId, 1);
+        this.addLog(`${mon.name} learned ${move.name}!`, "important");
+      } else {
+        if (!Array.isArray(this.state.pendingMoveLearns)) this.state.pendingMoveLearns = [];
+        this.state.pendingMoveLearns.push({
+          partyUid: mon.uid,
+          pokemonName: mon.name,
+          moveId: move.id,
+          fromItemId: item.isHm ? null : itemId
+        });
+        this.addLog(`${mon.name} already knows 4 moves. Choose which move to replace with ${move.name}!`, "important");
       }
-      if (!item.isHm) this.removeItem(itemId, 1);
-      this.addLog(`${mon.name} learned ${move.name}!`, "important");
       this.emit();
       return;
     }
@@ -1221,6 +1231,28 @@ export class GameEngine {
     const mon = this.state.party[partyIdx];
     if (!mon) return;
     this.applyMedicineToPokemon(itemId, mon);
+    this.emit();
+  }
+
+  resolvePendingMoveLearn(replaceIdx) {
+    if (!Array.isArray(this.state.pendingMoveLearns) || !this.state.pendingMoveLearns.length) return;
+    const req = this.state.pendingMoveLearns.shift();
+    const mon = this.state.party.find((p) => p.uid === req.partyUid);
+    const move = this.db.moves[req.moveId];
+    if (!mon || !move) {
+      this.emit();
+      return;
+    }
+
+    if (replaceIdx >= 0 && replaceIdx < mon.moves.length) {
+      const oldMove = this.db.moves[mon.moves[replaceIdx].moveId];
+      const oldName = oldMove ? oldMove.name : mon.moves[replaceIdx].moveId;
+      mon.moves[replaceIdx] = { moveId: move.id, currentPp: move.maxPp, maxPp: move.maxPp };
+      if (req.fromItemId) this.removeItem(req.fromItemId, 1);
+      this.addLog(`${mon.name} forgot ${oldName} and learned ${move.name}!`, "important");
+    } else {
+      this.addLog(`${mon.name} did not learn ${move.name}.`, "system");
+    }
     this.emit();
   }
 

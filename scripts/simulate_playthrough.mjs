@@ -258,6 +258,9 @@ autoWinCurrentBattle(24);
 assert(engine.hasItem("tm28-dig"), "Should recover TM28 Dig");
 // Teach starter TM28 Dig (Ground) for Lt. Surge!
 engine.useItemOutsideBattle("tm28-dig", 0);
+while (engine.state.pendingMoveLearns?.length) {
+  engine.resolvePendingMoveLearn(0);
+}
 console.log("✔ Act I completed cleanly (2/8 Badges, Pokédex, Helix Fossil, S.S. Ticket, TM28 Dig)");
 
 // ACT II: Vermilion -> S.S. Anne -> Lt. Surge -> Rock Tunnel -> Lavender -> Celadon -> Giovanni #1
@@ -343,8 +346,11 @@ engine.buyItem("water-stone");
 const eeveeIdx = engine.state.party.findIndex((p) => p.speciesId === "eevee");
 engine.useItemOutsideBattle("water-stone", eeveeIdx);
 assert(engine.state.party[eeveeIdx].speciesId === "vaporeon", "Eevee should evolve into Vaporeon via Water Stone!");
-// Teach Vaporeon TM03 Water Pulse (earned from Misty!)
+// Teach Vaporeon TM03 Water Pulse (earned from Misty!) — resolves interactive move-learn choice if 4 moves!
 engine.useItemOutsideBattle("tm03-water-pulse", eeveeIdx);
+while (engine.state.pendingMoveLearns?.length) {
+  engine.resolvePendingMoveLearn(0);
+}
 assert(engine.state.party[eeveeIdx].moves.some((m) => m.moveId === "water-pulse"), "Vaporeon should learn Water Pulse");
 
 // Celadon Gym -> Erika (Badge #4)
