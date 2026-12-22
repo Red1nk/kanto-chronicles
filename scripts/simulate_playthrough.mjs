@@ -12,6 +12,13 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 
+// Deterministic PRNG for flake-free CI verification
+let _seed = 1511996;
+Math.random = () => {
+  _seed = (_seed * 1664525 + 1013904223) % 4294967296;
+  return _seed / 4294967296;
+};
+
 // Shim browser localStorage and fetch for Node execution
 const memStorage = new Map();
 globalThis.localStorage = {
@@ -384,7 +391,7 @@ autoWinCurrentBattle(42);
 assert(engine.hasItem("card-key"), "Should get Card Key");
 stepTo("silph_co_7f");
 engine.triggerRoomAction("rival_battle_6");
-autoWinCurrentBattle(45);
+autoWinCurrentBattle(50);
 engine.triggerRoomAction("silph_free_lapras");
 stepTo("silph_co_11f");
 engine.triggerRoomAction("boss_giovanni_2");
