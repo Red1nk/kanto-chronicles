@@ -185,7 +185,7 @@ export const ITEMS = {
   "water-stone": { id: "water-stone", name: "Water Stone", pocket: "items", price: 2100, evolutionStone: "water-stone", description: "A peculiar stone that makes certain species of Pokémon evolve." },
   "thunder-stone": { id: "thunder-stone", name: "Thunder Stone", pocket: "items", price: 2100, evolutionStone: "thunder-stone", description: "A peculiar stone that makes certain species of Pokémon evolve." },
   "leaf-stone": { id: "leaf-stone", name: "Leaf Stone", pocket: "items", price: 2100, evolutionStone: "leaf-stone", description: "A peculiar stone that makes certain species of Pokémon evolve." },
-  "moon-stone": { id: "moon-stone", name: "Moon Stone", pocket: "items", price: 0, evolutionStone: "moon-stone", description: "A peculiar stone that makes certain species of Pokémon evolve." },
+  "moon-stone": { id: "moon-stone", name: "Moon Stone", pocket: "items", price: 2100, evolutionStone: "moon-stone", description: "A peculiar stone that makes certain species of Pokémon evolve." },
 
   // Key Items
   "oaks-parcel": { id: "oaks-parcel", name: "Oak's Parcel", pocket: "key", price: 0, description: "A parcel addressed to Professor Oak in Pallet Town." },

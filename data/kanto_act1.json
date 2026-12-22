@@ -890,7 +890,8 @@
         "antidote",
         "paralyze-heal",
         "awakening",
-        "escape-rope"
+        "escape-rope",
+        "moon-stone"
       ],
       "description": "Mountain hiking gear and neatly arranged Poké Balls line the wooden shelves. A hiker inspects Escape Ropes near the counter.",
       "exits": [
