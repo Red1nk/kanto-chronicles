@@ -23,6 +23,12 @@
           "set_flag": "pc_potion_taken",
           "give_item": "potion",
           "log": "You boot up your personal PC and withdraw a spare Potion from item storage."
+        },
+        {
+          "id": "bedroom_snes",
+          "label": "Play the SNES by the TV",
+          "subtitle": "Inspect",
+          "log": "You play a few minutes of an RPG on the television—four kids are walking on railroad tracks. Okay! Time to head outside!"
         }
       ],
       "exits": [
@@ -57,11 +63,26 @@
     "pallet_town": {
       "name": "Pallet Town",
       "region": "Pallet Town",
+      "flyable": true,
       "description": "Shades of your journey await. Salt air drifts inland from the southern channel while wild grass ripples along the northern border toward Route 1. Professor Oak's white research laboratory stands on the east side beside your rival Blue's home.",
+      "actions": [
+        {
+          "id": "pallet_sign",
+          "label": "Read the Town Sign",
+          "subtitle": "Inspect",
+          "log": "Wooden Sign: 'PALLET TOWN — Shades of your journey await!'"
+        },
+        {
+          "id": "pallet_tech_guy",
+          "label": "Talk to the Townsman",
+          "subtitle": "NPC",
+          "log": "Townsman: 'Technology is incredible! You can now store and recall Pokémon as data via Bill's PC at any Pokémon Center!'"
+        }
+      ],
       "exits": [
-        { "direction": "Home", "target": "pallet_house_1f" },
-        { "direction": "Oak's Lab", "target": "oaks_lab" },
-        { "direction": "Blue's House", "target": "daisy_house" },
+        { "direction": "Mom's House", "target": "pallet_house_1f", "kind": "building" },
+        { "direction": "Oak's Lab", "target": "oaks_lab", "kind": "building" },
+        { "direction": "Blue's House", "target": "daisy_house", "kind": "building" },
         { "direction": "North", "target": "route_1" }
       ]
     },
@@ -246,9 +267,15 @@
     "viridian_city": {
       "name": "Viridian City",
       "region": "Viridian City",
-      "pokecenter": true,
-      "description": "The eternally green paradise. Pine-scented breezes sweep past a bright Pokémon Center and a busy Poké Mart. To the northeast, the Viridian Gym stands dark and padlocked—its Leader has been absent for months.",
+      "flyable": true,
+      "description": "The eternally green paradise. Pine-scented breezes sweep past the red-roofed Pokémon Center, the bustling Poké Mart, and the local Trainers' School. To the northeast, the Viridian Gym stands dark and padlocked.",
       "actions": [
+        {
+          "id": "viridian_sign",
+          "label": "Read the City Sign",
+          "subtitle": "Inspect",
+          "log": "Sign: 'VIRIDIAN CITY — The Eternally Green Paradise. Pokémon Center & Poké Mart open 24 hours.'"
+        },
         {
           "id": "inspect_viridian_gym",
           "label": "Inspect Viridian Gym Doors",
@@ -257,21 +284,57 @@
         }
       ],
       "exits": [
+        { "direction": "Pokémon Center", "target": "viridian_pokecenter", "kind": "building" },
+        { "direction": "Poké Mart", "target": "viridian_mart", "kind": "building" },
+        { "direction": "Trainers' School", "target": "viridian_school", "kind": "building" },
+        {
+          "direction": "Viridian Gym",
+          "target": "viridian_gym",
+          "kind": "building",
+          "requires_badge": ["boulder-badge", "cascade-badge", "thunder-badge", "rainbow-badge", "soul-badge", "marsh-badge", "volcano-badge"],
+          "blocked_text": "Viridian Gym is locked. Earn all seven other Kanto Gym Badges before challenging its Leader."
+        },
         { "direction": "South", "target": "route_1" },
-        { "direction": "Poké Mart", "target": "viridian_mart" },
         { "direction": "West", "target": "route_22" },
         {
           "direction": "North",
           "target": "route_2_south",
           "requires_flag": "oaks_parcel_delivered",
           "blocked_text": "An elderly man lies stubbornly across the northern road muttering about his morning coffee. Perhaps you should check the Viridian Poké Mart first."
-        },
-        {
-          "direction": "Viridian Gym",
-          "target": "viridian_gym",
-          "requires_badge": ["boulder-badge", "cascade-badge", "thunder-badge", "rainbow-badge", "soul-badge", "marsh-badge", "volcano-badge"],
-          "blocked_text": "Viridian Gym is locked. Earn all seven other Kanto Gym Badges before challenging its Leader."
         }
+      ]
+    },
+    "viridian_pokecenter": {
+      "name": "Viridian Pokémon Center",
+      "region": "Viridian City",
+      "pokecenter": true,
+      "description": "Warm white lights gleam over a polished healing counter where Nurse Joy greets travelers with a gentle smile. Against the right wall hums a terminal connected to Bill's PC.",
+      "actions": [
+        {
+          "id": "viridian_pc_guest",
+          "label": "Chat with the Resting Trainer",
+          "subtitle": "NPC",
+          "log": "Trainer: 'Pokémon Centers heal your whole squad for free—and they even update your respawn point if you ever faint in battle!'"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "viridian_city" }
+      ]
+    },
+    "viridian_school": {
+      "name": "Viridian Trainers' School",
+      "region": "Viridian City",
+      "description": "Rows of wooden desks face a dusty green blackboard covered in neat chalk notes about status conditions and type matchups.",
+      "actions": [
+        {
+          "id": "school_blackboard",
+          "label": "Read the Blackboard",
+          "subtitle": "Battle Tips",
+          "log": "Blackboard: 'SLP (Sleep) stops movement for 1–3 turns. PAR (Paralysis) quarters Speed. BRN (Burn) halves physical Attack and drains HP. PSN (Poison) drains HP every turn. FRZ (Freeze) locks a Pokémon in ice!'"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "viridian_city" }
       ]
     },
     "viridian_mart": {
@@ -429,19 +492,54 @@
     "pewter_city": {
       "name": "Pewter City",
       "region": "Pewter City",
-      "pokecenter": true,
-      "pokemart": ["poke-ball", "potion", "antidote", "paralyze-heal", "awakening", "escape-rope"],
-      "description": "A quiet stone-grey city nestled against the foothills of Mt. Moon. The Pewter Museum of Science crowns the northern terrace, while Brock's rugged Rock-type Gym anchors the western square.",
+      "flyable": true,
+      "description": "A quiet stone-grey city nestled against the foothills of Mt. Moon. The Pewter Museum of Science crowns the northern terrace, while Brock's rugged Rock-type Gym, the Pokémon Center, and the Poké Mart frame the cobbled square.",
+      "actions": [
+        {
+          "id": "pewter_sign",
+          "label": "Read the City Sign",
+          "subtitle": "Inspect",
+          "log": "Sign: 'PEWTER CITY — A Stone Gray City. Challenge Gym Leader Brock for the Boulder Badge!'"
+        }
+      ],
       "exits": [
+        { "direction": "Pokémon Center", "target": "pewter_pokecenter", "kind": "building" },
+        { "direction": "Poké Mart", "target": "pewter_mart", "kind": "building" },
+        { "direction": "Museum", "target": "pewter_museum", "kind": "building" },
+        { "direction": "Pewter Gym", "target": "pewter_gym", "kind": "building" },
         { "direction": "South", "target": "route_2_north" },
-        { "direction": "Museum", "target": "pewter_museum" },
-        { "direction": "Pewter Gym", "target": "pewter_gym" },
         {
           "direction": "East",
           "target": "route_3",
           "requires_badge": "boulder-badge",
           "blocked_text": "A local trainer waves you back: 'You haven't challenged Brock at the Pewter Gym yet! Earn the Boulder Badge before tackling Route 3.'"
         }
+      ]
+    },
+    "pewter_pokecenter": {
+      "name": "Pewter Pokémon Center",
+      "region": "Pewter City",
+      "pokecenter": true,
+      "description": "A cozy stone-walled Pokémon Center warmed by soft lamps. A round pink Jigglypuff hums a lullaby beside the benches while Nurse Joy tends the counter.",
+      "actions": [
+        {
+          "id": "pewter_jigglypuff",
+          "label": "Listen to Jigglypuff",
+          "subtitle": "Inspect",
+          "log": "Jigglypuff puffs its cheeks and sings a soothing melody—Puu pupuu!"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "pewter_city" }
+      ]
+    },
+    "pewter_mart": {
+      "name": "Pewter Poké Mart",
+      "region": "Pewter City",
+      "pokemart": ["poke-ball", "potion", "antidote", "paralyze-heal", "awakening", "escape-rope"],
+      "description": "Mountain hiking gear and neatly arranged Poké Balls line the wooden shelves. A hiker inspects Escape Ropes near the counter.",
+      "exits": [
+        { "direction": "Outside", "target": "pewter_city" }
       ]
     },
     "pewter_museum": {
@@ -763,38 +861,16 @@
     "cerulean_city": {
       "name": "Cerulean City",
       "region": "Cerulean City",
-      "pokecenter": true,
-      "pokemart": ["poke-ball", "super-potion", "potion", "antidote", "paralyze-heal", "awakening", "burn-heal", "escape-rope"],
-      "description": "A mysterious blue aura surrounds this waterside city. Stone bridges cross clear canals toward Nugget Bridge to the north, while Misty's aquatic Gym gleams at the eastern plaza. Near the northeast corner, Officer Jenny guards a burgled home.",
-      "actions": [
-        {
-          "id": "miracle_cycle",
-          "label": "Visit Miracle Cycle Shop",
-          "subtitle": "Bicycle",
-          "type": "dialogue",
-          "dialogue": {
-            "speaker": "Bike Shop Owner",
-            "text": "Welcome to Miracle Cycle! Our racing bicycles cost ₽1,000,000—unless you happen to carry a Bike Voucher from the Vermilion Pokémon Fan Club.",
-            "choices": [
-              {
-                "label": "Redeem Bike Voucher for a Bicycle",
-                "requires_item": "bike-voucher",
-                "requires_flag_missing": "has_bicycle",
-                "take_item": "bike-voucher",
-                "set_flag": "has_bicycle",
-                "give_item": "bicycle",
-                "reply": "A genuine Bike Voucher! Here is your brand-new folding Bicycle—enjoy Cycling Road!"
-              },
-              { "label": "Maybe later", "reply": "Come back anytime!" }
-            ]
-          }
-        }
-      ],
+      "flyable": true,
+      "description": "A mysterious blue aura surrounds this waterside city. Stone bridges cross clear canals toward Nugget Bridge to the north, while Misty's aquatic Gym, the Pokémon Center, the Poké Mart, and Miracle Cycle line the waterfront.",
       "exits": [
+        { "direction": "Pokémon Center", "target": "cerulean_pokecenter", "kind": "building" },
+        { "direction": "Poké Mart", "target": "cerulean_mart", "kind": "building" },
+        { "direction": "Miracle Cycle", "target": "cerulean_bike_shop", "kind": "building" },
+        { "direction": "Cerulean Gym", "target": "cerulean_gym", "kind": "building" },
+        { "direction": "Burgled House", "target": "cerulean_burgled_house", "kind": "building" },
         { "direction": "West", "target": "route_4" },
-        { "direction": "Cerulean Gym", "target": "cerulean_gym" },
         { "direction": "North", "target": "nugget_bridge" },
-        { "direction": "Burgled House", "target": "cerulean_burgled_house" },
         {
           "direction": "East (Cut)",
           "target": "route_9",
@@ -814,6 +890,56 @@
           "requires_hm": "surf",
           "blocked_text": "A League guard stands before the misty cavern entrance: 'Only the Pokémon League Champion who has restored Celio's Sevii Network Machine may enter Cerulean Cave.'"
         }
+      ]
+    },
+    "cerulean_pokecenter": {
+      "name": "Cerulean Pokémon Center",
+      "region": "Cerulean City",
+      "pokecenter": true,
+      "description": "Sunlight dances off blue ceramic tiles inside Cerulean's busy Pokémon Center. Trainers swap stories about Bill the Pokémaniac up at Cerulean Cape.",
+      "exits": [
+        { "direction": "Outside", "target": "cerulean_city" }
+      ]
+    },
+    "cerulean_mart": {
+      "name": "Cerulean Poké Mart",
+      "region": "Cerulean City",
+      "pokemart": ["poke-ball", "super-potion", "potion", "antidote", "paralyze-heal", "awakening", "burn-heal", "escape-rope"],
+      "description": "Shelves gleam with Super Potions and fresh Poké Balls stocked for trainers heading north across Nugget Bridge.",
+      "exits": [
+        { "direction": "Outside", "target": "cerulean_city" }
+      ]
+    },
+    "cerulean_bike_shop": {
+      "name": "Miracle Cycle",
+      "region": "Cerulean City",
+      "description": "Sleek touring frames hang from steel hooks along the showroom wall. The enthusiastic shop owner polishes a crimson racing bicycle behind the counter.",
+      "actions": [
+        {
+          "id": "miracle_cycle",
+          "label": "Talk to the Bike Shop Owner",
+          "subtitle": "Bicycle",
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Bike Shop Owner",
+            "text": "Welcome to Miracle Cycle! Our racing bicycles cost ₽1,000,000—unless you happen to carry a Bike Voucher from the Vermilion Pokémon Fan Club.",
+            "choices": [
+              {
+                "label": "Redeem Bike Voucher for a Bicycle",
+                "requires_item": "bike-voucher",
+                "requires_flag_missing": "has_bicycle",
+                "take_item": "bike-voucher",
+                "set_flag": "has_bicycle",
+                "give_item": "bicycle",
+                "reply": "A genuine Bike Voucher! Here is your brand-new folding Bicycle—enjoy Cycling Road!"
+              },
+              { "label": "Just browsing", "reply": "Come back anytime!" }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "cerulean_city" }
       ]
     },
     "cerulean_gym": {

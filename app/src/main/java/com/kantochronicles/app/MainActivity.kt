@@ -3,30 +3,33 @@ package com.kantochronicles.app
 import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
+import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.webkit.WebViewAssetLoader
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var webView: WebView
+    private var webView: WebView? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        webView = WebView(this).apply {
+        val wv = WebView(this).apply {
             setBackgroundColor(Color.parseColor("#12171D"))
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
-            settings.databaseEnabled = true
             settings.allowFileAccess = false
+            settings.allowContentAccess = false
             settings.builtInZoomControls = false
             settings.displayZoomControls = false
+            settings.userAgentString = "${settings.userAgentString} KantoChroniclesAndroid"
             overScrollMode = WebView.OVER_SCROLL_NEVER
         }
 
@@ -34,8 +37,11 @@ class MainActivity : AppCompatActivity() {
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
 
-        webView.webChromeClient = WebChromeClient()
-        webView.webViewClient = object : WebViewClient() {
+        wv.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean = true
+        }
+
+        wv.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(
                 view: WebView,
                 request: WebResourceRequest
@@ -44,7 +50,24 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        setContentView(webView)
-        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+        webView = wv
+        setContentView(wv)
+        wv.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (wv.canGoBack()) {
+                    wv.goBack()
+                } else {
+                    moveTaskToBack(true)
+                }
+            }
+        })
+    }
+
+    override fun onDestroy() {
+        webView?.destroy()
+        webView = null
+        super.onDestroy()
     }
 }

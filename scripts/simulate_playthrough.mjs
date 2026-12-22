@@ -162,18 +162,23 @@ stepTo("pallet_town");
 stepTo("route_1");
 engine.searchTallGrass();
 assert(engine.state.activeBattle?.isWild, "Should trigger wild encounter on Route 1");
-// Catch a wild Pokémon with Poké Ball (up to 5 tries)
-let tries = 0;
-while (engine.state.activeBattle && tries < 5 && engine.hasItem("poke-ball")) {
-  tries++;
-  engine.battleUseItem("poke-ball");
-}
+// Throw 1 Poké Ball to test catching, then run if not caught
+engine.battleUseItem("poke-ball");
 if (engine.state.activeBattle) engine.battleRun();
 if (engine.state.party.length < 2) {
-  // Fallback if RNG missed all 5 balls
   engine.givePokemon("pidgey", 5);
 }
 assert(engine.state.party.length >= 2, "Should have a 2nd Pokémon before Route 22 Rival");
+stepTo("viridian_city");
+// Test entering Viridian Pokémon Center & Bill's PC deposit/withdraw!
+stepTo("viridian_pokecenter");
+engine.usePokeCenter();
+engine.openPc();
+engine.depositPokemon(1);
+assert(engine.state.pcBox.length === 1, "Should deposit 2nd Pokémon into Bill's PC");
+engine.withdrawPokemon(0);
+assert(engine.state.party.length === 2, "Should withdraw Pokémon back from Bill's PC");
+engine.closePc();
 stepTo("viridian_city");
 stepTo("route_22");
 engine.triggerRoomAction("rival_battle_2");
@@ -293,9 +298,11 @@ stepTo("route_6");
 stepTo("underground_path_ns");
 stepTo("route_5");
 stepTo("cerulean_city");
+stepTo("cerulean_bike_shop");
 engine.triggerRoomAction("miracle_cycle");
 engine.chooseDialogueOption(0);
 assert(engine.hasItem("bicycle"), "Should trade Bike Voucher for Bicycle");
+stepTo("cerulean_city");
 
 stepTo("route_9");
 stepTo("route_10_north");

@@ -81,6 +81,60 @@ function renderExploreTab(state) {
 
   let html = "";
 
+  if (state.activePc) {
+    html += `<h2 class="section-heading">Bill's PC — Pokémon Storage</h2>`;
+    html += `<div class="deck-label" style="margin-bottom:6px;">Your Party (${state.party.length}/6)</div><div class="btn-stack" style="margin-bottom:14px;">`;
+    state.party.forEach((mon, idx) => {
+      html += `
+        <button class="action-btn" data-pc-deposit="${idx}" ${state.party.length <= 1 ? "disabled" : ""}>
+          <span>${esc(mon.name)} (Lv. ${mon.level})</span>
+          <span class="btn-sub">Deposit</span>
+        </button>
+      `;
+    });
+    html += `</div><div class="deck-label" style="margin-bottom:6px;">PC Box (${state.pcBox.length})</div>`;
+    if (!state.pcBox.length) {
+      html += `<p class="empty-note">No Pokémon stored in Bill's PC yet.</p>`;
+    } else {
+      html += `<div class="btn-stack">`;
+      state.pcBox.forEach((mon, idx) => {
+        html += `
+          <button class="action-btn primary" data-pc-withdraw="${idx}" ${state.party.length >= 6 ? "disabled" : ""}>
+            <span>${esc(mon.name)} (Lv. ${mon.level})</span>
+            <span class="btn-sub">Withdraw</span>
+          </button>
+        `;
+      });
+      html += `</div>`;
+    }
+    mainPaneEl.innerHTML = html;
+    controlDeckEl.classList.remove("hidden");
+    controlDeckEl.innerHTML = `<button class="action-btn center-label" data-close-pc="1">Log off Bill's PC</button>`;
+    return;
+  }
+
+  if (state.activeFly) {
+    const flyable = state.visitedRooms.filter((id) => {
+      const r = engine.rooms[id];
+      return r && (r.flyable || r.pokecenter);
+    });
+    html += `<h2 class="section-heading">HM02 Fly — Choose Destination</h2><div class="btn-stack">`;
+    for (const id of flyable) {
+      const r = engine.rooms[id];
+      html += `
+        <button class="action-btn" data-fly-target="${esc(id)}">
+          <span>${esc(r.name)}</span>
+          <span class="btn-sub">${esc(r.region || "Kanto")}</span>
+        </button>
+      `;
+    }
+    html += `</div>`;
+    mainPaneEl.innerHTML = html;
+    controlDeckEl.classList.remove("hidden");
+    controlDeckEl.innerHTML = `<button class="action-btn center-label" data-close-fly="1">Cancel Fly</button>`;
+    return;
+  }
+
   if (state.activeShop) {
     html += `<h2 class="section-heading">Poké Mart — ₽${state.money}</h2>`;
     html += `<div class="btn-stack">`;
@@ -165,10 +219,11 @@ function renderExploreTab(state) {
   if (hasGrass || hasCenter || hasMart || actions.length) {
     deck += `<div class="deck-label">Actions</div><div class="btn-stack">`;
     if (hasCenter) {
-      deck += `<button class="action-btn heal" data-pokecenter="1"><span>Rest at Pokémon Center</span><span class="btn-sub">Heal all</span></button>`;
+      deck += `<button class="action-btn heal" data-pokecenter="1"><span>Talk to Nurse Joy</span><span class="btn-sub">Heal all</span></button>`;
+      deck += `<button class="action-btn" data-open-pc="1"><span>Access Bill's PC</span><span class="btn-sub">Box (${state.pcBox.length})</span></button>`;
     }
     if (hasMart) {
-      deck += `<button class="action-btn" data-open-shop="1"><span>Shop at Poké Mart</span><span class="btn-sub">Buy supplies</span></button>`;
+      deck += `<button class="action-btn" data-open-shop="1"><span>Browse Poké Mart</span><span class="btn-sub">Buy supplies</span></button>`;
     }
     if (hasGrass) {
       deck += `<button class="action-btn primary" data-search-grass="1"><span>Search tall grass</span><span class="btn-sub">Wild encounter</span></button>`;
@@ -186,11 +241,29 @@ function renderExploreTab(state) {
     deck += `</div>`;
   }
 
-  // Exits
+  // Separate Exits into Compass/Roads vs. Enterable Buildings/Doors for open-world feel
   const exits = room?.exits || [];
-  if (exits.length) {
-    deck += `<div class="deck-label">Travel</div><div class="btn-grid-2">`;
-    for (const ex of exits) {
+  const compassRegex = /^(north|south|east|west|upstairs|downstairs|outside|exit|back|climb|descend|ladder|stairs|proceed|return)/i;
+  const buildingExits = exits.filter((ex) => ex.kind === "building" || (!ex.kind && !compassRegex.test(ex.direction)));
+  const travelExits = exits.filter((ex) => !buildingExits.includes(ex));
+
+  if (buildingExits.length) {
+    deck += `<div class="deck-label">Buildings & Doors</div><div class="btn-grid-2">`;
+    for (const ex of buildingExits) {
+      const targetName = engine.rooms[ex.target]?.name || ex.label || ex.target;
+      deck += `
+        <button class="action-btn" data-move-target="${esc(ex.target)}">
+          <span>${esc(ex.direction)}</span>
+          <span class="btn-sub">${esc(targetName)}</span>
+        </button>
+      `;
+    }
+    deck += `</div>`;
+  }
+
+  if (travelExits.length) {
+    deck += `<div class="deck-label">Walk / Directions</div><div class="btn-grid-2">`;
+    for (const ex of travelExits) {
       const targetName = engine.rooms[ex.target]?.name || ex.label || ex.target;
       deck += `
         <button class="action-btn" data-move-target="${esc(ex.target)}">
@@ -535,6 +608,31 @@ document.addEventListener("click", (e) => {
     engine.closeShop();
     return;
   }
+  if (btn.dataset.openPc) {
+    engine.openPc();
+    return;
+  }
+  if (btn.dataset.closePc) {
+    engine.closePc();
+    return;
+  }
+  if (btn.dataset.pcDeposit !== undefined) {
+    engine.depositPokemon(Number(btn.dataset.pcDeposit));
+    return;
+  }
+  if (btn.dataset.pcWithdraw !== undefined) {
+    engine.withdrawPokemon(Number(btn.dataset.pcWithdraw));
+    return;
+  }
+  if (btn.dataset.flyTarget) {
+    activeTab = "explore";
+    engine.flyToTown(btn.dataset.flyTarget);
+    return;
+  }
+  if (btn.dataset.closeFly) {
+    engine.closeFly();
+    return;
+  }
   if (btn.dataset.buy) {
     engine.buyItem(btn.dataset.buy);
     return;
@@ -598,6 +696,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (btn.dataset.fieldHm) {
+    if (btn.dataset.fieldHm === "fly") activeTab = "explore";
     engine.useFieldHm(btn.dataset.fieldHm);
     return;
   }
@@ -634,8 +733,8 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// Register PWA service worker
-if ("serviceWorker" in navigator) {
+// Register PWA service worker (skip inside Android WebView wrapper)
+if ("serviceWorker" in navigator && !navigator.userAgent.includes("KantoChroniclesAndroid")) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });

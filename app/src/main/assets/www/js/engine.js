@@ -56,7 +56,9 @@ export function createInitialState() {
     ],
     activeDialogue: null,
     activeBattle: null,
-    activeShop: null
+    activeShop: null,
+    activePc: false,
+    activeFly: false
   };
 }
 
@@ -388,6 +390,8 @@ export class GameEngine {
     if (this.state.activeBattle) return;
     this.state.activeShop = null;
     this.state.activeDialogue = null;
+    this.state.activePc = false;
+    this.state.activeFly = false;
 
     if (!skipExitCheck) {
       const cur = this.getCurrentRoom();
@@ -949,6 +953,58 @@ export class GameEngine {
     this.emit();
   }
 
+  openPc() {
+    const room = this.getCurrentRoom();
+    if (!room?.pokecenter) return;
+    this.state.activePc = true;
+    this.state.activeShop = null;
+    this.state.activeDialogue = null;
+    this.emit();
+  }
+
+  closePc() {
+    this.state.activePc = false;
+    this.emit();
+  }
+
+  depositPokemon(partyIdx) {
+    if (this.state.party.length <= 1) {
+      this.addLog("You must keep at least one Pokémon in your party!", "system");
+      this.emit();
+      return;
+    }
+    const [mon] = this.state.party.splice(partyIdx, 1);
+    if (!mon) return;
+    this.state.pcBox.push(mon);
+    this.addLog(`Deposited ${mon.name} (Lv. ${mon.level}) into Bill's PC.`, "system");
+    this.emit();
+  }
+
+  withdrawPokemon(boxIdx) {
+    if (this.state.party.length >= 6) {
+      this.addLog("Your party is full (6/6). Deposit a Pokémon first.", "system");
+      this.emit();
+      return;
+    }
+    const [mon] = this.state.pcBox.splice(boxIdx, 1);
+    if (!mon) return;
+    this.state.party.push(mon);
+    this.addLog(`Withdrew ${mon.name} (Lv. ${mon.level}) from Bill's PC.`, "important");
+    this.emit();
+  }
+
+  closeFly() {
+    this.state.activeFly = false;
+    this.emit();
+  }
+
+  flyToTown(roomId) {
+    if (!this.canUseHm("fly") || !this.rooms[roomId]) return;
+    this.state.activeFly = false;
+    this.addLog(`You soared through the sky to ${this.rooms[roomId].name}!`, "important");
+    this.moveToRoom(roomId, true);
+  }
+
   useFieldHm(hmName) {
     if (this.state.activeBattle) return;
     if (!this.canUseHm(hmName)) {
@@ -957,10 +1013,9 @@ export class GameEngine {
       return;
     }
     if (hmName === "fly") {
-      const fastTravelTargets = this.state.visitedRooms.filter((id) => this.rooms[id]?.pokecenter);
-      if (fastTravelTargets.length) {
-        this.addLog("You soared through the sky! Select a Pokémon Center town from your visited map.", "important");
-      }
+      this.state.activeFly = true;
+      this.emit();
+      return;
     } else if (hmName === "flash") {
       this.state.flags["rock_tunnel_lit"] = true;
       this.addLog("A blinding Flash illuminates the surrounding darkness!", "important");
