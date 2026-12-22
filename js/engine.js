@@ -58,7 +58,8 @@ export function createInitialState() {
     activeBattle: null,
     activeShop: null,
     activePc: false,
-    activeFly: false
+    activeFly: false,
+    expShareEnabled: true
   };
 }
 
@@ -820,6 +821,26 @@ export class GameEngine {
       );
       if (playerMon.currentHp > 0) {
         applyExpAndGrowth(this.db, playerMon, expGain, b.logs);
+        this.registerPokedexSeen(playerMon.speciesId, b.logs);
+        if (!this.state.pokedexCaught.includes(playerMon.speciesId)) {
+          this.state.pokedexCaught.push(playerMon.speciesId);
+        }
+      }
+
+      // Built-in Exp. Share: all other healthy party Pokémon earn 50% EXP
+      if (this.state.expShareEnabled !== false) {
+        const sharedExp = Math.max(6, Math.floor(expGain * 0.5));
+        const bench = this.state.party.filter((m, idx) => idx !== b.playerIndex && m.currentHp > 0);
+        if (bench.length) {
+          b.logs.push({ text: `Exp. Share distributed ${sharedExp} EXP to the rest of your party!`, kind: "system" });
+          for (const mon of bench) {
+            applyExpAndGrowth(this.db, mon, sharedExp, b.logs);
+            this.registerPokedexSeen(mon.speciesId, b.logs);
+            if (!this.state.pokedexCaught.includes(mon.speciesId)) {
+              this.state.pokedexCaught.push(mon.speciesId);
+            }
+          }
+        }
       }
 
       if (b.enemyIndex + 1 < b.enemyTeam.length) {
@@ -978,6 +999,15 @@ export class GameEngine {
     const mon = this.state.party[partyIdx];
     if (!mon) return;
     this.applyMedicineToPokemon(itemId, mon);
+    this.emit();
+  }
+
+  toggleExpShare() {
+    this.state.expShareEnabled = this.state.expShareEnabled === false;
+    this.addLog(
+      `Exp. Share turned ${this.state.expShareEnabled ? "ON" : "OFF"}.`,
+      "system"
+    );
     this.emit();
   }
 

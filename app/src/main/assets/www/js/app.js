@@ -377,7 +377,8 @@ function renderBattleView(state) {
 
 function renderPartyTab(state) {
   controlDeckEl.classList.add("hidden");
-  let html = `<h2 class="section-heading">Party (${state.party.length}/6)</h2>`;
+  const expOn = state.expShareEnabled !== false;
+  let html = `<h2 class="section-heading">Party (${state.party.length}/6) <span class="btn-sub">· Exp. Share ${expOn ? "ON" : "OFF"}</span></h2>`;
 
   if (pendingItemTargetId) {
     const it = ITEMS[pendingItemTargetId];
@@ -589,6 +590,17 @@ function renderSystemTab(state) {
     </div>
 
     <div class="roster-item">
+      <div class="roster-header">
+        <span class="roster-name">Exp. Share (Built-in)</span>
+        <span class="combatant-sub">${state.expShareEnabled !== false ? "Active (50% bench EXP)" : "Off"}</span>
+      </div>
+      <div class="roster-stats">All healthy party Pokémon automatically share 50% EXP from every battle.</div>
+      <button class="action-btn center-label" data-toggle-exp-share="1">
+        ${state.expShareEnabled !== false ? "Turn Exp. Share OFF" : "Turn Exp. Share ON"}
+      </button>
+    </div>
+
+    <div class="roster-item">
       <button class="action-btn center-label" data-reset-game="1">Start new adventure</button>
     </div>
   `;
@@ -765,6 +777,10 @@ document.addEventListener("click", (e) => {
         alert(`Import failed: ${err.message}`);
       }
     }
+    return;
+  }
+  if (btn.dataset.toggleExpShare) {
+    engine.toggleExpShare();
     return;
   }
   if (btn.dataset.resetGame) {
