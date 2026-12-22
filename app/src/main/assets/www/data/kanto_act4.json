@@ -30,8 +30,6 @@
           "id": "gym_leader_giovanni",
           "label": "Challenge Gym Leader Giovanni",
           "subtitle": "Earth Badge",
-          "requires_flag_missing": "giovanni_3_defeated",
-          "hide_when_unavailable": true,
           "type": "trainer",
           "trainer": {
             "id": "gym_giovanni",

@@ -227,6 +227,24 @@ export const ITEMS = {
   "tm26-earthquake": { id: "tm26-earthquake", name: "TM26 Earthquake", pocket: "tmhm", price: 0, moveId: "earthquake", description: "Teaches Earthquake. A devastating seismic tremor." }
 };
 
+export const BADGE_RANKS = [
+  { rank: 1, roman: "I", title: "Initiate" },
+  { rank: 2, roman: "II", title: "Challenger" },
+  { rank: 3, roman: "III", title: "Contender" },
+  { rank: 4, roman: "IV", title: "Veteran" },
+  { rank: 5, roman: "V", title: "Ace" },
+  { rank: 6, roman: "VI", title: "Elite" },
+  { rank: 7, roman: "VII", title: "Master" },
+  { rank: 8, roman: "VIII", title: "Grandmaster" },
+  { rank: 9, roman: "IX", title: "Champion" },
+  { rank: 10, roman: "X", title: "Legend" }
+];
+
+export function getBadgeRankInfo(wins) {
+  const clamped = Math.max(1, Math.min(10, wins || 1));
+  return BADGE_RANKS[clamped - 1];
+}
+
 export const BADGES = {
   "boulder-badge": { id: "boulder-badge", name: "Boulder Badge", gym: "Pewter Gym", leader: "Brock", hm: "Flash" },
   "cascade-badge": { id: "cascade-badge", name: "Cascade Badge", gym: "Cerulean Gym", leader: "Misty", hm: "Cut" },

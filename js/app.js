@@ -1,5 +1,5 @@
 import { GameEngine } from "./engine.js";
-import { ITEMS, BADGES } from "./items.js";
+import { ITEMS, BADGES, getBadgeRankInfo } from "./items.js";
 import { renderTextHpBar, expForLevel } from "./battle.js";
 
 const engine = new GameEngine();
@@ -251,8 +251,19 @@ function renderExploreTab(state) {
       deck += `<button class="action-btn primary" data-fish-water="1"><span>Cast Fishing Rod</span><span class="btn-sub">Fish water</span></button>`;
     }
     for (const act of actions) {
-      const defeated = act.type === "trainer" && state.defeatedTrainers[act.trainer?.id];
-      const sub = defeated ? "Defeated" : act.subtitle || "";
+      let sub = act.subtitle || "";
+      if (act.type === "trainer" && act.trainer?.id) {
+        const wins = state.trainerWins?.[act.trainer.id] || (state.defeatedTrainers?.[act.trainer.id] ? 1 : 0);
+        if (wins > 0) {
+          if (act.trainer.id.startsWith("gym_")) {
+            const nextRank = Math.min(10, wins + 1);
+            const rInfo = getBadgeRankInfo(nextRank);
+            sub = wins >= 10 ? `Rank X · Legend (Rematch)` : `Rank ${rInfo.roman} · ${rInfo.title}`;
+          } else {
+            sub = `Rematch #${wins + 1}`;
+          }
+        }
+      }
       deck += `
         <button class="action-btn" data-room-action="${esc(act.id)}">
           <span>${esc(act.label)}</span>
@@ -490,13 +501,15 @@ function renderBagTab(state) {
       html += `<div class="btn-stack">`;
       for (const bId of state.badges) {
         const b = BADGES[bId];
+        const wins = state.badgeRanks?.[bId] || 1;
+        const rInfo = getBadgeRankInfo(wins);
         html += `
           <div class="roster-item">
             <div class="roster-header">
-              <span class="roster-name">${esc(b?.name || bId)}</span>
-              <span class="combatant-sub">${esc(b?.gym || "")}</span>
+              <span class="roster-name">${esc(b?.name || bId)} — Rank ${rInfo.roman}</span>
+              <span class="combatant-sub">${esc(rInfo.title)}</span>
             </div>
-            <div class="roster-stats">Leader: ${esc(b?.leader || "")} · Unlocks: ${esc(b?.hm || "")}</div>
+            <div class="roster-stats">Leader: ${esc(b?.leader || "")} (${esc(b?.gym || "")}) · Wins: ${wins}/10 · Unlocks: ${esc(b?.hm || "")}</div>
           </div>
         `;
       }

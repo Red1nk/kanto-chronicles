@@ -1,4 +1,4 @@
-import { ITEMS, BADGES } from "./items.js";
+import { ITEMS, BADGES, getBadgeRankInfo } from "./items.js";
 import {
   createPokemonInstance,
   recalculateStats,
@@ -75,6 +75,41 @@ const REGION_NPC_POOLS = [
   { match: /sevii|island|berry|cerulean cave/i, minLv: 46, maxLv: 56, count: 3, pool: ["rapidash", "fearow", "machamp", "gengar", "dragonair", "lapras", "snorlax", "rhydon"] }
 ];
 
+const GYM_LEADER_META = {
+  gym_brock: {
+    badgeId: "boulder-badge",
+    reinforcements: ["rhyhorn", "kabutops", "omastar", "aerodactyl", "golem"]
+  },
+  gym_misty: {
+    badgeId: "cascade-badge",
+    reinforcements: ["golduck", "seadra", "gyarados", "lapras", "vaporeon"]
+  },
+  gym_surge: {
+    badgeId: "thunder-badge",
+    reinforcements: ["magneton", "electabuzz", "jolteon", "electrode"]
+  },
+  gym_erika: {
+    badgeId: "rainbow-badge",
+    reinforcements: ["exeggutor", "venusaur", "parasect"]
+  },
+  gym_koga: {
+    badgeId: "soul-badge",
+    reinforcements: ["venomoth", "nidoking", "tentacruel"]
+  },
+  gym_sabrina: {
+    badgeId: "marsh-badge",
+    reinforcements: ["hypno", "slowbro", "jynx"]
+  },
+  gym_blaine: {
+    badgeId: "volcano-badge",
+    reinforcements: ["magmar", "ninetales", "flareon", "charizard"]
+  },
+  gym_giovanni: {
+    badgeId: "earth-badge",
+    reinforcements: ["rhydon", "kangaskhan", "persian"]
+  }
+};
+
 const SAVE_KEY = "kanto_chronicles_save_v1";
 const MODS_KEY = "kanto_chronicles_mods_v1";
 
@@ -107,8 +142,10 @@ export function createInitialState() {
     pcBox: [],
     bag: { "fishing-rod": 1 },
     badges: [],
+    badgeRanks: {},
     flags: {},
     defeatedTrainers: {},
+    trainerWins: {},
     visitedRooms: ["pallet_bedroom"],
     pokedexSeen: [],
     pokedexCaught: [],
@@ -228,6 +265,15 @@ export class GameEngine {
         this.state = { ...createInitialState(), ...parsed };
         if (!this.state.bag["fishing-rod"]) {
           this.state.bag["fishing-rod"] = 1;
+        }
+        // Migrate legacy boolean defeatedTrainers & badges to numeric win counts & badgeRanks
+        if (!this.state.trainerWins) this.state.trainerWins = {};
+        for (const [tid, done] of Object.entries(this.state.defeatedTrainers || {})) {
+          if (done && !this.state.trainerWins[tid]) this.state.trainerWins[tid] = 1;
+        }
+        if (!this.state.badgeRanks) this.state.badgeRanks = {};
+        for (const bId of this.state.badges || []) {
+          if (!this.state.badgeRanks[bId]) this.state.badgeRanks[bId] = 1;
         }
       }
     } catch {
@@ -591,6 +637,95 @@ export class GameEngine {
     };
   }
 
+  evolveSpeciesForLevel(speciesId, targetLevel) {
+    let cur = speciesId;
+    for (let step = 0; step < 3; step++) {
+      const sp = this.db?.pokemon?.[cur];
+      if (!sp) break;
+      const lvlEvo = (sp.evolutions || []).find(
+        (e) => e.trigger === "level-up" && e.minLevel && targetLevel >= e.minLevel
+      );
+      if (lvlEvo && this.db.pokemon[lvlEvo.targetSpeciesId]) {
+        cur = lvlEvo.targetSpeciesId;
+        continue;
+      }
+      // Also evolve stone-based forms once rematch levels get high (>= 40)
+      if (targetLevel >= 40) {
+        const stoneEvo = (sp.evolutions || []).find(
+          (e) => e.trigger === "use-item" && this.db.pokemon[e.targetSpeciesId]
+        );
+        if (stoneEvo) {
+          cur = stoneEvo.targetSpeciesId;
+          continue;
+        }
+      }
+      break;
+    }
+    return cur;
+  }
+
+  buildScaledTrainerConfig(baseTrainer) {
+    const wins = this.state.trainerWins?.[baseTrainer.id] || (this.state.defeatedTrainers?.[baseTrainer.id] ? 1 : 0);
+    if (wins === 0) return baseTrainer;
+
+    const gymMeta = GYM_LEADER_META[baseTrainer.id];
+    if (gymMeta) {
+      const nextRank = Math.min(10, wins + 1);
+      const rankInfo = getBadgeRankInfo(nextRank);
+      const rankSteps = nextRank - 1; // 1..9
+      const baseMax = Math.max(...baseTrainer.team.map((m) => m.level));
+      // Smoothly scale from original level up toward Lv. 95-100 by Rank X
+      const levelBump = Math.round((rankSteps / 9) * Math.max(28, 98 - baseMax));
+
+      const scaledTeam = baseTrainer.team.map((slot) => {
+        const lv = Math.min(100, slot.level + levelBump);
+        const sp = this.evolveSpeciesForLevel(this.resolveRivalSpecies(slot.species), lv);
+        return { species: sp, level: lv };
+      });
+
+      // Add signature reinforcements at higher ranks (up to 6 Pokémon)
+      const desiredSize = Math.min(6, baseTrainer.team.length + Math.floor(nextRank / 2));
+      let rIdx = 0;
+      while (scaledTeam.length < desiredSize && rIdx < gymMeta.reinforcements.length) {
+        const refSp = gymMeta.reinforcements[rIdx++];
+        if (!scaledTeam.some((m) => m.species === refSp)) {
+          const lv = Math.min(100, baseMax + levelBump);
+          scaledTeam.push({ species: refSp, level: lv });
+        }
+      }
+
+      return {
+        ...baseTrainer,
+        gymRankChallenge: nextRank,
+        gymBadgeId: gymMeta.badgeId,
+        name: `${baseTrainer.name} (Rank ${rankInfo.roman})`,
+        intro: `Back for a Rank ${rankInfo.roman} (${rankInfo.title}) Badge challenge? My team has trained relentlessly—show me your strength!`,
+        after_text: `Unbelievable! You conquered my Rank ${rankInfo.roman} (${rankInfo.title}) squad! Your ${BADGES[gymMeta.badgeId]?.name} shines brighter than ever!`,
+        prizeMoney: Math.round((baseTrainer.prizeMoney || 1500) * (1 + rankSteps * 0.45)),
+        team: scaledTeam,
+        // Don't re-grant one-time TM/story flags on rematches
+        win_effects: null
+      };
+    }
+
+    // Standard repeatable trainer rematch scaling (+4 levels per prior win, up to Lv. 100)
+    const levelBump = Math.min(60, wins * 4);
+    const scaledTeam = baseTrainer.team.map((slot) => {
+      const lv = Math.min(100, slot.level + levelBump);
+      const sp = this.evolveSpeciesForLevel(this.resolveRivalSpecies(slot.species), lv);
+      return { species: sp, level: lv };
+    });
+
+    return {
+      ...baseTrainer,
+      intro: `Ready for rematch #${wins + 1}? My Pokémon have been training hard since last time!`,
+      after_text: `Still too strong! I'll keep training for our next rematch!`,
+      prizeMoney: Math.round((baseTrainer.prizeMoney || 200) * (1 + wins * 0.35)),
+      team: scaledTeam,
+      win_effects: null
+    };
+  }
+
   triggerRoomAction(actionId) {
     if (this.state.activeBattle) return;
     const room = this.getCurrentRoom();
@@ -610,12 +745,8 @@ export class GameEngine {
     }
 
     if (act.type === "trainer" && act.trainer) {
-      if (this.state.defeatedTrainers[act.trainer.id]) {
-        this.addLog(act.trainer.after_text ? `${act.trainer.name}: "${act.trainer.after_text}"` : `${act.trainer.name}: "You're a strong trainer!"`, "normal");
-        this.emit();
-        return;
-      }
-      this.startBattle(act.trainer);
+      const scaled = this.buildScaledTrainerConfig(act.trainer);
+      this.startBattle(scaled);
       this.emit();
       return;
     }
@@ -852,6 +983,8 @@ export class GameEngine {
       afterText: config.after_text || null,
       prizeMoney: config.prizeMoney || 0,
       winEffects: config.win_effects || null,
+      gymRankChallenge: config.gymRankChallenge || null,
+      gymBadgeId: config.gymBadgeId || null,
       uncatchable: Boolean(config.uncatchable),
       enemyTeam,
       enemyIndex: 0,
@@ -1075,7 +1208,28 @@ export class GameEngine {
       } else {
         // Battle won!
         if (!b.isWild) {
-          if (b.id) this.state.defeatedTrainers[b.id] = true;
+          if (b.id) {
+            this.state.defeatedTrainers[b.id] = true;
+            if (!this.state.trainerWins) this.state.trainerWins = {};
+            this.state.trainerWins[b.id] = (this.state.trainerWins[b.id] || 0) + 1;
+            const gymMeta = GYM_LEADER_META[b.id];
+            if (gymMeta) {
+              if (!this.state.badgeRanks) this.state.badgeRanks = {};
+              const newRank = Math.min(10, this.state.trainerWins[b.id]);
+              this.state.badgeRanks[gymMeta.badgeId] = Math.max(
+                this.state.badgeRanks[gymMeta.badgeId] || 0,
+                newRank
+              );
+              const rInfo = getBadgeRankInfo(newRank);
+              const badgeName = BADGES[gymMeta.badgeId]?.name || gymMeta.badgeId;
+              if (newRank > 1) {
+                this.addLog(
+                  `★ ${badgeName} upgraded to Rank ${rInfo.roman} · ${rInfo.title} (${this.state.trainerWins[b.id]} wins)!`,
+                  "important"
+                );
+              }
+            }
+          }
           if (b.prizeMoney > 0) {
             this.addLog(`Defeated ${b.trainerName}! Won ₽${b.prizeMoney}.`, "important");
             this.state.money += b.prizeMoney;
