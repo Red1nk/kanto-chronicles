@@ -519,6 +519,45 @@ function renderBagTab(state) {
   mainPaneEl.innerHTML = html;
 }
 
+function renderDexTab(state) {
+  controlDeckEl.classList.add("hidden");
+  const seenList = state.pokedexSeen
+    .map((id) => engine.db.pokemon[id])
+    .filter(Boolean)
+    .sort((a, b) => a.dexNumber - b.dexNumber);
+
+  let html = `
+    <h2 class="section-heading">Pokédex</h2>
+    <p class="prose-muted" style="margin-top:-6px;margin-bottom:14px;">
+      Entries unlocked on encounter — Seen: ${seenList.length}/151 · Caught: ${state.pokedexCaught.length}/151
+    </p>
+  `;
+
+  if (!seenList.length) {
+    html += `<p class="empty-note">No Pokémon encountered yet. Every new Pokémon you meet in tall grass or trainer battles automatically unlocks its Pokédex entry here.</p>`;
+  } else {
+    for (const sp of seenList) {
+      const num = String(sp.dexNumber).padStart(3, "0");
+      const caught = state.pokedexCaught.includes(sp.id);
+      const s = sp.baseStats;
+      html += `
+        <div class="roster-item">
+          <div class="roster-header">
+            <span class="roster-name">#${num} ${esc(sp.name)}</span>
+            <span class="combatant-sub">${esc(sp.types.join(" / "))} · ${caught ? "Caught ★" : "Seen"}</span>
+          </div>
+          <p class="prose-block" style="font-size:0.92rem;margin:6px 0 8px;">${esc(sp.flavorText || "No Pokédex notes recorded.")}</p>
+          <div class="roster-stats">
+            Base Stats — HP ${s.hp} · ATK ${s.attack} · DEF ${s.defense} · SPA ${s.spAttack} · SPD ${s.spDefense} · SPE ${s.speed}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  mainPaneEl.innerHTML = html;
+}
+
 function renderSystemTab(state) {
   controlDeckEl.classList.add("hidden");
   const actsSummary = engine.loadedActs
@@ -573,6 +612,7 @@ function render(state) {
   if (activeTab === "explore") renderExploreTab(state);
   else if (activeTab === "party") renderPartyTab(state);
   else if (activeTab === "bag") renderBagTab(state);
+  else if (activeTab === "dex") renderDexTab(state);
   else if (activeTab === "system") renderSystemTab(state);
 }
 

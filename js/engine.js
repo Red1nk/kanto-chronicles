@@ -293,10 +293,24 @@ export class GameEngine {
     else this.state.bag[itemId] = next;
   }
 
+  registerPokedexSeen(speciesId, targetLogs = null) {
+    const sp = this.db?.pokemon?.[speciesId];
+    if (!sp) return false;
+    if (!this.state.pokedexSeen.includes(speciesId)) {
+      this.state.pokedexSeen.push(speciesId);
+      const num = String(sp.dexNumber).padStart(3, "0");
+      const msg = `Pokédex entry registered: #${num} ${sp.name} (${sp.types.join(" / ")})!`;
+      if (targetLogs) targetLogs.push({ text: msg, kind: "system" });
+      else this.addLog(msg, "system");
+      return true;
+    }
+    return false;
+  }
+
   givePokemon(speciesId, level) {
     const resolved = this.resolveRivalSpecies(speciesId);
     const mon = createPokemonInstance(this.db, resolved, level);
-    if (!this.state.pokedexSeen.includes(resolved)) this.state.pokedexSeen.push(resolved);
+    this.registerPokedexSeen(resolved);
     if (!this.state.pokedexCaught.includes(resolved)) this.state.pokedexCaught.push(resolved);
 
     if (this.state.party.length < 6) {
@@ -600,7 +614,6 @@ export class GameEngine {
 
     const enemyTeam = (config.team || []).map((slot) => {
       const spId = this.resolveRivalSpecies(slot.species);
-      if (!this.state.pokedexSeen.includes(spId)) this.state.pokedexSeen.push(spId);
       return createPokemonInstance(this.db, spId, slot.level, slot.moves || null);
     });
 
@@ -619,6 +632,8 @@ export class GameEngine {
         : `${config.name || "Trainer"} sent out ${firstEnemy.name} (Lv. ${firstEnemy.level})!`,
       kind: "important"
     });
+    // Register the encountered Pokémon in the Pokédex immediately on sight!
+    this.registerPokedexSeen(firstEnemy.speciesId, introLogs);
 
     this.state.activeBattle = {
       isWild,
@@ -815,6 +830,7 @@ export class GameEngine {
           text: `${b.trainerName} sent out ${nextEnemy.name} (Lv. ${nextEnemy.level})!`,
           kind: "important"
         });
+        this.registerPokedexSeen(nextEnemy.speciesId, b.logs);
       } else {
         // Battle won!
         if (!b.isWild) {
