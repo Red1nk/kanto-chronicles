@@ -1,0 +1,1071 @@
+{
+  "actId": "kanto_act1",
+  "title": "Act I: Pallet Town to Cerulean City",
+  "crossActAnchors": [
+    "route_5",
+    "route_2_east",
+    "route_9",
+    "route_23",
+    "viridian_gym"
+  ],
+  "rooms": {
+    "pallet_bedroom": {
+      "name": "Your Bedroom",
+      "region": "Pallet Town",
+      "description": "Morning light filters through the curtains onto an unmade bed and a humming desktop PC. Beside the television sits a small wooden desk holding your travel pack. Downstairs, the faint clatter of breakfast dishes rises from the kitchen.",
+      "actions": [
+        {
+          "id": "bedroom_pc_potion",
+          "label": "Check your PC",
+          "subtitle": "Item storage",
+          "requires_flag_missing": "pc_potion_taken",
+          "hide_when_unavailable": true,
+          "set_flag": "pc_potion_taken",
+          "give_item": "potion",
+          "log": "You boot up your personal PC and withdraw a spare Potion from item storage."
+        }
+      ],
+      "exits": [
+        { "direction": "Downstairs", "target": "pallet_house_1f" }
+      ]
+    },
+    "pallet_house_1f": {
+      "name": "Mom's House",
+      "region": "Pallet Town",
+      "pokecenter": true,
+      "description": "The living room smells of toasted bread and fresh cedar. Your mother sits by the table watching a travelogue on television. A warm doorway opens out onto Pallet Town's quiet dirt lane.",
+      "actions": [
+        {
+          "id": "talk_mom",
+          "label": "Talk to Mom",
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Mom",
+            "text": "Right—all young trainers leave home someday. It said so on TV! Professor Oak next door was looking for you earlier. Whenever your team gets tired, come home and rest.",
+            "choices": [
+              { "label": "Rest for a moment", "heal_party": true, "reply": "There! You and your Pokémon look bright and rested. Be safe out there!" },
+              { "label": "Head out", "reply": "Take care of yourself, sweetheart." }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Upstairs", "target": "pallet_bedroom" },
+        { "direction": "Outside", "target": "pallet_town" }
+      ]
+    },
+    "pallet_town": {
+      "name": "Pallet Town",
+      "region": "Pallet Town",
+      "description": "Shades of your journey await. Salt air drifts inland from the southern channel while wild grass ripples along the northern border toward Route 1. Professor Oak's white research laboratory stands on the east side beside your rival Blue's home.",
+      "exits": [
+        { "direction": "Home", "target": "pallet_house_1f" },
+        { "direction": "Oak's Lab", "target": "oaks_lab" },
+        { "direction": "Blue's House", "target": "daisy_house" },
+        { "direction": "North", "target": "route_1" }
+      ]
+    },
+    "daisy_house": {
+      "name": "Daisy's House",
+      "region": "Pallet Town",
+      "description": "A sunlit parlor lined with neatly framed maps of Kanto. Blue's older sister Daisy sits at the dining table sorting travel brochures.",
+      "actions": [
+        {
+          "id": "talk_daisy",
+          "label": "Talk to Daisy",
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Daisy",
+            "text": "Hi! Grandpa told me you and Blue are setting out across Kanto. Once you receive a Pokédex, I have a spare Town Map you can take.",
+            "choices": [
+              {
+                "label": "Accept the Town Map",
+                "requires_flag": "has_pokedex",
+                "requires_flag_missing": "has_town_map",
+                "set_flag": "has_town_map",
+                "give_item": "town-map",
+                "reply": "Here you go! This Town Map marks every city, route, and cavern in Kanto."
+              },
+              {
+                "label": "Say goodbye",
+                "reply": "Good luck out there! Don't let Blue get too full of himself."
+              }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "pallet_town" }
+      ]
+    },
+    "oaks_lab": {
+      "name": "Professor Oak's Laboratory",
+      "region": "Pallet Town",
+      "description": "Tall bookshelves groan under decades of ecological journals, while a polished oak table in the center displays three gleaming Poké Balls. Sunlight slants across humming diagnostic terminals.",
+      "actions": [
+        {
+          "id": "choose_starter",
+          "label": "Approach the three Poké Balls",
+          "subtitle": "Choose your partner",
+          "requires_flag": "oak_ambush_done",
+          "requires_flag_missing": "has_starter",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Professor Oak",
+            "text": "Inside these three Poké Balls are rare Pokémon I raised myself. Choose one to be your partner—Blue will pick right after you.",
+            "choices": [
+              {
+                "label": "Choose Bulbasaur (Grass / Poison)",
+                "set_starter": "bulbasaur",
+                "set_flag": "has_starter",
+                "give_pokemon": { "species": "bulbasaur", "level": 5 },
+                "reply": "Bulbasaur is steady and easy to raise! Blue grins and snatches Charmander from the table."
+              },
+              {
+                "label": "Choose Charmander (Fire)",
+                "set_starter": "charmander",
+                "set_flag": "has_starter",
+                "give_pokemon": { "species": "charmander", "level": 5 },
+                "reply": "Charmander burns with fierce ambition! Blue smirks and claims Squirtle for himself."
+              },
+              {
+                "label": "Choose Squirtle (Water)",
+                "set_starter": "squirtle",
+                "set_flag": "has_starter",
+                "give_pokemon": { "species": "squirtle", "level": 5 },
+                "reply": "Squirtle is resilient and sharp! Blue laughs and scoops up Bulbasaur."
+              }
+            ]
+          }
+        },
+        {
+          "id": "rival_battle_1",
+          "label": "Battle Blue",
+          "subtitle": "Rival Battle #1",
+          "requires_flag": "has_starter",
+          "requires_flag_missing": "rival_1_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "rival_1",
+            "name": "Rival Blue",
+            "intro": "Wait a second! Let's check out our new Pokémon! Come on, I'll take you on!",
+            "after_text": "Okay! I'll make my Pokémon fight to toughen it up! Smell ya later!",
+            "prizeMoney": 175,
+            "team": [{ "species": "rival_starter_1", "level": 5 }],
+            "win_effects": {
+              "set_flag": "rival_1_defeated",
+              "heal_party": true,
+              "log": "Blue grins despite the loss and heads north toward Viridian City. Professor Oak heals your partner before you set out."
+            }
+          }
+        },
+        {
+          "id": "deliver_oaks_parcel",
+          "label": "Deliver Oak's Parcel",
+          "subtitle": "Story Quest",
+          "requires_item": "oaks-parcel",
+          "requires_flag_missing": "oaks_parcel_delivered",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Professor Oak",
+            "text": "Ah! That's the custom Poké Ball order I requested from Viridian Mart! Thank you—and just in time. Blue just walked in too. I have a lifelong dream to record every Pokémon in Kanto. Take this Pokédex and five Poké Balls!",
+            "choices": [
+              {
+                "label": "Accept the Pokédex & 5 Poké Balls",
+                "take_item": "oaks-parcel",
+                "set_flag": ["oaks_parcel_delivered", "has_pokedex"],
+                "give_item": [
+                  { "id": "pokedex", "qty": 1 },
+                  { "id": "poke-ball", "qty": 5 }
+                ],
+                "reply": "The Pokédex automatically logs every species you meet or catch. Drop by Daisy's house for a Town Map, then head north past Viridian City!"
+              }
+            ]
+          }
+        },
+        {
+          "id": "talk_oak_general",
+          "label": "Talk to Professor Oak",
+          "requires_flag": "oaks_parcel_delivered",
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Professor Oak",
+            "text": "How is your Pokédex coming along? Remember, catching new species and challenging Kanto's eight Gym Leaders will push both you and your team to greatness.",
+            "choices": [
+              { "label": "I'll keep exploring!", "reply": "Splendid! Come back anytime to share your progress." }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "Outside",
+          "target": "pallet_town",
+          "requires_flag_missing": "needs_lab_battle_block",
+          "blocked_text": "Blue blocks the doorway!"
+        }
+      ]
+    },
+    "route_1": {
+      "name": "Route 1",
+      "region": "Kanto",
+      "description": "A winding country trail flanked by waist-high meadow grass and low wooden fences. Small ledges allow quick hops back toward Pallet Town, while Pidgey rustle in the roadside brush.",
+      "on_enter": [
+        {
+          "requires_flag_missing": "has_starter",
+          "set_flag": "oak_ambush_done",
+          "log": "Professor Oak shouts from behind you: \"Hey! Wait! Don't go out! It's unsafe—wild Pokémon live in tall grass! You need your own Pokémon for protection. Come with me!\"",
+          "logKind": "important",
+          "teleport": "oaks_lab"
+        }
+      ],
+      "wild_encounters": [
+        { "species": "pidgey", "minLevel": 2, "maxLevel": 5, "weight": 50 },
+        { "species": "rattata", "minLevel": 2, "maxLevel": 4, "weight": 50 }
+      ],
+      "actions": [
+        {
+          "id": "route_1_clerk_sample",
+          "label": "Talk to the Poké Mart Clerk",
+          "subtitle": "Free sample",
+          "requires_flag_missing": "route_1_sample_taken",
+          "hide_when_unavailable": true,
+          "set_flag": "route_1_sample_taken",
+          "give_item": "potion",
+          "log": "Poké Mart Clerk: \"I work at the Viridian City Poké Mart! Here—take a free Potion sample to keep your Pokémon healthy.\""
+        }
+      ],
+      "exits": [
+        { "direction": "South", "target": "pallet_town" },
+        { "direction": "North", "target": "viridian_city" }
+      ]
+    },
+    "viridian_city": {
+      "name": "Viridian City",
+      "region": "Viridian City",
+      "pokecenter": true,
+      "description": "The eternally green paradise. Pine-scented breezes sweep past a bright Pokémon Center and a busy Poké Mart. To the northeast, the Viridian Gym stands dark and padlocked—its Leader has been absent for months.",
+      "actions": [
+        {
+          "id": "inspect_viridian_gym",
+          "label": "Inspect Viridian Gym Doors",
+          "requires_flag_missing": "viridian_gym_unlocked",
+          "log": "The heavy iron doors of Viridian Gym are sealed tight. A weathered notice reads: 'Gym Leader away. Return when you hold seven Kanto Badges.'"
+        }
+      ],
+      "exits": [
+        { "direction": "South", "target": "route_1" },
+        { "direction": "Poké Mart", "target": "viridian_mart" },
+        { "direction": "West", "target": "route_22" },
+        {
+          "direction": "North",
+          "target": "route_2_south",
+          "requires_flag": "oaks_parcel_delivered",
+          "blocked_text": "An elderly man lies stubbornly across the northern road muttering about his morning coffee. Perhaps you should check the Viridian Poké Mart first."
+        },
+        {
+          "direction": "Viridian Gym",
+          "target": "viridian_gym",
+          "requires_badge": ["boulder-badge", "cascade-badge", "thunder-badge", "rainbow-badge", "soul-badge", "marsh-badge", "volcano-badge"],
+          "blocked_text": "Viridian Gym is locked. Earn all seven other Kanto Gym Badges before challenging its Leader."
+        }
+      ]
+    },
+    "viridian_mart": {
+      "name": "Viridian Poké Mart",
+      "region": "Viridian City",
+      "pokemart": ["poke-ball", "potion", "antidote", "paralyze-heal", "burn-heal"],
+      "description": "Neatly stacked shelves gleam with travel supplies, Poké Balls, and field medicine. The clerk behind the counter recognizes your Pallet Town accent immediately.",
+      "on_enter": [
+        {
+          "requires_flag_missing": "parcel_received",
+          "set_flag": "parcel_received",
+          "give_item": "oaks-parcel",
+          "log": "Clerk: \"Hey! You came from Pallet Town, right? You know Professor Oak? His order just arrived—could you please deliver Oak's Parcel back to his lab?\"",
+          "logKind": "important"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "viridian_city" }
+      ]
+    },
+    "route_22": {
+      "name": "Route 22",
+      "region": "Kanto",
+      "description": "A rocky western approach leading toward the distant Indigo Plateau reception gates. Tall grass hugs the hillside where scrappy Mankey and Nidoran prowl.",
+      "wild_encounters": [
+        { "species": "rattata", "minLevel": 2, "maxLevel": 4, "weight": 30 },
+        { "species": "spearow", "minLevel": 3, "maxLevel": 5, "weight": 25 },
+        { "species": "mankey", "minLevel": 3, "maxLevel": 5, "weight": 25 },
+        { "species": "nidoran-m", "minLevel": 3, "maxLevel": 4, "weight": 20 }
+      ],
+      "actions": [
+        {
+          "id": "rival_battle_2",
+          "label": "Challenge Blue on the Ridge",
+          "subtitle": "Optional Rival Battle #2",
+          "requires_flag": "oaks_parcel_delivered",
+          "requires_flag_missing": "rival_2_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "rival_2",
+            "name": "Rival Blue",
+            "intro": "Hey! Going to the Pokémon League? Forget it—you don't even have any Badges yet! Let's warm up right here!",
+            "after_text": "What?! You're just lucky! The League guards won't let anyone through without all eight Badges anyway.",
+            "prizeMoney": 315,
+            "team": [
+              { "species": "pidgey", "level": 9 },
+              { "species": "rival_starter_1", "level": 9 }
+            ],
+            "win_effects": { "set_flag": "rival_2_defeated" }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "East", "target": "viridian_city" },
+        {
+          "direction": "West",
+          "target": "route_23",
+          "requires_badge": ["boulder-badge", "cascade-badge", "thunder-badge", "rainbow-badge", "soul-badge", "marsh-badge", "volcano-badge", "earth-badge"],
+          "blocked_text": "The Indigo Plateau Reception Guard steps forward: 'Only trainers carrying all 8 Kanto Gym Badges may pass onto Route 23.'"
+        }
+      ]
+    },
+    "route_2_south": {
+      "name": "Route 2 (South)",
+      "region": "Kanto",
+      "description": "A shaded woodland track running north from Viridian City into the looming canopy of Viridian Forest. Thick cuttable saplings fence off an eastern side-path.",
+      "wild_encounters": [
+        { "species": "pidgey", "minLevel": 3, "maxLevel": 5, "weight": 40 },
+        { "species": "rattata", "minLevel": 3, "maxLevel": 5, "weight": 35 },
+        { "species": "caterpie", "minLevel": 3, "maxLevel": 5, "weight": 25 }
+      ],
+      "exits": [
+        { "direction": "South", "target": "viridian_city" },
+        { "direction": "North", "target": "viridian_forest" },
+        {
+          "direction": "East (Cut)",
+          "target": "route_2_east",
+          "requires_hm": "cut",
+          "blocked_text": "A slender sapling blocks the eastern lane. You need HM01 Cut and the Cascade Badge to clear it."
+        }
+      ]
+    },
+    "viridian_forest": {
+      "name": "Viridian Forest",
+      "region": "Viridian Forest",
+      "description": "Towering oaks knit together overhead, turning midday sun into dappled emerald light. Mossy trails wind past fallen logs where Bug Catchers lie in wait and static crackles faintly when a rare Pikachu darts through the ferns.",
+      "wild_encounters": [
+        { "species": "caterpie", "minLevel": 3, "maxLevel": 5, "weight": 35 },
+        { "species": "weedle", "minLevel": 3, "maxLevel": 5, "weight": 35 },
+        { "species": "metapod", "minLevel": 4, "maxLevel": 6, "weight": 12 },
+        { "species": "kakuna", "minLevel": 4, "maxLevel": 6, "weight": 10 },
+        { "species": "pikachu", "minLevel": 3, "maxLevel": 5, "weight": 8 }
+      ],
+      "actions": [
+        {
+          "id": "vf_bug_rick",
+          "label": "Battle Bug Catcher Rick",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "vf_bug_rick",
+            "name": "Bug Catcher Rick",
+            "intro": "Hey! You have Pokémon! Come on, let's battle 'em!",
+            "after_text": "No! Caterpie couldn't hack it!",
+            "prizeMoney": 72,
+            "team": [
+              { "species": "weedle", "level": 6 },
+              { "species": "caterpie", "level": 6 }
+            ]
+          }
+        },
+        {
+          "id": "vf_bug_sammy",
+          "label": "Battle Bug Catcher Sammy",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "vf_bug_sammy",
+            "name": "Bug Catcher Sammy",
+            "intro": "Hey, wait up! What's the hurry? Let's test your squad!",
+            "after_text": "I give! You're good at this!",
+            "prizeMoney": 108,
+            "team": [{ "species": "weedle", "level": 9 }]
+          }
+        },
+        {
+          "id": "vf_antidote",
+          "label": "Pick up forest supplies",
+          "subtitle": "Item",
+          "requires_flag_missing": "vf_antidote_taken",
+          "hide_when_unavailable": true,
+          "set_flag": "vf_antidote_taken",
+          "give_item": [
+            { "id": "antidote", "qty": 1 },
+            { "id": "potion", "qty": 1 }
+          ],
+          "log": "Tucked beside a mossy stump, you discover an Antidote and a Potion."
+        }
+      ],
+      "exits": [
+        { "direction": "South", "target": "route_2_south" },
+        { "direction": "North", "target": "route_2_north" }
+      ]
+    },
+    "route_2_north": {
+      "name": "Route 2 (North)",
+      "region": "Kanto",
+      "description": "The forest canopy breaks open onto cool mountain air and slate-grey paving stones leading straight into Pewter City.",
+      "exits": [
+        { "direction": "South", "target": "viridian_forest" },
+        { "direction": "North", "target": "pewter_city" }
+      ]
+    },
+    "pewter_city": {
+      "name": "Pewter City",
+      "region": "Pewter City",
+      "pokecenter": true,
+      "pokemart": ["poke-ball", "potion", "antidote", "paralyze-heal", "awakening", "escape-rope"],
+      "description": "A quiet stone-grey city nestled against the foothills of Mt. Moon. The Pewter Museum of Science crowns the northern terrace, while Brock's rugged Rock-type Gym anchors the western square.",
+      "exits": [
+        { "direction": "South", "target": "route_2_north" },
+        { "direction": "Museum", "target": "pewter_museum" },
+        { "direction": "Pewter Gym", "target": "pewter_gym" },
+        {
+          "direction": "East",
+          "target": "route_3",
+          "requires_badge": "boulder-badge",
+          "blocked_text": "A local trainer waves you back: 'You haven't challenged Brock at the Pewter Gym yet! Earn the Boulder Badge before tackling Route 3.'"
+        }
+      ]
+    },
+    "pewter_museum": {
+      "name": "Pewter Museum of Science",
+      "region": "Pewter City",
+      "description": "Glass display cases house colossal skeletal reconstructions of Aerodactyl and Kabutops alongside meteorite fragments from Mt. Moon. A private back lab houses a glowing chunk of Old Amber.",
+      "actions": [
+        {
+          "id": "museum_old_amber",
+          "label": "Enter Side Lab (Cut)",
+          "subtitle": "Old Amber",
+          "requires_hm": "cut",
+          "requires_flag_missing": "old_amber_taken",
+          "hide_when_unavailable": true,
+          "set_flag": "old_amber_taken",
+          "give_item": "old-amber",
+          "log": "You slice through the overgrown hedge behind the museum. A grateful researcher entrusts you with Old Amber to study at the Cinnabar Island Lab!"
+        },
+        {
+          "id": "museum_plaque",
+          "label": "Read the Mt. Moon Fossil Exhibit",
+          "log": "Plaque: 'Moon Stones and marine fossils dating back 100 million years are frequently unearthed within Mt. Moon's lower caverns.'"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "pewter_city" }
+      ]
+    },
+    "pewter_gym": {
+      "name": "Pewter City Pokémon Gym",
+      "region": "Pewter City",
+      "description": "Huge slabs of granite frame an indoor battlefield dusted with chalk. At the far end stands Gym Leader Brock, arms folded with rock-solid calm.",
+      "actions": [
+        {
+          "id": "pewter_gym_camper",
+          "label": "Battle Camper Liam",
+          "subtitle": "Gym Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "pewter_gym_liam",
+            "name": "Camper Liam",
+            "intro": "Stop right there! You're still light-years from facing Brock!",
+            "after_text": "Darn! Light-years isn't time—it measures distance!",
+            "prizeMoney": 220,
+            "team": [
+              { "species": "diglett", "level": 10 },
+              { "species": "sandshrew", "level": 11 }
+            ]
+          }
+        },
+        {
+          "id": "gym_leader_brock",
+          "label": "Challenge Gym Leader Brock",
+          "subtitle": "Boulder Badge",
+          "type": "trainer",
+          "trainer": {
+            "id": "gym_brock",
+            "name": "Gym Leader Brock",
+            "intro": "I'm Brock, Pewter's Gym Leader! My rock-hard willpower is evident even in my Pokémon. Show me your best!",
+            "after_text": "I took you for granted. As proof of your victory, take the Boulder Badge and TM39 Rock Tomb!",
+            "prizeMoney": 1400,
+            "team": [
+              { "species": "geodude", "level": 12 },
+              { "species": "onix", "level": 14 }
+            ],
+            "win_effects": {
+              "set_flag": "brock_defeated",
+              "give_badge": "boulder-badge",
+              "give_item": "tm39-rock-tomb"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "pewter_city" }
+      ]
+    },
+    "route_3": {
+      "name": "Route 3",
+      "region": "Kanto",
+      "description": "A sunlit hillside road climbing eastward toward the rocky flanks of Mt. Moon. Trainers line the gravel switchbacks while Jigglypuff hum softly in the tall grass.",
+      "on_enter": [
+        {
+          "requires_flag_missing": "has_running_shoes",
+          "set_flag": "has_running_shoes",
+          "give_item": "running-shoes",
+          "log": "Professor Oak's Aide jogs up to meet you: \"Congratulations on the Boulder Badge! Your Mom asked me to deliver these Running Shoes for the mountain road ahead.\"",
+          "logKind": "important"
+        }
+      ],
+      "wild_encounters": [
+        { "species": "pidgey", "minLevel": 6, "maxLevel": 7, "weight": 30 },
+        { "species": "spearow", "minLevel": 6, "maxLevel": 8, "weight": 30 },
+        { "species": "nidoran-f", "minLevel": 6, "maxLevel": 7, "weight": 20 },
+        { "species": "jigglypuff", "minLevel": 5, "maxLevel": 7, "weight": 20 }
+      ],
+      "actions": [
+        {
+          "id": "r3_lass_janice",
+          "label": "Battle Lass Janice",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "r3_lass_janice",
+            "name": "Lass Janice",
+            "intro": "Excuse me! You looked at me, didn't you?",
+            "after_text": "You're mean!",
+            "prizeMoney": 144,
+            "team": [
+              { "species": "pidgey", "level": 9 },
+              { "species": "pidgey", "level": 9 }
+            ]
+          }
+        },
+        {
+          "id": "r3_youngster_ben",
+          "label": "Battle Youngster Ben",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "r3_youngster_ben",
+            "name": "Youngster Ben",
+            "intro": "Hi! I like shorts! They're comfy and easy to wear!",
+            "after_text": "I don't believe it!",
+            "prizeMoney": 176,
+            "team": [
+              { "species": "rattata", "level": 11 },
+              { "species": "ekans", "level": 11 }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "West", "target": "pewter_city" },
+        { "direction": "East", "target": "mt_moon_entrance" }
+      ]
+    },
+    "mt_moon_entrance": {
+      "name": "Mt. Moon Base Camp",
+      "region": "Route 4",
+      "pokecenter": true,
+      "description": "A solitary Pokémon Center clings to the stone apron just outside the yawning black mouth of Mt. Moon. Cool subterranean air breathes from the tunnel.",
+      "actions": [
+        {
+          "id": "magikarp_salesman",
+          "label": "Talk to the Shady Salesman",
+          "subtitle": "₽500 offer",
+          "requires_flag_missing": "magikarp_bought",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Magikarp Salesman",
+            "text": "Psst! I'll make you a once-in-a-lifetime deal—a rare, gleaming Magikarp for just ₽500! What do you say?",
+            "choices": [
+              {
+                "label": "Buy Magikarp (₽500)",
+                "set_flag": "magikarp_bought",
+                "give_money": -500,
+                "give_pokemon": { "species": "magikarp", "level": 5 },
+                "reply": "Pleasure doing business! No refunds!"
+              },
+              { "label": "Decline", "reply": "Your loss, kid!" }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "West", "target": "route_3" },
+        { "direction": "Enter Cave", "target": "mt_moon_1f" }
+      ]
+    },
+    "mt_moon_1f": {
+      "name": "Mt. Moon — 1F",
+      "region": "Mt. Moon",
+      "description": "Water drips rhythmically from limestone stalactites. The echo of Zubat wings fills the damp galleries, and black-uniformed Team Rocket grunts stalk the shadows searching for rare fossils.",
+      "wild_encounters": [
+        { "species": "zubat", "minLevel": 7, "maxLevel": 10, "weight": 50 },
+        { "species": "geodude", "minLevel": 7, "maxLevel": 9, "weight": 25 },
+        { "species": "paras", "minLevel": 8, "maxLevel": 10, "weight": 15 },
+        { "species": "clefairy", "minLevel": 8, "maxLevel": 10, "weight": 10 }
+      ],
+      "actions": [
+        {
+          "id": "mt_moon_rocket_1",
+          "label": "Confront Team Rocket Grunt",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "mt_moon_rocket_1",
+            "name": "Team Rocket Grunt",
+            "intro": "Team Rocket shall find the fossils, revive and sell them for cash! Get lost, kid!",
+            "after_text": "Urgh! Now I'm mad!",
+            "prizeMoney": 416,
+            "team": [
+              { "species": "sandshrew", "level": 11 },
+              { "species": "rattata", "level": 11 },
+              { "species": "zubat", "level": 11 }
+            ]
+          }
+        },
+        {
+          "id": "mt_moon_stone",
+          "label": "Inspect glowing crater",
+          "subtitle": "Moon Stone",
+          "requires_flag_missing": "mt_moon_stone_taken",
+          "hide_when_unavailable": true,
+          "set_flag": "mt_moon_stone_taken",
+          "give_item": "moon-stone",
+          "log": "Half-buried in pale cavern dust, you uncover a luminous Moon Stone!"
+        }
+      ],
+      "exits": [
+        { "direction": "Exit West", "target": "mt_moon_entrance" },
+        { "direction": "Deeper (B2F)", "target": "mt_moon_b2f" }
+      ]
+    },
+    "mt_moon_b2f": {
+      "name": "Mt. Moon — Fossil Chamber (B2F)",
+      "region": "Mt. Moon",
+      "description": "At the heart of the mountain sits a quiet basalt chamber where two ancient fossils rest side by side on a rocky pedestal. A wide tunnel leads east toward daylight.",
+      "wild_encounters": [
+        { "species": "zubat", "minLevel": 9, "maxLevel": 11, "weight": 45 },
+        { "species": "paras", "minLevel": 10, "maxLevel": 12, "weight": 30 },
+        { "species": "geodude", "minLevel": 9, "maxLevel": 11, "weight": 15 },
+        { "species": "clefairy", "minLevel": 10, "maxLevel": 12, "weight": 10 }
+      ],
+      "actions": [
+        {
+          "id": "mt_moon_rocket_2",
+          "label": "Battle Team Rocket Grunt",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "mt_moon_rocket_2",
+            "name": "Team Rocket Grunt",
+            "intro": "We, Team Rocket, are Pokémon gangsters! We strike fear with our strength!",
+            "after_text": "You blew it!",
+            "prizeMoney": 416,
+            "team": [
+              { "species": "rattata", "level": 13 },
+              { "species": "zubat", "level": 13 }
+            ]
+          }
+        },
+        {
+          "id": "super_nerd_miguel",
+          "label": "Battle Super Nerd Miguel",
+          "subtitle": "Fossil Guardian",
+          "requires_flag_missing": "miguel_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "super_nerd_miguel",
+            "name": "Super Nerd Miguel",
+            "intro": "Hey, stop! I found these fossils! They're both mine!",
+            "after_text": "Okay! I'll share—you take one, and I'll take the other!",
+            "prizeMoney": 288,
+            "team": [
+              { "species": "grimer", "level": 12 },
+              { "species": "voltorb", "level": 12 },
+              { "species": "koffing", "level": 12 }
+            ],
+            "win_effects": { "set_flag": "miguel_defeated" }
+          }
+        },
+        {
+          "id": "choose_fossil",
+          "label": "Claim an Ancient Fossil",
+          "subtitle": "Helix or Dome",
+          "requires_flag": "miguel_defeated",
+          "requires_flag_missing": "fossil_chosen",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Fossil Pedestal",
+            "text": "Two prehistoric stones rest before you: the spiral Helix Fossil and the armored Dome Fossil. Miguel watches closely—you may take only one.",
+            "choices": [
+              {
+                "label": "Take the Helix Fossil",
+                "set_flag": ["fossil_chosen", "chose_helix_fossil"],
+                "give_item": "helix-fossil",
+                "reply": "You carefully stow the Helix Fossil in your pack. Miguel claims the Dome Fossil."
+              },
+              {
+                "label": "Take the Dome Fossil",
+                "set_flag": ["fossil_chosen", "chose_dome_fossil"],
+                "give_item": "dome-fossil",
+                "reply": "You carefully stow the Dome Fossil in your pack. Miguel claims the Helix Fossil."
+              }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Back to 1F", "target": "mt_moon_1f" },
+        {
+          "direction": "Exit East",
+          "target": "route_4",
+          "requires_flag": "fossil_chosen",
+          "blocked_text": "Super Nerd Miguel stands guard over the fossils ahead. Defeat him and choose a fossil before exiting Mt. Moon."
+        }
+      ]
+    },
+    "route_4": {
+      "name": "Route 4",
+      "region": "Kanto",
+      "description": "Warm sea breezes greet you as you descend Mt. Moon's eastern slope. Below, the blue rooftops and sparkling canals of Cerulean City shimmer in the afternoon sun.",
+      "wild_encounters": [
+        { "species": "rattata", "minLevel": 8, "maxLevel": 12, "weight": 35 },
+        { "species": "spearow", "minLevel": 8, "maxLevel": 12, "weight": 35 },
+        { "species": "ekans", "minLevel": 8, "maxLevel": 12, "weight": 15 },
+        { "species": "sandshrew", "minLevel": 8, "maxLevel": 12, "weight": 15 }
+      ],
+      "exits": [
+        { "direction": "West", "target": "mt_moon_b2f" },
+        { "direction": "East", "target": "cerulean_city" }
+      ]
+    },
+    "cerulean_city": {
+      "name": "Cerulean City",
+      "region": "Cerulean City",
+      "pokecenter": true,
+      "pokemart": ["poke-ball", "super-potion", "potion", "antidote", "paralyze-heal", "awakening", "burn-heal", "escape-rope"],
+      "description": "A mysterious blue aura surrounds this waterside city. Stone bridges cross clear canals toward Nugget Bridge to the north, while Misty's aquatic Gym gleams at the eastern plaza. Near the northeast corner, Officer Jenny guards a burgled home.",
+      "actions": [
+        {
+          "id": "miracle_cycle",
+          "label": "Visit Miracle Cycle Shop",
+          "subtitle": "Bicycle",
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Bike Shop Owner",
+            "text": "Welcome to Miracle Cycle! Our racing bicycles cost ₽1,000,000—unless you happen to carry a Bike Voucher from the Vermilion Pokémon Fan Club.",
+            "choices": [
+              {
+                "label": "Redeem Bike Voucher for a Bicycle",
+                "requires_item": "bike-voucher",
+                "requires_flag_missing": "has_bicycle",
+                "take_item": "bike-voucher",
+                "set_flag": "has_bicycle",
+                "give_item": "bicycle",
+                "reply": "A genuine Bike Voucher! Here is your brand-new folding Bicycle—enjoy Cycling Road!"
+              },
+              { "label": "Maybe later", "reply": "Come back anytime!" }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "West", "target": "route_4" },
+        { "direction": "Cerulean Gym", "target": "cerulean_gym" },
+        { "direction": "North", "target": "nugget_bridge" },
+        { "direction": "Burgled House", "target": "cerulean_burgled_house" },
+        {
+          "direction": "East (Cut)",
+          "target": "route_9",
+          "requires_hm": "cut",
+          "blocked_text": "A thick sapling blocks the eastern path toward Route 9 and Rock Tunnel. Use HM01 Cut once you earn the Cascade Badge."
+        },
+        {
+          "direction": "South",
+          "target": "route_5",
+          "requires_flag": "cerulean_rocket_defeated",
+          "blocked_text": "Officer Jenny has cordoned off the southern road while investigating a Team Rocket break-in at the burgled house."
+        },
+        {
+          "direction": "Cerulean Cave (Surf)",
+          "target": "cerulean_cave_1f",
+          "requires_flag": "network_machine_complete",
+          "requires_hm": "surf",
+          "blocked_text": "A League guard stands before the misty cavern entrance: 'Only the Pokémon League Champion who has restored Celio's Sevii Network Machine may enter Cerulean Cave.'"
+        }
+      ]
+    },
+    "cerulean_gym": {
+      "name": "Cerulean City Pokémon Gym",
+      "region": "Cerulean City",
+      "description": "An indoor natatorium scented with crisp chlorine. Narrow diving walkways stretch across a turquoise pool toward Gym Leader Misty, whose fiery red hair stands out against the shimmering water.",
+      "actions": [
+        {
+          "id": "cerulean_swimmer_luis",
+          "label": "Battle Swimmer Luis",
+          "subtitle": "Gym Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "cerulean_swimmer_luis",
+            "name": "Swimmer Luis",
+            "intro": "Splash! I'm first up—let's do it!",
+            "after_text": "That can't be!",
+            "prizeMoney": 256,
+            "team": [
+              { "species": "horsea", "level": 16 },
+              { "species": "shellder", "level": 16 }
+            ]
+          }
+        },
+        {
+          "id": "gym_leader_misty",
+          "label": "Challenge Gym Leader Misty",
+          "subtitle": "Cascade Badge",
+          "type": "trainer",
+          "trainer": {
+            "id": "gym_misty",
+            "name": "Gym Leader Misty",
+            "intro": "Hi, you're a new face! My policy is an all-out offensive with Water-type Pokémon. Ready to dive in?",
+            "after_text": "Wow! You're too much! Take the Cascade Badge and TM03 Water Pulse as proof of your victory!",
+            "prizeMoney": 2100,
+            "team": [
+              { "species": "staryu", "level": 18 },
+              { "species": "starmie", "level": 21 }
+            ],
+            "win_effects": {
+              "set_flag": "misty_defeated",
+              "give_badge": "cascade-badge",
+              "give_item": "tm03-water-pulse"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "cerulean_city" }
+      ]
+    },
+    "nugget_bridge": {
+      "name": "Route 24 — Nugget Bridge",
+      "region": "Route 24",
+      "description": "A long timber bridge arching north over Cerulean's golden bay. Five young trainers wait in formation along the planks, promising a solid gold Nugget to anyone who defeats them all.",
+      "wild_encounters": [
+        { "species": "oddish", "minLevel": 12, "maxLevel": 14, "weight": 30 },
+        { "species": "bellsprout", "minLevel": 12, "maxLevel": 14, "weight": 25 },
+        { "species": "pidgey", "minLevel": 12, "maxLevel": 14, "weight": 25 },
+        { "species": "abra", "minLevel": 8, "maxLevel": 12, "weight": 20 }
+      ],
+      "actions": [
+        {
+          "id": "rival_battle_3",
+          "label": "Battle Blue on the Bridge",
+          "subtitle": "Rival Battle #3",
+          "requires_flag_missing": "rival_3_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "rival_3",
+            "name": "Rival Blue",
+            "intro": "Yo! Still struggling along back here? I'm doing great—I caught a bunch of strong Pokémon! Let's see what you've got!",
+            "after_text": "Humph! I heard Bill up at the Cape is a real Pokémaniac. I'm heading to see his rare collection—smell ya later!",
+            "prizeMoney": 630,
+            "team": [
+              { "species": "pidgeotto", "level": 17 },
+              { "species": "abra", "level": 15 },
+              { "species": "rattata", "level": 15 },
+              { "species": "rival_starter_2", "level": 18 }
+            ],
+            "win_effects": { "set_flag": "rival_3_defeated" }
+          }
+        },
+        {
+          "id": "nugget_gauntlet",
+          "label": "Run the 5-Trainer Nugget Bridge Gauntlet",
+          "subtitle": "5 Trainers",
+          "requires_flag": "rival_3_defeated",
+          "requires_flag_missing": "nugget_gauntlet_won",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "nugget_bridge_five",
+            "name": "Nugget Bridge Trainers (5)",
+            "intro": "Welcome to the Nugget Bridge challenge! Beat all five of us in a row to claim the fabulous prize!",
+            "after_text": "Incredible! You swept all five challengers on Nugget Bridge!",
+            "prizeMoney": 1120,
+            "team": [
+              { "species": "caterpie", "level": 14 },
+              { "species": "pidgey", "level": 14 },
+              { "species": "rattata", "level": 14 },
+              { "species": "oddish", "level": 15 },
+              { "species": "mankey", "level": 18 }
+            ],
+            "win_effects": {
+              "set_flag": "nugget_gauntlet_won",
+              "give_item": "nugget",
+              "log": "A sharp-suited man at the north end applauds and hands you a gleaming gold Nugget!"
+            }
+          }
+        },
+        {
+          "id": "nugget_rocket_recruiter",
+          "label": "Confront the Team Rocket Recruiter",
+          "subtitle": "Trainer",
+          "requires_flag": "nugget_gauntlet_won",
+          "requires_flag_missing": "nugget_rocket_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "nugget_rocket_recruiter",
+            "name": "Team Rocket Grunt",
+            "intro": "You're tough enough for Team Rocket! Join us—no? Then I'll have to teach you a lesson!",
+            "after_text": "Arrgh! With your ability, you could've been a top Rocket executive!",
+            "prizeMoney": 480,
+            "team": [
+              { "species": "ekans", "level": 15 },
+              { "species": "zubat", "level": 15 }
+            ],
+            "win_effects": { "set_flag": "nugget_rocket_defeated" }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "South", "target": "cerulean_city" },
+        {
+          "direction": "East",
+          "target": "route_25",
+          "requires_flag": "nugget_rocket_defeated",
+          "blocked_text": "Complete the Nugget Bridge challenge and clear the Team Rocket recruiter before heading east to Cerulean Cape."
+        }
+      ]
+    },
+    "route_25": {
+      "name": "Route 25 — Cerulean Cape",
+      "region": "Route 25",
+      "description": "A windswept cliffside trail overlooking the northern sea. Wildflowers sway beside the path leading straight to the eccentric inventor Bill's timber Sea Cottage.",
+      "wild_encounters": [
+        { "species": "oddish", "minLevel": 12, "maxLevel": 14, "weight": 30 },
+        { "species": "bellsprout", "minLevel": 12, "maxLevel": 14, "weight": 25 },
+        { "species": "abra", "minLevel": 10, "maxLevel": 12, "weight": 20 },
+        { "species": "pidgey", "minLevel": 13, "maxLevel": 14, "weight": 25 }
+      ],
+      "exits": [
+        { "direction": "West", "target": "nugget_bridge" },
+        { "direction": "Sea Cottage", "target": "bills_cottage" }
+      ]
+    },
+    "bills_cottage": {
+      "name": "Bill's Sea Cottage",
+      "region": "Route 25",
+      "description": "Cables snake across wooden floorboards connecting a glowing twin-pod teleporter to a bank of PC monitors. A bewildered Clefairy-like creature waves frantically at you from beside the console.",
+      "actions": [
+        {
+          "id": "help_bill",
+          "label": "Talk to the Pokémon-like Bill",
+          "subtitle": "S.S. Ticket",
+          "requires_flag_missing": "bill_helped",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Bill",
+            "text": "Hiya! I'm Bill, the Pokémaniac! I botched a teleportation experiment and got spliced with a Pokémon! Please—once I step inside the pod, hit the Cell Separation System on my PC!",
+            "choices": [
+              {
+                "label": "Run the Cell Separation System",
+                "set_flag": "bill_helped",
+                "give_item": "ss-ticket",
+                "reply": "A blinding flash fills the room, and Bill steps out fully human again! 'Whew, thanks a million! I can't stand fancy parties, so take my S.S. Ticket for the luxury cruise liner S.S. Anne in Vermilion City!'"
+              },
+              { "label": "Wait a moment", "reply": "Come on, pal—don't leave me stuck like this!" }
+            ]
+          }
+        },
+        {
+          "id": "talk_bill_after",
+          "label": "Talk to Bill",
+          "requires_flag": "bill_helped",
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Bill",
+            "text": "Head back through Cerulean City and down to Vermilion Harbor with that S.S. Ticket. The S.S. Anne's Captain knows secrets every trainer needs!",
+            "choices": [
+              { "label": "Thanks, Bill!", "reply": "See ya around, buddy!" }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "route_25" }
+      ]
+    },
+    "cerulean_burgled_house": {
+      "name": "Burgled House",
+      "region": "Cerulean City",
+      "description": "Overturned chairs and scattered papers litter the living room. A jagged hole has been smashed straight through the back wall leading into the yard.",
+      "actions": [
+        {
+          "id": "talk_homeowner",
+          "label": "Talk to the Homeowner",
+          "log": "Homeowner: 'Team Rocket broke in and stole my TM28 Dig! They fled right through that hole in the back wall!'"
+        }
+      ],
+      "exits": [
+        { "direction": "Front Door", "target": "cerulean_city" },
+        { "direction": "Backyard Hole", "target": "cerulean_backyard" }
+      ]
+    },
+    "cerulean_backyard": {
+      "name": "Cerulean Backyard",
+      "region": "Cerulean City",
+      "description": "A narrow stone courtyard behind the burgled home. A cornered Team Rocket Grunt clutches a stolen TM case while scanning the fences for an escape.",
+      "actions": [
+        {
+          "id": "cerulean_rocket_grunt",
+          "label": "Battle the Team Rocket Grunt",
+          "subtitle": "Recover TM28 Dig",
+          "requires_flag_missing": "cerulean_rocket_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "cerulean_rocket_dig",
+            "name": "Team Rocket Grunt",
+            "intro": "Hey! Stay out of this! I stole TM28 fair and square—wait, no! Prepare to lose!",
+            "after_text": "Okay, okay! I'll give back the TM! I'm outta here!",
+            "prizeMoney": 544,
+            "team": [
+              { "species": "machop", "level": 17 },
+              { "species": "drowzee", "level": 17 }
+            ],
+            "win_effects": {
+              "set_flag": "cerulean_rocket_defeated",
+              "give_item": "tm28-dig",
+              "log": "You recovered TM28 Dig! Officer Jenny clears the barricade on Cerulean's southern exit to Route 5."
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Back Inside", "target": "cerulean_burgled_house" }
+      ]
+    }
+  }
+}

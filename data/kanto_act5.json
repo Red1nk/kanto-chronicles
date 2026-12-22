@@ -1,0 +1,437 @@
+{
+  "actId": "kanto_act5",
+  "title": "Act V (Post-Game): Sevii Islands & Cerulean Cave",
+  "crossActAnchors": [],
+  "rooms": {
+    "one_island_harbor": {
+      "name": "One Island — Knot Island Harbor",
+      "region": "Sevii Islands",
+      "pokecenter": true,
+      "description": "Warm volcanic breezes roll off the southern archipelago. Bill waves from the timber dock beside the gleaming Pokémon Network Center, while the Seagallop Ferry idles ready to sail between Kanto and the Sevii Islands.",
+      "on_enter": [
+        {
+          "requires_flag_missing": "tri_pass_received",
+          "set_flag": "tri_pass_received",
+          "give_item": "tri-pass",
+          "log": "Bill greets you at the dock: 'Welcome to One Island, Champion! Take this Tri-Pass so you can ferry across the first three islands—and stop by the Network Center to meet my friend Celio!'",
+          "logKind": "important"
+        }
+      ],
+      "exits": [
+        { "direction": "Return to Vermilion", "target": "vermilion_harbor" },
+        { "direction": "Network Center", "target": "one_island_net_center" },
+        { "direction": "Kindle Road", "target": "kindle_road" },
+        { "direction": "Sail to Two Island", "target": "two_island_town" },
+        { "direction": "Sail to Three Island", "target": "three_island_port" },
+        {
+          "direction": "Sail to Four Island",
+          "target": "four_island_town",
+          "requires_item": "rainbow-pass",
+          "blocked_text": "You need the Rainbow Pass from Celio after delivering the Ruby from Mt. Ember to sail to the outer Sevii Islands."
+        },
+        {
+          "direction": "Sail to Five Island",
+          "target": "five_island_meadow",
+          "requires_item": "rainbow-pass",
+          "blocked_text": "Deliver the Ruby to Celio for the Rainbow Pass to sail to Five Island."
+        },
+        {
+          "direction": "Sail to Six Island",
+          "target": "six_island_dotted_hole",
+          "requires_item": "rainbow-pass",
+          "blocked_text": "Deliver the Ruby to Celio for the Rainbow Pass to sail to Six Island."
+        },
+        {
+          "direction": "Sail to Seven Island",
+          "target": "seven_island_canyon",
+          "requires_item": "rainbow-pass",
+          "blocked_text": "Deliver the Ruby to Celio for the Rainbow Pass to sail to Seven Island."
+        }
+      ]
+    },
+    "one_island_net_center": {
+      "name": "One Island — Pokémon Network Center",
+      "region": "Sevii Islands",
+      "pokecenter": true,
+      "description": "Banks of humming relay servers frame a towering crystalline Network Machine built by Celio to link Kanto's PC network with distant regions. Two empty gemstone sockets gleam on its console.",
+      "actions": [
+        {
+          "id": "celio_ruby_sapphire",
+          "label": "Talk to Celio at the Network Machine",
+          "subtitle": "Ruby & Sapphire Quest",
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Celio",
+            "text": "My Network Machine needs two rare gemstones—a Ruby from deep inside Mt. Ember, and a Sapphire hidden somewhere on the outer islands—to achieve full power!",
+            "choices": [
+              {
+                "label": "Deliver the Ruby",
+                "requires_item": "ruby",
+                "requires_flag_missing": "ruby_delivered",
+                "take_item": "ruby",
+                "set_flag": "ruby_delivered",
+                "give_item": "rainbow-pass",
+                "reply": "Incredible—the genuine Ruby! I've upgraded your ferry ticket to the Rainbow Pass so you can reach Four, Five, Six, and Seven Island to track down the Sapphire!"
+              },
+              {
+                "label": "Deliver the Sapphire",
+                "requires_flag": "ruby_delivered",
+                "requires_item": "sapphire",
+                "requires_flag_missing": "network_machine_complete",
+                "take_item": "sapphire",
+                "set_flag": "network_machine_complete",
+                "reply": "The Ruby and Sapphire resonate in brilliant harmony! The Network Machine is complete! Word just came in from Cerulean City—the League guard has stepped aside from Cerulean Cave. Whatever sleeps in its depths awaits you, Champion!"
+              },
+              {
+                "label": "I'll keep searching",
+                "reply": "Good luck out there! Check Mt. Ember on One Island first, then the outer islands."
+              }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "one_island_harbor" }
+      ]
+    },
+    "kindle_road": {
+      "name": "Kindle Road & Ember Spa",
+      "region": "One Island",
+      "pokecenter": true,
+      "description": "Steaming geothermal pools bubble beside black basalt cliffs leading north to the smoking cone of Mt. Ember. Soaking briefly in Ember Spa restores every ounce of your team's stamina.",
+      "wild_encounters": [
+        { "species": "ponyta", "minLevel": 34, "maxLevel": 38, "weight": 35 },
+        { "species": "rapidash", "minLevel": 37, "maxLevel": 40, "weight": 20 },
+        { "species": "fearow", "minLevel": 36, "maxLevel": 40, "weight": 25 },
+        { "species": "machoke", "minLevel": 36, "maxLevel": 40, "weight": 20 }
+      ],
+      "exits": [
+        { "direction": "South (Harbor)", "target": "one_island_harbor" },
+        { "direction": "Climb Mt. Ember", "target": "mt_ember_summit" }
+      ]
+    },
+    "mt_ember_summit": {
+      "name": "Mt. Ember — Ruby Cavern",
+      "region": "One Island",
+      "description": "Heat shimmers along obsidian vents near the volcano's flank. Two rogue Team Rocket Grunts who never heard Giovanni disbanded stand guard outside a newly uncovered tunnel holding a glowing crimson gem.",
+      "wild_encounters": [
+        { "species": "magmar", "minLevel": 38, "maxLevel": 42, "weight": 30 },
+        { "species": "graveler", "minLevel": 38, "maxLevel": 42, "weight": 30 },
+        { "species": "machoke", "minLevel": 38, "maxLevel": 42, "weight": 25 },
+        { "species": "ponyta", "minLevel": 36, "maxLevel": 40, "weight": 15 }
+      ],
+      "actions": [
+        {
+          "id": "mt_ember_rockets",
+          "label": "Battle Mt. Ember Rocket Remnants",
+          "subtitle": "Ruby Cavern",
+          "requires_flag_missing": "mt_ember_rockets_beaten",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "mt_ember_rockets",
+            "name": "Team Rocket Remnants",
+            "intro": "Hey! This volcanic treasure belongs to Team Rocket—we'll never give up the Ruby!",
+            "after_text": "Wait... Giovanni disbanded Team Rocket?! No way! Let's bail!",
+            "prizeMoney": 2400,
+            "team": [
+              { "species": "golbat", "level": 44 },
+              { "species": "weezing", "level": 45 },
+              { "species": "machoke", "level": 45 }
+            ],
+            "win_effects": { "set_flag": "mt_ember_rockets_beaten" }
+          }
+        },
+        {
+          "id": "claim_ruby",
+          "label": "Claim the Crimson Ruby",
+          "subtitle": "Key Item",
+          "requires_flag": "mt_ember_rockets_beaten",
+          "requires_flag_missing": "ruby_taken",
+          "hide_when_unavailable": true,
+          "set_flag": "ruby_taken",
+          "give_item": "ruby",
+          "log": "Resting on a basalt altar glows the priceless Ruby! Bring it back to Celio at the One Island Network Center."
+        }
+      ],
+      "exits": [
+        { "direction": "Descend to Kindle Road", "target": "kindle_road" }
+      ]
+    },
+    "two_island_town": {
+      "name": "Two Island — Boon Island",
+      "region": "Sevii Islands",
+      "pokecenter": true,
+      "pokemart": ["ultra-ball", "full-restore", "max-potion", "revive", "full-heal"],
+      "description": "A brisk market quay perched beneath the sheer waterfall of Cape Brink. Inside the Joyful Game Corner, Lostelle's worried father paces anxiously, begging anyone to check Berry Forest on Three Island.",
+      "actions": [
+        {
+          "id": "two_island_father",
+          "label": "Talk to Lostelle's Father",
+          "log": "Father: 'My daughter Lostelle went to pick berries in Three Island's Berry Forest and hasn't returned! Please help her!'"
+        },
+        {
+          "id": "cape_brink_candy",
+          "label": "Explore Cape Brink Waterfall",
+          "subtitle": "Rare Candy",
+          "requires_flag_missing": "cape_brink_candy_taken",
+          "hide_when_unavailable": true,
+          "set_flag": "cape_brink_candy_taken",
+          "give_item": "rare-candy",
+          "log": "Beside the misty cliff overlook of Cape Brink, you discover a hidden Rare Candy!"
+        }
+      ],
+      "exits": [
+        { "direction": "Sail to One Island", "target": "one_island_harbor" }
+      ]
+    },
+    "three_island_port": {
+      "name": "Three Island — Kin Island",
+      "region": "Sevii Islands",
+      "pokecenter": true,
+      "description": "Roaring motorcycle engines disturb the quiet harbor square as the Kanto Biker Gang intimidates islanders. Beyond the western bridge lies the dense canopy of Berry Forest.",
+      "actions": [
+        {
+          "id": "three_island_bikers",
+          "label": "Drive Out the Kanto Biker Gang",
+          "subtitle": "Trainer",
+          "requires_flag_missing": "three_island_bikers_beaten",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "three_island_bikers",
+            "name": "Kanto Biker Boss Paxton",
+            "intro": "We own Three Island now, kid! Step up if you think you can stop us!",
+            "after_text": "Alright, alright! We're revving out of here!",
+            "prizeMoney": 1800,
+            "team": [
+              { "species": "koffing", "level": 40 },
+              { "species": "weezing", "level": 42 },
+              { "species": "muk", "level": 42 }
+            ],
+            "win_effects": {
+              "set_flag": "three_island_bikers_beaten",
+              "give_item": "full-restore",
+              "log": "Grateful islanders cheer and hand you a Full Restore! The path to Berry Forest is clear."
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Sail to One Island", "target": "one_island_harbor" },
+        {
+          "direction": "Berry Forest",
+          "target": "berry_forest",
+          "requires_flag": "three_island_bikers_beaten",
+          "blocked_text": "Clear the Kanto Biker Gang from the town square before heading west to Berry Forest."
+        }
+      ]
+    },
+    "berry_forest": {
+      "name": "Berry Forest",
+      "region": "Three Island",
+      "description": "Fragrant berry groves weave into a sunlit woodland clearing. Near a mossy brook, young Lostelle cowers before a mischievous wild Hypno swinging its pendulum.",
+      "wild_encounters": [
+        { "species": "gloom", "minLevel": 35, "maxLevel": 38, "weight": 30 },
+        { "species": "venonat", "minLevel": 34, "maxLevel": 37, "weight": 25 },
+        { "species": "drowzee", "minLevel": 34, "maxLevel": 37, "weight": 25 },
+        { "species": "exeggcute", "minLevel": 35, "maxLevel": 38, "weight": 20 }
+      ],
+      "actions": [
+        {
+          "id": "rescue_lostelle_hypno",
+          "label": "Rescue Lostelle from Wild Hypno",
+          "subtitle": "Lv. 42 Hypno",
+          "requires_flag_missing": "lostelle_rescued",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "berry_forest_hypno",
+            "name": "Wild Hypno",
+            "isWild": true,
+            "intro": "A wild Hypno lunges out of the berry bushes!",
+            "team": [{ "species": "hypno", "level": 42 }],
+            "win_effects": {
+              "set_flag": "lostelle_rescued",
+              "give_item": "moon-stone",
+              "log": "Lostelle thanks you tearfully and shares a gleaming Moon Stone before returning safely to Two Island!"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Exit to Three Island", "target": "three_island_port" }
+      ]
+    },
+    "four_island_town": {
+      "name": "Four Island — Icefall Cave",
+      "region": "Sevii Islands",
+      "pokecenter": true,
+      "description": "Crisp northern gusts sweep across Lorelei's quiet hometown and into the sparkling blue galleries of Icefall Cave, where Team Rocket remnants were caught poaching rare Ice Pokémon.",
+      "wild_encounters": [
+        { "species": "seel", "minLevel": 42, "maxLevel": 46, "weight": 35 },
+        { "species": "dewgong", "minLevel": 45, "maxLevel": 48, "weight": 20 },
+        { "species": "golbat", "minLevel": 42, "maxLevel": 46, "weight": 25 },
+        { "species": "lapras", "minLevel": 40, "maxLevel": 44, "weight": 20 }
+      ],
+      "actions": [
+        {
+          "id": "icefall_lorelei_rockets",
+          "label": "Stand with Lorelei Against Rocket Poachers",
+          "subtitle": "Warehouse Clue",
+          "requires_flag_missing": "icefall_cleared",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "icefall_rockets",
+            "name": "Rocket Grunt Squad",
+            "intro": "Mind your own business! We're shipping these Ice Pokémon straight to our Five Island Warehouse!",
+            "after_text": "Fine! The first half of our warehouse password is 'Goldeen Need Log'! We're outta here!",
+            "prizeMoney": 2600,
+            "team": [
+              { "species": "golbat", "level": 46 },
+              { "species": "hypno", "level": 46 },
+              { "species": "arbok", "level": 48 }
+            ],
+            "win_effects": {
+              "set_flag": "icefall_cleared",
+              "log": "Lorelei thanks you warmly: 'Their secret Rocket Warehouse is on Five Island Meadow—and rumor says the Sapphire was spotted at Six Island's Dotted Hole!'"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Sail to One Island", "target": "one_island_harbor" }
+      ]
+    },
+    "six_island_dotted_hole": {
+      "name": "Six Island — Dotted Hole",
+      "region": "Sevii Islands",
+      "pokecenter": true,
+      "description": "Ancient Braille inscriptions line a sealed steel door tucked inside Ruin Valley. Using HM01 Cut splits the weathered seal open, revealing a shimmering azure gem—before a sly Rocket Scientist snatches it!",
+      "actions": [
+        {
+          "id": "dotted_hole_sapphire_event",
+          "label": "Open Dotted Hole Seal (Cut)",
+          "subtitle": "Track the Sapphire",
+          "requires_hm": "cut",
+          "requires_flag_missing": "dotted_hole_visited",
+          "hide_when_unavailable": true,
+          "set_flag": "dotted_hole_visited",
+          "log": "You slice open the Dotted Hole seal! Inside gleams the Sapphire—but Scientist Gideon dashes past you, shouting the second Rocket Warehouse password ('Yes, Nah, Chansey') as he flees to Five Island!"
+        }
+      ],
+      "exits": [
+        { "direction": "Sail to One Island", "target": "one_island_harbor" }
+      ]
+    },
+    "five_island_meadow": {
+      "name": "Five Island — Rocket Warehouse",
+      "region": "Sevii Islands",
+      "pokecenter": true,
+      "description": "Salt marshes frame an armored steel warehouse bearing the faded red 'R'. With both passwords in hand, the reinforced blast door slides open to reveal Team Rocket's final holdout.",
+      "actions": [
+        {
+          "id": "rocket_warehouse_gideon",
+          "label": "Storm the Warehouse & Defeat Admin Gideon",
+          "subtitle": "Recover Sapphire",
+          "requires_flag": ["icefall_cleared", "dotted_hole_visited"],
+          "requires_flag_missing": "sapphire_recovered",
+          "blocked_text": "You need both warehouse passwords—help Lorelei at Four Island's Icefall Cave and inspect Six Island's Dotted Hole first!",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "rocket_admin_gideon",
+            "name": "Rocket Scientist Gideon",
+            "intro": "You cracked both passwords?! No matter—once we sell this Sapphire, Team Rocket will rise again!",
+            "after_text": "Impossible! Even without Giovanni, I thought we could rebuild... Take the Sapphire—I'm done!",
+            "prizeMoney": 4200,
+            "team": [
+              { "species": "electrode", "level": 48 },
+              { "species": "magneton", "level": 48 },
+              { "species": "porygon", "level": 50 },
+              { "species": "alakazam", "level": 52 }
+            ],
+            "win_effects": {
+              "set_flag": "sapphire_recovered",
+              "give_item": "sapphire",
+              "log": "You recovered the gleaming Sapphire! Return to Celio on One Island to complete the Network Machine and unlock Cerulean Cave!"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Sail to One Island", "target": "one_island_harbor" }
+      ]
+    },
+    "seven_island_canyon": {
+      "name": "Seven Island — Sevault Canyon & Tanoby Ruins",
+      "region": "Sevii Islands",
+      "pokecenter": true,
+      "description": "Crimson cliffs plunge into Sevault Canyon beside the mysterious stone chambers of Tanoby Ruins. Elite trainers gather here to sharpen their teams before challenging Cerulean Cave.",
+      "wild_encounters": [
+        { "species": "fearow", "minLevel": 46, "maxLevel": 50, "weight": 25 },
+        { "species": "primeape", "minLevel": 46, "maxLevel": 50, "weight": 25 },
+        { "species": "onix", "minLevel": 46, "maxLevel": 52, "weight": 25 },
+        { "species": "marowak", "minLevel": 46, "maxLevel": 50, "weight": 25 }
+      ],
+      "exits": [
+        { "direction": "Sail to One Island", "target": "one_island_harbor" }
+      ]
+    },
+    "cerulean_cave_1f": {
+      "name": "Cerulean Cave — 1F",
+      "region": "Cerulean Cave",
+      "description": "Surfing across Cerulean's quiet northern river brings you into a colossal cavern pulsing with raw psychic energy. Only the strongest wild Pokémon in Kanto survive in these jagged halls.",
+      "wild_encounters": [
+        { "species": "golbat", "minLevel": 50, "maxLevel": 56, "weight": 20 },
+        { "species": "kadabra", "minLevel": 51, "maxLevel": 56, "weight": 20 },
+        { "species": "magneton", "minLevel": 51, "maxLevel": 56, "weight": 20 },
+        { "species": "venomoth", "minLevel": 52, "maxLevel": 56, "weight": 15 },
+        { "species": "rhydon", "minLevel": 54, "maxLevel": 58, "weight": 15 },
+        { "species": "ditto", "minLevel": 53, "maxLevel": 58, "weight": 10 }
+      ],
+      "exits": [
+        { "direction": "Exit to Cerulean City", "target": "cerulean_city" },
+        { "direction": "Descend to B1F", "target": "cerulean_cave_b1f" }
+      ]
+    },
+    "cerulean_cave_b1f": {
+      "name": "Cerulean Cave — B1F Sanctuary",
+      "region": "Cerulean Cave",
+      "description": "Subterranean waterfalls thunder around a solitary stone islet bathed in pale violet light. Standing motionless at the center—eyes glowing with unfathomable psychic power—is the genetic legend Mewtwo.",
+      "wild_encounters": [
+        { "species": "rhydon", "minLevel": 56, "maxLevel": 62, "weight": 30 },
+        { "species": "raichu", "minLevel": 56, "maxLevel": 60, "weight": 25 },
+        { "species": "alakazam", "minLevel": 56, "maxLevel": 62, "weight": 20 },
+        { "species": "chansey", "minLevel": 55, "maxLevel": 60, "weight": 15 },
+        { "species": "ditto", "minLevel": 56, "maxLevel": 62, "weight": 10 }
+      ],
+      "actions": [
+        {
+          "id": "encounter_mewtwo",
+          "label": "Confront the Genetic Pokémon Mewtwo",
+          "subtitle": "Lv. 70 Mewtwo",
+          "requires_flag_missing": "mewtwo_encountered",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "legendary_mewtwo",
+            "name": "Legendary Mewtwo",
+            "isWild": true,
+            "intro": "Mew! A crushing psychic wave echoes through your mind as Lv. 70 Mewtwo rises to face Kanto's Champion!",
+            "team": [{ "species": "mewtwo", "level": 70 }],
+            "win_effects": {
+              "set_flag": "mewtwo_encountered",
+              "log": "The psychic storm subsides. You have conquered the ultimate challenge of Kanto and the Sevii Islands!",
+              "logKind": "important"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Climb to 1F", "target": "cerulean_cave_1f" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,968 @@
+{
+  "actId": "kanto_act3",
+  "title": "Act III: Pokémon Tower, Saffron City, Fuchsia City & Cinnabar Island",
+  "crossActAnchors": [],
+  "rooms": {
+    "pokemon_tower_2f": {
+      "name": "Pokémon Tower — 2F",
+      "region": "Lavender Town",
+      "description": "Candlelight flickers against pale stone pillars as mist drifts down the stairwell. Ahead stands Blue, staring thoughtfully at the memorial plaques before turning with a sharp grin.",
+      "wild_encounters": [
+        { "species": "gastly", "minLevel": 18, "maxLevel": 24, "weight": 85 },
+        { "species": "cubone", "minLevel": 20, "maxLevel": 22, "weight": 15 }
+      ],
+      "actions": [
+        {
+          "id": "rival_battle_5",
+          "label": "Battle Blue on 2F",
+          "subtitle": "Rival Battle #5",
+          "requires_flag_missing": "rival_5_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "rival_5",
+            "name": "Rival Blue",
+            "intro": "Hey! What brings you to Pokémon Tower? Your Pokémon don't look dead—I can at least make them faint! Let's go!",
+            "after_text": "What?! You've gotten seriously tough! Catch ya later—I've got a Pokédex to fill!",
+            "prizeMoney": 875,
+            "team": [
+              { "species": "pidgeotto", "level": 25 },
+              { "species": "gyarados", "level": 23 },
+              { "species": "growlithe", "level": 22 },
+              { "species": "kadabra", "level": 20 },
+              { "species": "rival_starter_2", "level": 25 }
+            ],
+            "win_effects": { "set_flag": "rival_5_defeated" }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Stairs to 1F", "target": "pokemon_tower_1f" },
+        {
+          "direction": "Stairs to 5F",
+          "target": "pokemon_tower_5f",
+          "requires_flag": "rival_5_defeated",
+          "blocked_text": "Blue blocks the stairs upward—battle him first!"
+        }
+      ]
+    },
+    "pokemon_tower_5f": {
+      "name": "Pokémon Tower — 5F Sanctuary",
+      "region": "Lavender Town",
+      "pokecenter": true,
+      "description": "A serene warded circle glows softly on the stone floor, radiating warmth that dispels the tower's chill. Channelers chant quietly in the corners while Haunter drift through the gloom.",
+      "wild_encounters": [
+        { "species": "gastly", "minLevel": 20, "maxLevel": 24, "weight": 65 },
+        { "species": "haunter", "minLevel": 23, "maxLevel": 25, "weight": 20 },
+        { "species": "cubone", "minLevel": 22, "maxLevel": 24, "weight": 15 }
+      ],
+      "exits": [
+        { "direction": "Stairs to 2F", "target": "pokemon_tower_2f" },
+        { "direction": "Stairs to 6F", "target": "pokemon_tower_6f" }
+      ]
+    },
+    "pokemon_tower_6f": {
+      "name": "Pokémon Tower — 6F",
+      "region": "Lavender Town",
+      "description": "A mournful wail echoes before the final staircase. Through the lens of your Silph Scope, the towering phantom resolves into the grieving spirit of a mother Marowak.",
+      "wild_encounters": [
+        { "species": "gastly", "minLevel": 21, "maxLevel": 24, "weight": 65 },
+        { "species": "haunter", "minLevel": 24, "maxLevel": 26, "weight": 25 },
+        { "species": "cubone", "minLevel": 22, "maxLevel": 24, "weight": 10 }
+      ],
+      "actions": [
+        {
+          "id": "marowak_ghost_battle",
+          "label": "Use Silph Scope on the Ghost",
+          "subtitle": "Lv. 30 Marowak",
+          "requires_item": "silph-scope",
+          "requires_flag_missing": "marowak_calmed",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "marowak_ghost",
+            "name": "Restless Mother Marowak",
+            "intro": "Be gone... intruders... The Silph Scope reveals the Ghost's true identity: a Lv. 30 Marowak!",
+            "after_text": "The mother's restless soul finally finds peace and fades gently into golden light.",
+            "prizeMoney": 0,
+            "uncatchable": true,
+            "team": [{ "species": "marowak", "level": 30 }],
+            "win_effects": {
+              "set_flag": "marowak_calmed",
+              "log": "The ghostly barrier lifts! The staircase to the 7th floor is now clear."
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Stairs to 5F", "target": "pokemon_tower_5f" },
+        {
+          "direction": "Stairs to 7F",
+          "target": "pokemon_tower_7f",
+          "requires_flag": "marowak_calmed",
+          "blocked_text": "The restless spirit blocks the stairwell! Use your Silph Scope to reveal and calm Marowak."
+        }
+      ]
+    },
+    "pokemon_tower_7f": {
+      "name": "Pokémon Tower — 7F Summit",
+      "region": "Lavender Town",
+      "description": "At the top of the tower, three Team Rocket Grunts corner gentle Mr. Fuji beside a quiet stone shrine.",
+      "actions": [
+        {
+          "id": "tower_7f_rockets",
+          "label": "Clear the Team Rocket Grunts",
+          "subtitle": "Rescue Mr. Fuji",
+          "requires_flag_missing": "tower_rockets_cleared",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "tower_7f_rockets",
+            "name": "Team Rocket Squad",
+            "intro": "What do you want?! We're negotiating with old man Fuji here—scram!",
+            "after_text": "Tch! Forget this haunted tower! Retreat!",
+            "prizeMoney": 1440,
+            "team": [
+              { "species": "zubat", "level": 25 },
+              { "species": "golbat", "level": 25 },
+              { "species": "koffing", "level": 26 },
+              { "species": "drowzee", "level": 26 }
+            ],
+            "win_effects": { "set_flag": "tower_rockets_cleared" }
+          }
+        },
+        {
+          "id": "rescue_mr_fuji",
+          "label": "Speak with Mr. Fuji",
+          "subtitle": "Poké Flute",
+          "requires_flag": "tower_rockets_cleared",
+          "requires_flag_missing": "mr_fuji_rescued",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Mr. Fuji",
+            "text": "Heh? You came all this way to save me? Thank you, child—and thank you for calming Cubone's mother. Please accompany me back to my house in Lavender Town; I have a gift for you.",
+            "choices": [
+              {
+                "label": "Accept the Poké Flute",
+                "set_flag": "mr_fuji_rescued",
+                "give_item": "poke-flute",
+                "teleport": "lavender_town",
+                "reply": "At Mr. Fuji's volunteer house, he places a carved wooden Poké Flute into your hands. 'Its melody awakens any sleeping Pokémon—even the giant Snorlax blocking Kanto's highways!'"
+              }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Stairs to 6F", "target": "pokemon_tower_6f" }
+      ]
+    },
+    "saffron_gate_north": {
+      "name": "Saffron City — North Gate",
+      "region": "Saffron City",
+      "description": "A cool guardhouse overlooking the northern avenues of Saffron City. The guard smiles gratefully over a steaming cup of Celadon Tea.",
+      "on_enter": [
+        {
+          "requires_item": "tea",
+          "requires_flag_missing": "saffron_gates_open",
+          "set_flag": "saffron_gates_open",
+          "log": "Guard: 'Whoa—hot Celadon Tea! Thanks a ton! I'll share this with the other guards—all four gates into Saffron City are now open to you!'",
+          "logKind": "important"
+        }
+      ],
+      "exits": [
+        { "direction": "North", "target": "route_5" },
+        { "direction": "South", "target": "saffron_city" }
+      ]
+    },
+    "saffron_gate_east": {
+      "name": "Saffron City — East Gate",
+      "region": "Saffron City",
+      "description": "The eastern security checkpoint linking Route 8 to Saffron City's downtown district.",
+      "on_enter": [
+        {
+          "requires_item": "tea",
+          "requires_flag_missing": "saffron_gates_open",
+          "set_flag": "saffron_gates_open",
+          "log": "Guard: 'Hot Celadon Tea! You're a lifesaver! I'll share it with all the checkpoints—head right into Saffron City!'",
+          "logKind": "important"
+        }
+      ],
+      "exits": [
+        { "direction": "East", "target": "route_8" },
+        { "direction": "West", "target": "saffron_city" }
+      ]
+    },
+    "saffron_gate_west": {
+      "name": "Saffron City — West Gate",
+      "region": "Saffron City",
+      "description": "The western security checkpoint linking Route 7 and Celadon City to Saffron's gleaming towers.",
+      "on_enter": [
+        {
+          "requires_item": "tea",
+          "requires_flag_missing": "saffron_gates_open",
+          "set_flag": "saffron_gates_open",
+          "log": "Guard: 'Ah, steaming Celadon Tea! Thank you! Every Saffron gate is open for you now.'",
+          "logKind": "important"
+        }
+      ],
+      "exits": [
+        { "direction": "West", "target": "route_7" },
+        { "direction": "East", "target": "saffron_city" }
+      ]
+    },
+    "saffron_city": {
+      "name": "Saffron City",
+      "region": "Saffron City",
+      "pokecenter": true,
+      "pokemart": ["great-ball", "hyper-potion", "max-potion", "full-heal", "revive", "escape-rope"],
+      "description": "Kanto's shining golden metropolis. At its center looms the eleven-story Silph Co. headquarters—currently occupied by Team Rocket. To the northeast stand the Fighting Dojo and Sabrina's Psychic Gym.",
+      "exits": [
+        { "direction": "North Gate", "target": "saffron_gate_north" },
+        { "direction": "East Gate", "target": "saffron_gate_east" },
+        { "direction": "West Gate", "target": "saffron_gate_west" },
+        { "direction": "Fighting Dojo", "target": "fighting_dojo" },
+        { "direction": "Silph Co.", "target": "silph_co_1f" },
+        {
+          "direction": "Saffron Gym",
+          "target": "saffron_gym",
+          "requires_flag": "silph_co_liberated",
+          "blocked_text": "A Team Rocket Grunt blocks the entrance to Saffron Gym! Liberate Silph Co. first to drive Team Rocket out of the city."
+        }
+      ]
+    },
+    "fighting_dojo": {
+      "name": "Saffron Fighting Dojo",
+      "region": "Saffron City",
+      "description": "Polished tatami mats stretch beneath hanging calligraphy scrolls. Karate Master Koichi bows beside two Poké Balls resting on a wooden dais.",
+      "actions": [
+        {
+          "id": "dojo_master_koichi",
+          "label": "Challenge Karate Master Koichi",
+          "subtitle": "Prize Pokémon",
+          "requires_flag_missing": "dojo_master_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "dojo_koichi",
+            "name": "Blackbelt Koichi",
+            "intro": "Hwaaah! I am the Karate Master! Defeat my Fighting Pokémon and choose one of our prized disciples!",
+            "after_text": "Hwa! Arrgh! Beaten! As promised, choose either Hitmonlee or Hitmonchan!",
+            "prizeMoney": 1184,
+            "team": [
+              { "species": "hitmonlee", "level": 37 },
+              { "species": "hitmonchan", "level": 37 }
+            ],
+            "win_effects": { "set_flag": "dojo_master_defeated" }
+          }
+        },
+        {
+          "id": "choose_hitmon",
+          "label": "Choose Your Dojo Pokémon",
+          "subtitle": "Hitmonlee or Hitmonchan",
+          "requires_flag": "dojo_master_defeated",
+          "requires_flag_missing": "dojo_pokemon_taken",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Karate Master Koichi",
+            "text": "Two proud Fighting-type Pokémon await your choice: the kicking fiend Hitmonlee, or the punching specialist Hitmonchan.",
+            "choices": [
+              {
+                "label": "Choose Hitmonlee (Lv. 25)",
+                "set_flag": "dojo_pokemon_taken",
+                "give_pokemon": { "species": "hitmonlee", "level": 25 },
+                "reply": "Train Hitmonlee well—its legs strike like thunder!"
+              },
+              {
+                "label": "Choose Hitmonchan (Lv. 25)",
+                "set_flag": "dojo_pokemon_taken",
+                "give_pokemon": { "species": "hitmonchan", "level": 25 },
+                "reply": "Train Hitmonchan well—its fists move faster than the eye!"
+              }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "saffron_city" }
+      ]
+    },
+    "silph_co_1f": {
+      "name": "Silph Co. — 1F Lobby",
+      "region": "Saffron City",
+      "description": "The marble atrium of Kanto's premier technology giant lies eerily deserted. Security shutters seal the upper boardroom, and warp pads hum along the office corridors.",
+      "exits": [
+        { "direction": "Outside", "target": "saffron_city" },
+        { "direction": "Elevator to 5F", "target": "silph_co_5f" },
+        { "direction": "Elevator to 7F", "target": "silph_co_7f" },
+        {
+          "direction": "Boardroom Warp (11F)",
+          "target": "silph_co_11f",
+          "requires_item": "card-key",
+          "requires_flag": "rival_6_defeated",
+          "blocked_text": "The executive warp to 11F requires the Card Key from 5F and clearing Blue on 7F."
+        }
+      ]
+    },
+    "silph_co_5f": {
+      "name": "Silph Co. — 5F Security Corridor",
+      "region": "Silph Co.",
+      "description": "Steel partitions divide cramped research cubicles. A Team Rocket Grunt patrols beside a gleaming electronic Card Key lying on the tile floor.",
+      "actions": [
+        {
+          "id": "silph_5f_grunt",
+          "label": "Battle Rocket Grunt & Grab Card Key",
+          "subtitle": "Card Key",
+          "requires_flag_missing": "has_card_key",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "silph_5f_grunt",
+            "name": "Team Rocket Grunt",
+            "intro": "Intruder on 5F! You're not getting your hands on the Card Key!",
+            "after_text": "No! The security doors are wide open now!",
+            "prizeMoney": 1056,
+            "team": [
+              { "species": "arbok", "level": 33 },
+              { "species": "hypno", "level": 33 }
+            ],
+            "win_effects": {
+              "set_flag": "has_card_key",
+              "give_item": "card-key",
+              "log": "You swiped the Silph Co. Card Key! Now unlock the 7F conference room."
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Elevator to 1F", "target": "silph_co_1f" },
+        { "direction": "Stairs to 7F", "target": "silph_co_7f" }
+      ]
+    },
+    "silph_co_7f": {
+      "name": "Silph Co. — 7F Executive Suite",
+      "region": "Silph Co.",
+      "description": "Behind a Card Key shutter sits a bright lounge where a grateful Silph employee cradles a rare Water/Ice Pokémon—and Blue waits impatiently by the warp pad to 11F.",
+      "actions": [
+        {
+          "id": "rival_battle_6",
+          "label": "Battle Blue on 7F",
+          "subtitle": "Rival Battle #6",
+          "requires_item": "card-key",
+          "requires_flag_missing": "rival_6_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "rival_6",
+            "name": "Rival Blue",
+            "intro": "What kept you?! I had a hunch you'd show up if I waited here! Let's see if you're ready for Team Rocket's Boss!",
+            "after_text": "Oh man! You're ready for Giovanni alright. I'm heading for the Pokémon League—smell ya later!",
+            "prizeMoney": 1400,
+            "team": [
+              { "species": "pidgeot", "level": 37 },
+              { "species": "gyarados", "level": 38 },
+              { "species": "growlithe", "level": 35 },
+              { "species": "alakazam", "level": 35 },
+              { "species": "rival_starter_3", "level": 40 }
+            ],
+            "win_effects": { "set_flag": "rival_6_defeated" }
+          }
+        },
+        {
+          "id": "silph_free_lapras",
+          "label": "Talk to the Silph Employee",
+          "subtitle": "Free Lapras",
+          "requires_flag": "rival_6_defeated",
+          "requires_flag_missing": "lapras_received",
+          "hide_when_unavailable": true,
+          "set_flag": "lapras_received",
+          "give_pokemon": { "species": "lapras", "level": 25 },
+          "heal_party": true,
+          "log": "Silph Employee: 'Please take this rare Lapras—it's a wonderful swimmer and safe in your hands! Let me heal your team before you face Giovanni on 11F.'"
+        }
+      ],
+      "exits": [
+        { "direction": "Elevator to 1F", "target": "silph_co_1f" },
+        { "direction": "Stairs to 5F", "target": "silph_co_5f" },
+        {
+          "direction": "Warp to 11F",
+          "target": "silph_co_11f",
+          "requires_flag": "rival_6_defeated",
+          "blocked_text": "Use the Card Key and defeat Blue before warping up to the 11F boardroom."
+        }
+      ]
+    },
+    "silph_co_11f": {
+      "name": "Silph Co. — 11F President's Office",
+      "region": "Silph Co.",
+      "description": "Panoramic windows overlook all of Saffron City. Behind the President's desk stands Giovanni, demanding the prototype Master Ball.",
+      "actions": [
+        {
+          "id": "boss_giovanni_2",
+          "label": "Battle Rocket Boss Giovanni",
+          "subtitle": "Liberate Silph Co.",
+          "requires_flag_missing": "silph_co_liberated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "boss_giovanni_2",
+            "name": "Rocket Boss Giovanni",
+            "intro": "Ah! So we meet again! The President and I are discussing a vital business proposition. Stay out of grown-up affairs, or feel my wrath!",
+            "after_text": "Blast it all! Our takeover of Silph Co. is ruined! Team Rocket will withdraw for now—but we will never fall!",
+            "prizeMoney": 4100,
+            "team": [
+              { "species": "nidorino", "level": 37 },
+              { "species": "kangaskhan", "level": 35 },
+              { "species": "rhyhorn", "level": 37 },
+              { "species": "nidoqueen", "level": 41 }
+            ],
+            "win_effects": {
+              "set_flag": "silph_co_liberated",
+              "log": "Giovanni retreats and Team Rocket evacuates Saffron City!"
+            }
+          }
+        },
+        {
+          "id": "silph_president_masterball",
+          "label": "Speak with the Silph President",
+          "subtitle": "Master Ball",
+          "requires_flag": "silph_co_liberated",
+          "requires_flag_missing": "master_ball_received",
+          "hide_when_unavailable": true,
+          "set_flag": "master_ball_received",
+          "give_item": "master-ball",
+          "log": "Silph President: 'Thank you for saving Silph Co.! Please accept our secret prototype—the Master Ball! It catches any wild Pokémon without fail.'"
+        }
+      ],
+      "exits": [
+        { "direction": "Warp to 7F", "target": "silph_co_7f" },
+        { "direction": "Elevator to 1F", "target": "silph_co_1f" }
+      ]
+    },
+    "saffron_gym": {
+      "name": "Saffron City Pokémon Gym",
+      "region": "Saffron City",
+      "description": "Glowing teleport pads link floating chambers suspended in quiet twilight. At the center floats a bent silver spoon before Gym Leader Sabrina's calm, piercing gaze.",
+      "actions": [
+        {
+          "id": "gym_leader_sabrina",
+          "label": "Challenge Gym Leader Sabrina",
+          "subtitle": "Marsh Badge",
+          "type": "trainer",
+          "trainer": {
+            "id": "gym_sabrina",
+            "name": "Gym Leader Sabrina",
+            "intro": "I had a vision of your arrival! I have had psychic powers since I was a child. I dislike fighting, yet if you wish, I will show you my powers!",
+            "after_text": "Your power... it far exceeds what I foresaw! You have earned the Marsh Badge and TM29 Psychic.",
+            "prizeMoney": 4300,
+            "team": [
+              { "species": "kadabra", "level": 38 },
+              { "species": "mr-mime", "level": 37 },
+              { "species": "venomoth", "level": 38 },
+              { "species": "alakazam", "level": 43 }
+            ],
+            "win_effects": {
+              "set_flag": "sabrina_defeated",
+              "give_badge": "marsh-badge",
+              "give_item": "tm04-psychic"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "saffron_city" }
+      ]
+    },
+    "route_12_north": {
+      "name": "Route 12 — Silence Bridge (North)",
+      "region": "Route 12",
+      "description": "Long timber fishing piers stretch south from Lavender Town over still, glassy water. Anglers cast quiet lines as seabirds glide overhead.",
+      "wild_encounters": [
+        { "species": "oddish", "minLevel": 22, "maxLevel": 26, "weight": 35 },
+        { "species": "pidgey", "minLevel": 23, "maxLevel": 27, "weight": 30 },
+        { "species": "venonat", "minLevel": 24, "maxLevel": 26, "weight": 20 },
+        { "species": "weepinbell", "minLevel": 26, "maxLevel": 28, "weight": 15 }
+      ],
+      "exits": [
+        { "direction": "North", "target": "lavender_town" },
+        { "direction": "South", "target": "route_12_snorlax" }
+      ]
+    },
+    "route_12_snorlax": {
+      "name": "Route 12 — Crossroad Boardwalk",
+      "region": "Route 12",
+      "description": "Where Route 11 meets the coastal boardwalk, a colossal sleeping Snorlax sprawls dead-center across the planks, snoring like rolling surf.",
+      "actions": [
+        {
+          "id": "wake_snorlax_r12",
+          "label": "Play the Poké Flute",
+          "subtitle": "Wake Lv. 30 Snorlax",
+          "requires_item": "poke-flute",
+          "requires_flag_missing": "snorlax_r12_cleared",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "snorlax_r12",
+            "name": "Wild Snorlax",
+            "isWild": true,
+            "intro": "You play a sweet melody on the Poké Flute! Snorlax wakes up in a grumpy rage and attacks!",
+            "team": [{ "species": "snorlax", "level": 30 }],
+            "win_effects": {
+              "set_flag": "snorlax_r12_cleared",
+              "log": "With Snorlax cleared from the boardwalk, the coastal road south to Fuchsia City is wide open!"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "North", "target": "route_12_north" },
+        { "direction": "West", "target": "route_11" },
+        {
+          "direction": "South",
+          "target": "route_13_15",
+          "requires_flag": "snorlax_r12_cleared",
+          "blocked_text": "A huge sleeping Snorlax blocks the boardwalk! Play the Poké Flute from Mr. Fuji to wake it."
+        }
+      ]
+    },
+    "route_13_15": {
+      "name": "Routes 13–15 — Coastal Maze",
+      "region": "Kanto",
+      "description": "Wooden fences twist through sea-sprayed meadows teeming with Ditto, Venonat, and Pidgeotto along the long scenic sweep into Fuchsia City.",
+      "wild_encounters": [
+        { "species": "oddish", "minLevel": 24, "maxLevel": 26, "weight": 25 },
+        { "species": "venonat", "minLevel": 24, "maxLevel": 26, "weight": 25 },
+        { "species": "pidgeotto", "minLevel": 27, "maxLevel": 29, "weight": 25 },
+        { "species": "ditto", "minLevel": 23, "maxLevel": 25, "weight": 25 }
+      ],
+      "exits": [
+        { "direction": "North", "target": "route_12_snorlax" },
+        { "direction": "West", "target": "fuchsia_city" }
+      ]
+    },
+    "route_16": {
+      "name": "Route 16 — Cycling Road Gate",
+      "region": "Route 16",
+      "description": "West of Celadon City, a massive Snorlax naps directly across the Cycling Road entrance. Behind a cuttable sapling to the north sits a quiet cottage.",
+      "actions": [
+        {
+          "id": "wake_snorlax_r16",
+          "label": "Play the Poké Flute",
+          "subtitle": "Wake Lv. 30 Snorlax",
+          "requires_item": "poke-flute",
+          "requires_flag_missing": "snorlax_r16_cleared",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "snorlax_r16",
+            "name": "Wild Snorlax",
+            "isWild": true,
+            "intro": "The Poké Flute's melody echoes down the highway! Snorlax rolls upright and charges!",
+            "team": [{ "species": "snorlax", "level": 30 }],
+            "win_effects": {
+              "set_flag": "snorlax_r16_cleared",
+              "log": "Snorlax clears the highway! Cycling Road south to Fuchsia City is now accessible."
+            }
+          }
+        },
+        {
+          "id": "route_16_hm02_fly",
+          "label": "Visit Secret Cottage (Cut)",
+          "subtitle": "HM02 Fly",
+          "requires_hm": "cut",
+          "requires_flag_missing": "has_hm02_fly",
+          "hide_when_unavailable": true,
+          "set_flag": "has_hm02_fly",
+          "give_item": "hm02-fly",
+          "log": "A reclusive girl inside the hidden cottage rewards your discretion with HM02 Fly!"
+        }
+      ],
+      "exits": [
+        { "direction": "East", "target": "celadon_city" },
+        {
+          "direction": "Cycling Road",
+          "target": "cycling_road",
+          "requires_flag": "snorlax_r16_cleared",
+          "requires_item": "bicycle",
+          "blocked_text": "You must wake Snorlax with the Poké Flute and have a Bicycle (redeem the Bike Voucher in Cerulean) to ride Cycling Road."
+        }
+      ]
+    },
+    "cycling_road": {
+      "name": "Routes 17–18 — Cycling Road",
+      "region": "Cycling Road",
+      "description": "An elevated oceanfront expressway sloping swiftly south toward Fuchsia City. Cool bay winds whip past Biker gangs roaring along the asphalt.",
+      "wild_encounters": [
+        { "species": "doduo", "minLevel": 24, "maxLevel": 28, "weight": 35 },
+        { "species": "fearow", "minLevel": 25, "maxLevel": 29, "weight": 30 },
+        { "species": "raticate", "minLevel": 25, "maxLevel": 29, "weight": 20 },
+        { "species": "ponyta", "minLevel": 26, "maxLevel": 30, "weight": 15 }
+      ],
+      "exits": [
+        { "direction": "North", "target": "route_16" },
+        { "direction": "South", "target": "fuchsia_city" }
+      ]
+    },
+    "fuchsia_city": {
+      "name": "Fuchsia City",
+      "region": "Fuchsia City",
+      "pokecenter": true,
+      "pokemart": ["ultra-ball", "great-ball", "hyper-potion", "revive", "full-heal", "escape-rope"],
+      "description": "Behold! It's passion pink. Wildlife preserves border the town's northern Safari Zone, while the Warden's House, Koga's ninja Gym, and the southern surf beaches of Route 19 frame the city.",
+      "actions": [
+        {
+          "id": "safari_warden_teeth",
+          "label": "Visit the Safari Zone Warden",
+          "subtitle": "Gold Teeth → HM04 Strength",
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Safari Warden",
+            "text": "Hif fuff hefifoo! (The Warden lost his Gold Teeth inside the Safari Zone and cannot speak clearly!)",
+            "choices": [
+              {
+                "label": "Return the Gold Teeth",
+                "requires_item": "gold-teeth",
+                "requires_flag_missing": "has_hm04_strength",
+                "take_item": "gold-teeth",
+                "set_flag": "has_hm04_strength",
+                "give_item": "hm04-strength",
+                "reply": "Ah, my Gold Teeth! Thank you kindly, kid! Take HM04 Strength so your Pokémon can push heavy cave boulders!"
+              },
+              { "label": "Leave for now", "reply": "Hefoo!" }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "East", "target": "route_13_15" },
+        { "direction": "Cycling Road", "target": "cycling_road" },
+        { "direction": "Safari Zone", "target": "safari_zone_entrance" },
+        { "direction": "Fuchsia Gym", "target": "fuchsia_gym" },
+        {
+          "direction": "South (Surf)",
+          "target": "route_19_20",
+          "requires_hm": "surf",
+          "blocked_text": "Deep ocean waters lie ahead on Route 19. Earn the Soul Badge and HM03 Surf to cross to Seafoam Islands and Cinnabar Island."
+        }
+      ]
+    },
+    "safari_zone_entrance": {
+      "name": "Fuchsia Safari Zone — Savanna",
+      "region": "Safari Zone",
+      "description": "Vast grasslands and marsh lakes teem with rare wild Pokémon—Rhyhorn, Chansey, Scyther, and Dratini. A distant trail winds deep northwest toward the rumored Secret House.",
+      "wild_encounters": [
+        { "species": "nidorino", "minLevel": 25, "maxLevel": 30, "weight": 25 },
+        { "species": "rhyhorn", "minLevel": 25, "maxLevel": 28, "weight": 25 },
+        { "species": "scyther", "minLevel": 25, "maxLevel": 28, "weight": 15 },
+        { "species": "tauros", "minLevel": 26, "maxLevel": 28, "weight": 15 },
+        { "species": "chansey", "minLevel": 23, "maxLevel": 26, "weight": 10 },
+        { "species": "dratini", "minLevel": 20, "maxLevel": 24, "weight": 10 }
+      ],
+      "exits": [
+        { "direction": "Exit South", "target": "fuchsia_city" },
+        { "direction": "Deep Trail", "target": "safari_zone_secret_house" }
+      ]
+    },
+    "safari_zone_secret_house": {
+      "name": "Safari Zone — Secret House",
+      "region": "Safari Zone",
+      "description": "Tucked behind dense bamboo stands a cozy wooden cabin. Just outside the doorway, something golden glints in the tall grass.",
+      "actions": [
+        {
+          "id": "pickup_gold_teeth",
+          "label": "Pick up the Gold Teeth",
+          "subtitle": "Key Item",
+          "requires_flag_missing": "gold_teeth_found",
+          "hide_when_unavailable": true,
+          "set_flag": "gold_teeth_found",
+          "give_item": "gold-teeth",
+          "log": "You found the Safari Warden's lost Gold Teeth in the grass!"
+        },
+        {
+          "id": "secret_house_surf",
+          "label": "Claim the Secret House Prize",
+          "subtitle": "HM03 Surf",
+          "requires_flag_missing": "has_hm03_surf",
+          "hide_when_unavailable": true,
+          "set_flag": "has_hm03_surf",
+          "give_item": "hm03-surf",
+          "log": "Caretaker: 'Congratulations! You're the first trainer to reach the Secret House—you win HM03 Surf!'"
+        }
+      ],
+      "exits": [
+        { "direction": "Back to Savanna", "target": "safari_zone_entrance" }
+      ]
+    },
+    "fuchsia_gym": {
+      "name": "Fuchsia City Pokémon Gym",
+      "region": "Fuchsia City",
+      "description": "Nearly invisible glass partitions turn the dojo into a silent shinobi labyrinth. At the heart of the haze stands Gym Leader Koga, master of toxic arts.",
+      "actions": [
+        {
+          "id": "gym_leader_koga",
+          "label": "Challenge Gym Leader Koga",
+          "subtitle": "Soul Badge",
+          "type": "trainer",
+          "trainer": {
+            "id": "gym_koga",
+            "name": "Gym Leader Koga",
+            "intro": "Fwahahaha! A mere child dares challenge me? As a ninja master, I shall show you true terror with sleep and poison!",
+            "after_text": "Humph! You have proven your worth! Take the Soul Badge and TM06 Toxic!",
+            "prizeMoney": 4300,
+            "team": [
+              { "species": "koffing", "level": 37 },
+              { "species": "muk", "level": 39 },
+              { "species": "koffing", "level": 37 },
+              { "species": "weezing", "level": 43 }
+            ],
+            "win_effects": {
+              "set_flag": "koga_defeated",
+              "give_badge": "soul-badge",
+              "give_item": "tm06-toxic"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "fuchsia_city" }
+      ]
+    },
+    "route_19_20": {
+      "name": "Routes 19–20 — Open Sea",
+      "region": "Kanto Sea",
+      "description": "Salt spray flies as your Pokémon surges smoothly across rolling turquoise swells. Midway between Fuchsia Beach and volcanic Cinnabar Island rise the frosty twin cliffs of the Seafoam Islands.",
+      "wild_encounters": [
+        { "species": "tentacool", "minLevel": 25, "maxLevel": 32, "weight": 70 },
+        { "species": "tentacruel", "minLevel": 32, "maxLevel": 35, "weight": 15 },
+        { "species": "magikarp", "minLevel": 20, "maxLevel": 25, "weight": 15 }
+      ],
+      "exits": [
+        { "direction": "North Beach", "target": "fuchsia_city" },
+        { "direction": "Seafoam Islands", "target": "seafoam_islands" },
+        { "direction": "West to Cinnabar", "target": "cinnabar_island" }
+      ]
+    },
+    "seafoam_islands": {
+      "name": "Seafoam Islands — Glacial Cavern",
+      "region": "Seafoam Islands",
+      "description": "Crystalline ice stalactites ring like glass chimes above a roaring subterranean current. Pushing boulders down the frozen chutes calms the rapids leading to a serene icy roost.",
+      "wild_encounters": [
+        { "species": "seel", "minLevel": 30, "maxLevel": 34, "weight": 35 },
+        { "species": "dewgong", "minLevel": 34, "maxLevel": 38, "weight": 15 },
+        { "species": "slowpoke", "minLevel": 30, "maxLevel": 34, "weight": 30 },
+        { "species": "golbat", "minLevel": 30, "maxLevel": 34, "weight": 20 }
+      ],
+      "actions": [
+        {
+          "id": "seafoam_boulders",
+          "label": "Push Boulders with HM04 Strength",
+          "subtitle": "Calm the current",
+          "requires_hm": "strength",
+          "requires_flag_missing": "seafoam_current_stopped",
+          "hide_when_unavailable": true,
+          "set_flag": "seafoam_current_stopped",
+          "log": "You heave the heavy boulders into the subterranean river, slowing the roaring current to a glassy pool!"
+        },
+        {
+          "id": "encounter_articuno",
+          "label": "Approach the Legendary Ice Bird",
+          "subtitle": "Optional Lv. 50 Articuno",
+          "requires_flag": "seafoam_current_stopped",
+          "requires_flag_missing": "articuno_encountered",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "legendary_articuno",
+            "name": "Legendary Articuno",
+            "isWild": true,
+            "intro": "Gyaoooh! Frost swirls across the cavern as the Legendary Bird Articuno unfurls its translucent wings!",
+            "team": [{ "species": "articuno", "level": 50 }],
+            "win_effects": { "set_flag": "articuno_encountered" }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Exit to Sea", "target": "route_19_20" }
+      ]
+    },
+    "cinnabar_island": {
+      "name": "Cinnabar Island",
+      "region": "Cinnabar Island",
+      "pokecenter": true,
+      "pokemart": ["ultra-ball", "hyper-potion", "max-potion", "full-restore", "revive", "escape-rope"],
+      "description": "The fiery town of burning desire. Geothermal steam rises beside the white Cinnabar Research Lab, the charred ruins of Pokémon Mansion, and Blaine's padlocked volcanic Gym.",
+      "exits": [
+        { "direction": "East (Surf)", "target": "route_19_20" },
+        { "direction": "Fossil Lab", "target": "cinnabar_lab" },
+        { "direction": "Pokémon Mansion", "target": "pokemon_mansion_1f" },
+        {
+          "direction": "Cinnabar Gym",
+          "target": "cinnabar_gym",
+          "requires_item": "secret-key",
+          "blocked_text": "The doors of Cinnabar Gym are locked tight! Search the ruined Pokémon Mansion for the Secret Key."
+        }
+      ]
+    },
+    "cinnabar_lab": {
+      "name": "Cinnabar Island Research Lab",
+      "region": "Cinnabar Island",
+      "description": "Glass regeneration pods hum softly inside the genetics wing. A cheerful scientist examines ancient amber and shell fossils under laser microscopes.",
+      "actions": [
+        {
+          "id": "revive_helix",
+          "label": "Revive Helix Fossil → Omanyte",
+          "requires_item": "helix-fossil",
+          "hide_when_unavailable": true,
+          "take_item": "helix-fossil",
+          "give_pokemon": { "species": "omanyte", "level": 30 },
+          "log": "The regeneration chamber chimes! Your Helix Fossil has been revived into a living Omanyte (Lv. 30)!"
+        },
+        {
+          "id": "revive_dome",
+          "label": "Revive Dome Fossil → Kabuto",
+          "requires_item": "dome-fossil",
+          "hide_when_unavailable": true,
+          "take_item": "dome-fossil",
+          "give_pokemon": { "species": "kabuto", "level": 30 },
+          "log": "The regeneration chamber chimes! Your Dome Fossil has been revived into a living Kabuto (Lv. 30)!"
+        },
+        {
+          "id": "revive_amber",
+          "label": "Revive Old Amber → Aerodactyl",
+          "requires_item": "old-amber",
+          "hide_when_unavailable": true,
+          "take_item": "old-amber",
+          "give_pokemon": { "species": "aerodactyl", "level": 30 },
+          "log": "The regeneration chamber chimes! Your Old Amber has been revived into a prehistoric Aerodactyl (Lv. 30)!"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "cinnabar_island" }
+      ]
+    },
+    "pokemon_mansion_1f": {
+      "name": "Pokémon Mansion — 1F Ruins",
+      "region": "Cinnabar Island",
+      "description": "Scorched marble pillars and shattered lab glass litter the grand foyer. On a dusty plinth stands a stone Mewtwo statue with a concealed switch.",
+      "wild_encounters": [
+        { "species": "growlithe", "minLevel": 30, "maxLevel": 34, "weight": 25 },
+        { "species": "vulpix", "minLevel": 30, "maxLevel": 34, "weight": 25 },
+        { "species": "koffing", "minLevel": 30, "maxLevel": 34, "weight": 25 },
+        { "species": "grimer", "minLevel": 30, "maxLevel": 34, "weight": 25 }
+      ],
+      "actions": [
+        {
+          "id": "mansion_statue_switch",
+          "label": "Flip the Secret Statue Switch",
+          "subtitle": "Open basement shutters",
+          "requires_flag_missing": "mansion_switch_flipped",
+          "hide_when_unavailable": true,
+          "set_flag": "mansion_switch_flipped",
+          "log": "Click! Deep within the mansion walls, heavy iron shutters slide open, revealing the stairwell down to B1F!"
+        },
+        {
+          "id": "read_mansion_diary",
+          "label": "Read the Burnt Diary",
+          "log": "Diary Entry (Feb. 6): 'Mew gave birth. We named the newborn Mewtwo. It is far too powerful—we have failed to curb its vicious tendencies...'"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "cinnabar_island" },
+        {
+          "direction": "Basement (B1F)",
+          "target": "pokemon_mansion_b1f",
+          "requires_flag": "mansion_switch_flipped",
+          "blocked_text": "Steel shutters seal the basement stairwell. Inspect the stone statue on 1F to find the hidden switch."
+        }
+      ]
+    },
+    "pokemon_mansion_b1f": {
+      "name": "Pokémon Mansion — B1F Vault",
+      "region": "Cinnabar Island",
+      "description": "A flooded basement laboratory lined with cracked containment tanks. On a steel worktable at the far end gleams the brass Secret Key to Cinnabar Gym.",
+      "wild_encounters": [
+        { "species": "magmar", "minLevel": 34, "maxLevel": 38, "weight": 25 },
+        { "species": "weezing", "minLevel": 34, "maxLevel": 38, "weight": 25 },
+        { "species": "muk", "minLevel": 34, "maxLevel": 38, "weight": 25 },
+        { "species": "ditto", "minLevel": 32, "maxLevel": 36, "weight": 25 }
+      ],
+      "actions": [
+        {
+          "id": "pickup_secret_key",
+          "label": "Take the Secret Key",
+          "subtitle": "Unlocks Cinnabar Gym",
+          "requires_flag_missing": "has_secret_key",
+          "hide_when_unavailable": true,
+          "set_flag": "has_secret_key",
+          "give_item": "secret-key",
+          "log": "You picked up the Secret Key! You can now unlock Blaine's Gym in Cinnabar Island."
+        }
+      ],
+      "exits": [
+        { "direction": "Stairs Up (1F)", "target": "pokemon_mansion_1f" }
+      ]
+    },
+    "cinnabar_gym": {
+      "name": "Cinnabar Island Pokémon Gym",
+      "region": "Cinnabar Island",
+      "description": "Waves of dry volcanic heat shimmer across tiled trivia chambers. Electronic Quiz Machines guard the doors leading to the fiery Quizmaster, Gym Leader Blaine.",
+      "actions": [
+        {
+          "id": "cinnabar_quiz_machine",
+          "label": "Answer Blaine's Quiz Machine",
+          "subtitle": "Unlock inner arena",
+          "requires_flag_missing": "cinnabar_quiz_passed",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Gym Quiz Machine",
+            "text": "Pokémon Quiz! Question: Does Caterpie evolve into Butterfree directly, or does it evolve into Metapod first?",
+            "choices": [
+              {
+                "label": "It evolves into Metapod first!",
+                "set_flag": "cinnabar_quiz_passed",
+                "reply": "Ding-ding-ding! Correct! The security door clicks open—step forward to face Blaine!"
+              },
+              {
+                "label": "Directly into Butterfree!",
+                "reply": "Bzzz! Wrong answer! Try again, challenger."
+              }
+            ]
+          }
+        },
+        {
+          "id": "gym_leader_blaine",
+          "label": "Challenge Gym Leader Blaine",
+          "subtitle": "Volcano Badge",
+          "requires_flag": "cinnabar_quiz_passed",
+          "blocked_text": "Answer the Gym Quiz Machine first to unlock Blaine's inner chamber!",
+          "type": "trainer",
+          "trainer": {
+            "id": "gym_blaine",
+            "name": "Gym Leader Blaine",
+            "intro": "Hah! I am Blaine, the hotheaded Quizmaster of Cinnabar Gym! You'd better have Burn Heal ready!",
+            "after_text": "I have burned down to nothing! Not even ashes remain! You have earned the Volcano Badge and TM38 Fire Blast!",
+            "prizeMoney": 4700,
+            "team": [
+              { "species": "growlithe", "level": 42 },
+              { "species": "ponyta", "level": 40 },
+              { "species": "rapidash", "level": 42 },
+              { "species": "arcanine", "level": 47 }
+            ],
+            "win_effects": {
+              "set_flag": ["blaine_defeated", "viridian_gym_unlocked"],
+              "give_badge": "volcano-badge",
+              "give_item": "tm38-fire-blast",
+              "log": "With seven Kanto Badges in hand, word arrives that Viridian City's mysterious Gym Leader has finally returned!"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "cinnabar_island" }
+      ]
+    }
+  }
+}

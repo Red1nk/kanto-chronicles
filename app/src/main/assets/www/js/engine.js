@@ -1,0 +1,956 @@
+import { ITEMS, BADGES } from "./items.js";
+import {
+  createPokemonInstance,
+  recalculateStats,
+  applyExpAndGrowth,
+  evolvePokemon,
+  chooseEnemyMove,
+  executeMove,
+  applyEndOfTurnStatus,
+  attemptCatch,
+  stageMultiplier
+} from "./battle.js";
+
+const SAVE_KEY = "kanto_chronicles_save_v1";
+const MODS_KEY = "kanto_chronicles_mods_v1";
+
+const HM_BADGE_REQ = {
+  cut: "cascade-badge",
+  fly: "thunder-badge",
+  surf: "soul-badge",
+  strength: "rainbow-badge",
+  flash: "boulder-badge"
+};
+
+const HM_ITEM_ID = {
+  cut: "hm01-cut",
+  fly: "hm02-fly",
+  surf: "hm03-surf",
+  strength: "hm04-strength",
+  flash: "hm05-flash"
+};
+
+export function createInitialState() {
+  return {
+    version: "1.0.0",
+    playerName: "Red",
+    rivalName: "Blue",
+    starterId: null,
+    currentRoomId: "pallet_bedroom",
+    respawnRoomId: "pallet_house_1f",
+    money: 3000,
+    party: [],
+    pcBox: [],
+    bag: {},
+    badges: [],
+    flags: {},
+    defeatedTrainers: {},
+    visitedRooms: ["pallet_bedroom"],
+    pokedexSeen: [],
+    pokedexCaught: [],
+    log: [
+      {
+        text: "Welcome to Kanto. Your journey begins in a quiet second-floor bedroom in Pallet Town.",
+        kind: "system"
+      }
+    ],
+    activeDialogue: null,
+    activeBattle: null,
+    activeShop: null
+  };
+}
+
+export class GameEngine {
+  constructor() {
+    this.db = null;
+    this.rooms = {};
+    this.loadedActs = [];
+    this.state = createInitialState();
+    this.listeners = new Set();
+  }
+
+  subscribe(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  emit() {
+    this.saveToStorage();
+    for (const fn of this.listeners) fn(this.state);
+  }
+
+  async init() {
+    const dbRes = await fetch("./data/pokemon_data.json");
+    this.db = await dbRes.json();
+
+    await this.loadAllActs();
+    this.loadFromStorage();
+
+    // Ensure current room exists
+    if (!this.rooms[this.state.currentRoomId]) {
+      const firstId = Object.keys(this.rooms)[0] || "pallet_bedroom";
+      this.state.currentRoomId = firstId;
+    }
+
+    this.emit();
+  }
+
+  async loadAllActs() {
+    this.rooms = {};
+    this.loadedActs = [];
+    const actFiles = [
+      "./data/kanto_act1.json",
+      "./data/kanto_act2.json",
+      "./data/kanto_act3.json",
+      "./data/kanto_act4.json",
+      "./data/kanto_act5.json"
+    ];
+
+    for (const file of actFiles) {
+      try {
+        const res = await fetch(file);
+        if (!res.ok) continue;
+        const data = await res.json();
+        this.registerAct(data, file);
+      } catch {
+        // Act not generated yet; skip cleanly
+      }
+    }
+
+    // Load any custom user mods saved in localStorage
+    try {
+      const rawMods = localStorage.getItem(MODS_KEY);
+      if (rawMods) {
+        const mods = JSON.parse(rawMods);
+        for (const mod of mods) {
+          this.registerAct(mod, mod.actId || "custom-mod");
+        }
+      }
+    } catch {
+      // Ignore malformed mod cache
+    }
+  }
+
+  registerAct(actJson, sourceLabel) {
+    if (!actJson || !actJson.rooms) return;
+    for (const [id, room] of Object.entries(actJson.rooms)) {
+      this.rooms[id] = { ...room, id };
+    }
+    this.loadedActs.push({
+      id: actJson.actId || sourceLabel,
+      title: actJson.title || sourceLabel,
+      roomCount: Object.keys(actJson.rooms).length
+    });
+  }
+
+  saveToStorage() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(this.state));
+    } catch {
+      // Storage full or unavailable
+    }
+  }
+
+  loadFromStorage() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.currentRoomId) {
+        this.state = { ...createInitialState(), ...parsed };
+      }
+    } catch {
+      // Fall back to fresh state
+    }
+  }
+
+  resetGame() {
+    this.state = createInitialState();
+    localStorage.removeItem(SAVE_KEY);
+    this.emit();
+  }
+
+  exportSaveJson() {
+    return JSON.stringify(this.state, null, 2);
+  }
+
+  importJsonPayload(rawText) {
+    const parsed = JSON.parse(rawText);
+    // Support importing either a full save file OR a custom Act/Mod chapter
+    if (parsed.rooms && typeof parsed.rooms === "object") {
+      this.registerAct(parsed, parsed.actId || "imported-mod");
+      const existing = JSON.parse(localStorage.getItem(MODS_KEY) || "[]");
+      const filtered = existing.filter((m) => m.actId !== parsed.actId);
+      filtered.push(parsed);
+      localStorage.setItem(MODS_KEY, JSON.stringify(filtered));
+      this.addLog(`Loaded custom story chapter "${parsed.title || parsed.actId}" (${Object.keys(parsed.rooms).length} rooms).`, "important");
+      this.emit();
+      return { type: "mod", count: Object.keys(parsed.rooms).length };
+    }
+    if (parsed.currentRoomId && Array.isArray(parsed.party)) {
+      this.state = { ...createInitialState(), ...parsed };
+      this.addLog("Save file imported successfully.", "important");
+      this.emit();
+      return { type: "save" };
+    }
+    throw new Error("JSON must be either a Kanto Save File or a story Act with a 'rooms' object.");
+  }
+
+  getCurrentRoom() {
+    return this.rooms[this.state.currentRoomId] || null;
+  }
+
+  addLog(text, kind = "normal") {
+    this.state.log.push({ text, kind });
+    if (this.state.log.length > 80) {
+      this.state.log = this.state.log.slice(-80);
+    }
+  }
+
+  hasItem(itemId) {
+    return (this.state.bag[itemId] || 0) > 0;
+  }
+
+  hasBadge(badgeId) {
+    return this.state.badges.includes(badgeId);
+  }
+
+  canUseHm(hmName) {
+    const reqBadge = HM_BADGE_REQ[hmName];
+    const hmItem = HM_ITEM_ID[hmName];
+    if (reqBadge && !this.hasBadge(reqBadge)) return false;
+    if (this.hasItem(hmItem)) return true;
+    return this.state.party.some((p) => p.moves.some((m) => m.moveId === hmName));
+  }
+
+  checkConditions(obj) {
+    if (!obj) return true;
+    const reqFlags = Array.isArray(obj.requires_flag)
+      ? obj.requires_flag
+      : obj.requires_flag
+      ? [obj.requires_flag]
+      : [];
+    for (const f of reqFlags) {
+      if (!this.state.flags[f]) return false;
+    }
+
+    const missFlags = Array.isArray(obj.requires_flag_missing)
+      ? obj.requires_flag_missing
+      : obj.requires_flag_missing
+      ? [obj.requires_flag_missing]
+      : [];
+    for (const f of missFlags) {
+      if (this.state.flags[f]) return false;
+    }
+
+    const reqItems = Array.isArray(obj.requires_item)
+      ? obj.requires_item
+      : obj.requires_item
+      ? [obj.requires_item]
+      : [];
+    for (const item of reqItems) {
+      if (!this.hasItem(item)) return false;
+    }
+
+    const reqBadges = Array.isArray(obj.requires_badge)
+      ? obj.requires_badge
+      : obj.requires_badge
+      ? [obj.requires_badge]
+      : [];
+    for (const b of reqBadges) {
+      if (!this.hasBadge(b)) return false;
+    }
+
+    if (obj.requires_hm && !this.canUseHm(obj.requires_hm)) {
+      return false;
+    }
+
+    return true;
+  }
+
+  resolveRivalSpecies(token) {
+    const starter = this.state.starterId || "charmander";
+    const map = {
+      rival_starter_1: starter === "bulbasaur" ? "charmander" : starter === "charmander" ? "squirtle" : "bulbasaur",
+      rival_starter_2: starter === "bulbasaur" ? "charmeleon" : starter === "charmander" ? "wartortle" : "ivysaur",
+      rival_starter_3: starter === "bulbasaur" ? "charizard" : starter === "charmander" ? "blastoise" : "venusaur"
+    };
+    return map[token] || token;
+  }
+
+  addItem(itemId, qty = 1) {
+    this.state.bag[itemId] = (this.state.bag[itemId] || 0) + qty;
+    const item = ITEMS[itemId];
+    this.addLog(`Obtained ${qty > 1 ? `${qty}x ` : ""}${item ? item.name : itemId}.`, "important");
+  }
+
+  removeItem(itemId, qty = 1) {
+    const cur = this.state.bag[itemId] || 0;
+    const next = cur - qty;
+    if (next <= 0) delete this.state.bag[itemId];
+    else this.state.bag[itemId] = next;
+  }
+
+  givePokemon(speciesId, level) {
+    const resolved = this.resolveRivalSpecies(speciesId);
+    const mon = createPokemonInstance(this.db, resolved, level);
+    if (!this.state.pokedexSeen.includes(resolved)) this.state.pokedexSeen.push(resolved);
+    if (!this.state.pokedexCaught.includes(resolved)) this.state.pokedexCaught.push(resolved);
+
+    if (this.state.party.length < 6) {
+      this.state.party.push(mon);
+      this.addLog(`${mon.name} (Lv. ${level}) joined your party!`, "important");
+    } else {
+      this.state.pcBox.push(mon);
+      this.addLog(`Your party is full! ${mon.name} (Lv. ${level}) was sent to Bill's PC.`, "system");
+    }
+    return mon;
+  }
+
+  healParty(silent = false) {
+    for (const mon of this.state.party) {
+      mon.currentHp = mon.maxHp;
+      mon.status = "none";
+      mon.sleepTurns = 0;
+      for (const m of mon.moves) {
+        m.currentPp = m.maxPp;
+      }
+    }
+    if (!silent) {
+      this.addLog("Your Pokémon have been restored to full health and PP.", "important");
+    }
+  }
+
+  applyEffects(eff) {
+    if (!eff) return;
+
+    if (eff.set_flag) {
+      const list = Array.isArray(eff.set_flag) ? eff.set_flag : [eff.set_flag];
+      for (const f of list) this.state.flags[f] = true;
+    }
+    if (eff.clear_flag) {
+      const list = Array.isArray(eff.clear_flag) ? eff.clear_flag : [eff.clear_flag];
+      for (const f of list) delete this.state.flags[f];
+    }
+    if (eff.set_starter) {
+      this.state.starterId = eff.set_starter;
+    }
+    if (eff.give_item) {
+      const items = Array.isArray(eff.give_item) ? eff.give_item : [eff.give_item];
+      for (const entry of items) {
+        if (typeof entry === "string") this.addItem(entry, 1);
+        else this.addItem(entry.id, entry.qty || 1);
+      }
+    }
+    if (eff.take_item) {
+      const items = Array.isArray(eff.take_item) ? eff.take_item : [eff.take_item];
+      for (const entry of items) {
+        if (typeof entry === "string") this.removeItem(entry, 1);
+        else this.removeItem(entry.id, entry.qty || 1);
+      }
+    }
+    if (eff.give_badge) {
+      if (!this.state.badges.includes(eff.give_badge)) {
+        this.state.badges.push(eff.give_badge);
+        const b = BADGES[eff.give_badge];
+        this.addLog(`You received the ${b ? b.name : eff.give_badge}!`, "important");
+      }
+    }
+    if (eff.give_money) {
+      this.state.money += eff.give_money;
+      this.addLog(`Received ₽${eff.give_money}.`, "important");
+    }
+    if (eff.give_pokemon) {
+      this.givePokemon(eff.give_pokemon.species, eff.give_pokemon.level || 5);
+    }
+    if (eff.heal_party) {
+      this.healParty();
+    }
+    if (eff.log) {
+      this.addLog(eff.log, eff.logKind || "normal");
+    }
+    if (eff.teleport) {
+      this.moveToRoom(eff.teleport, true);
+    }
+    if (eff.start_battle) {
+      this.startBattle(eff.start_battle);
+    }
+    if (eff.open_dialogue) {
+      this.state.activeDialogue = eff.open_dialogue;
+    }
+  }
+
+  moveToRoom(targetId, skipExitCheck = false) {
+    if (this.state.activeBattle) return;
+    this.state.activeShop = null;
+    this.state.activeDialogue = null;
+
+    if (!skipExitCheck) {
+      const cur = this.getCurrentRoom();
+      const exitObj = (cur?.exits || []).find((e) => e.target === targetId);
+      if (!exitObj) return;
+      if (!this.checkConditions(exitObj)) {
+        this.addLog(exitObj.blocked_text || "The path ahead is currently blocked.", "system");
+        this.emit();
+        return;
+      }
+    }
+
+    const nextRoom = this.rooms[targetId];
+    if (!nextRoom) {
+      this.addLog("This path leads into an unloaded chapter of Kanto. Load the next Act JSON to continue.", "system");
+      this.emit();
+      return;
+    }
+
+    this.state.currentRoomId = targetId;
+    if (!this.state.visitedRooms.includes(targetId)) {
+      this.state.visitedRooms.push(targetId);
+    }
+    if (nextRoom.pokecenter) {
+      this.state.respawnRoomId = targetId;
+    }
+
+    this.addLog(`— ${nextRoom.name} —`, "system");
+    if (nextRoom.description) {
+      this.addLog(nextRoom.description);
+    }
+
+    // Fire conditional on_enter events
+    for (const trigger of nextRoom.on_enter || []) {
+      if (this.checkConditions(trigger)) {
+        this.applyEffects(trigger);
+        if (this.state.activeBattle || this.state.activeDialogue || this.state.currentRoomId !== targetId) {
+          break;
+        }
+      }
+    }
+
+    this.emit();
+  }
+
+  triggerRoomAction(actionId) {
+    if (this.state.activeBattle) return;
+    const room = this.getCurrentRoom();
+    const act = (room?.actions || []).find((a) => a.id === actionId);
+    if (!act) return;
+
+    if (!this.checkConditions(act)) {
+      this.addLog(act.blocked_text || "You cannot do that right now.", "system");
+      this.emit();
+      return;
+    }
+
+    if (act.type === "dialogue" && act.dialogue) {
+      this.state.activeDialogue = act.dialogue;
+      this.emit();
+      return;
+    }
+
+    if (act.type === "trainer" && act.trainer) {
+      if (this.state.defeatedTrainers[act.trainer.id]) {
+        this.addLog(act.trainer.after_text || `${act.trainer.name}: "You're a strong trainer!"`, "normal");
+        this.emit();
+        return;
+      }
+      if (act.trainer.intro) {
+        this.addLog(`${act.trainer.name}: "${act.trainer.intro}"`);
+      }
+      this.startBattle(act.trainer);
+      this.emit();
+      return;
+    }
+
+    this.applyEffects(act);
+    this.emit();
+  }
+
+  chooseDialogueOption(choiceIndex) {
+    const dlg = this.state.activeDialogue;
+    if (!dlg) return;
+    const visibleChoices = (dlg.choices || []).filter((c) => this.checkConditions(c));
+    const choice = visibleChoices[choiceIndex];
+    if (!choice) return;
+
+    this.state.activeDialogue = null;
+    if (choice.reply) {
+      this.addLog(`${dlg.speaker}: "${choice.reply}"`);
+    }
+    this.applyEffects(choice);
+    if (choice.next) {
+      this.state.activeDialogue = choice.next;
+    }
+    this.emit();
+  }
+
+  closeDialogue() {
+    this.state.activeDialogue = null;
+    this.emit();
+  }
+
+  searchTallGrass() {
+    if (this.state.activeBattle) return;
+    const room = this.getCurrentRoom();
+    const table = room?.wild_encounters || [];
+    if (!table.length) return;
+    if (!this.state.party.some((p) => p.currentHp > 0)) {
+      this.addLog("You have no healthy Pokémon! Visit a Pokémon Center first.", "danger");
+      this.emit();
+      return;
+    }
+
+    const totalWeight = table.reduce((sum, e) => sum + (e.weight || 10), 0);
+    let roll = Math.random() * totalWeight;
+    let chosen = table[0];
+    for (const entry of table) {
+      roll -= entry.weight || 10;
+      if (roll <= 0) {
+        chosen = entry;
+        break;
+      }
+    }
+
+    const minLv = chosen.minLevel || chosen.level || 3;
+    const maxLv = chosen.maxLevel || chosen.level || minLv;
+    const level = minLv + Math.floor(Math.random() * (maxLv - minLv + 1));
+    const mon = createPokemonInstance(this.db, chosen.species, level);
+
+    this.startBattle({
+      isWild: true,
+      name: `Wild ${mon.name}`,
+      team: [{ species: chosen.species, level }]
+    });
+    this.emit();
+  }
+
+  usePokeCenter() {
+    const room = this.getCurrentRoom();
+    if (!room?.pokecenter) return;
+    this.state.respawnRoomId = room.id;
+    this.healParty();
+    this.addLog("Nurse Joy: \"Thank you for waiting. We've restored your fighting Pokémon to full health!\"");
+    this.emit();
+  }
+
+  openShop() {
+    const room = this.getCurrentRoom();
+    if (!room?.pokemart) return;
+    this.state.activeShop = room.pokemart;
+    this.emit();
+  }
+
+  closeShop() {
+    this.state.activeShop = null;
+    this.emit();
+  }
+
+  buyItem(itemId) {
+    const item = ITEMS[itemId];
+    if (!item || item.price <= 0) return;
+    if (this.state.money < item.price) {
+      this.addLog("You don't have enough Pokédollars for that.", "system");
+      this.emit();
+      return;
+    }
+    this.state.money -= item.price;
+    this.addItem(itemId, 1);
+    this.emit();
+  }
+
+  sellItem(itemId) {
+    const item = ITEMS[itemId];
+    if (!item || item.price <= 0 || !this.hasItem(itemId)) return;
+    const refund = Math.floor(item.price / 2);
+    this.removeItem(itemId, 1);
+    this.state.money += refund;
+    this.addLog(`Sold ${item.name} for ₽${refund}.`, "system");
+    this.emit();
+  }
+
+  // ==================== BATTLE FLOW ====================
+  startBattle(config) {
+    const leadIdx = this.state.party.findIndex((p) => p.currentHp > 0);
+    if (leadIdx === -1) {
+      this.addLog("You have no Pokémon able to battle!", "danger");
+      return;
+    }
+
+    const enemyTeam = (config.team || []).map((slot) => {
+      const spId = this.resolveRivalSpecies(slot.species);
+      if (!this.state.pokedexSeen.includes(spId)) this.state.pokedexSeen.push(spId);
+      return createPokemonInstance(this.db, spId, slot.level, slot.moves || null);
+    });
+
+    const isWild = Boolean(config.isWild);
+    const firstEnemy = enemyTeam[0];
+    const introLine = isWild
+      ? `A wild ${firstEnemy.name} (Lv. ${firstEnemy.level}) appeared!`
+      : `${config.name || "Trainer"} wants to battle! ${config.name || "Trainer"} sent out ${firstEnemy.name} (Lv. ${firstEnemy.level})!`;
+
+    this.state.activeBattle = {
+      isWild,
+      id: config.id || null,
+      trainerName: config.name || "Wild",
+      prizeMoney: config.prizeMoney || 0,
+      winEffects: config.win_effects || null,
+      uncatchable: Boolean(config.uncatchable),
+      enemyTeam,
+      enemyIndex: 0,
+      playerIndex: leadIdx,
+      playerStages: { attack: 0, defense: 0, speed: 0 },
+      enemyStages: { attack: 0, defense: 0, speed: 0 },
+      mustSwitch: false,
+      subMenu: null,
+      logs: [{ text: introLine, kind: "important" }]
+    };
+  }
+
+  setBattleSubMenu(menu) {
+    if (!this.state.activeBattle) return;
+    this.state.activeBattle.subMenu = menu;
+    this.emit();
+  }
+
+  battleUseMove(moveIdx) {
+    const b = this.state.activeBattle;
+    if (!b || b.mustSwitch) return;
+    b.subMenu = null;
+
+    const playerMon = this.state.party[b.playerIndex];
+    const enemyMon = b.enemyTeam[b.enemyIndex];
+    const playerSlot = playerMon.moves[moveIdx] || { moveId: "struggle", currentPp: 1, maxPp: 1 };
+    const enemySlot = chooseEnemyMove(this.db, enemyMon, playerMon);
+
+    const pMove = this.db.moves[playerSlot.moveId] || { priority: 0 };
+    const eMove = this.db.moves[enemySlot.moveId] || { priority: 0 };
+
+    const pSpeed =
+      playerMon.speed * stageMultiplier(b.playerStages.speed) * (playerMon.status === "paralysis" ? 0.25 : 1);
+    const eSpeed =
+      enemyMon.speed * stageMultiplier(b.enemyStages.speed) * (enemyMon.status === "paralysis" ? 0.25 : 1);
+
+    const playerFirst =
+      pMove.priority !== eMove.priority ? pMove.priority > eMove.priority : pSpeed >= eSpeed;
+
+    if (playerFirst) {
+      executeMove(this.db, playerMon, enemyMon, b.playerStages, b.enemyStages, playerSlot, b.logs, true);
+      if (enemyMon.currentHp > 0 && playerMon.currentHp > 0) {
+        executeMove(this.db, enemyMon, playerMon, b.enemyStages, b.playerStages, enemySlot, b.logs, false);
+      }
+    } else {
+      executeMove(this.db, enemyMon, playerMon, b.enemyStages, b.playerStages, enemySlot, b.logs, false);
+      if (playerMon.currentHp > 0 && enemyMon.currentHp > 0) {
+        executeMove(this.db, playerMon, enemyMon, b.playerStages, b.enemyStages, playerSlot, b.logs, true);
+      }
+    }
+
+    if (playerMon.currentHp > 0 && enemyMon.currentHp > 0) {
+      applyEndOfTurnStatus(playerMon, playerMon.name, b.logs);
+      applyEndOfTurnStatus(enemyMon, `Foe ${enemyMon.name}`, b.logs);
+    }
+
+    this.resolveBattlePostTurn();
+    this.emit();
+  }
+
+  battleUseItem(itemId, targetPartyIdx = null) {
+    const b = this.state.activeBattle;
+    if (!b || !this.hasItem(itemId)) return;
+    const item = ITEMS[itemId];
+    if (!item) return;
+
+    // Throwing a Poké Ball
+    if (item.catchMultiplier) {
+      if (!b.isWild || b.uncatchable) {
+        b.logs.push({ text: "You can't catch that Pokémon!", kind: "system" });
+        this.emit();
+        return;
+      }
+      this.removeItem(itemId, 1);
+      b.subMenu = null;
+      const wildMon = b.enemyTeam[b.enemyIndex];
+      b.logs.push({ text: `You threw a ${item.name} at wild ${wildMon.name}!` });
+      const res = attemptCatch(this.db, wildMon, itemId);
+      if (res.caught) {
+        b.logs.push({ text: `Gotcha! ${wildMon.name} was caught!`, kind: "important" });
+        if (!this.state.pokedexCaught.includes(wildMon.speciesId)) {
+          this.state.pokedexCaught.push(wildMon.speciesId);
+        }
+        if (this.state.party.length < 6) {
+          this.state.party.push(wildMon);
+          this.addLog(`Caught wild ${wildMon.name} (Lv. ${wildMon.level})! Added to your party.`, "important");
+        } else {
+          this.state.pcBox.push(wildMon);
+          this.addLog(`Caught wild ${wildMon.name} (Lv. ${wildMon.level})! Sent to Bill's PC.`, "system");
+        }
+        if (b.winEffects) this.applyEffects(b.winEffects);
+        this.state.activeBattle = null;
+        this.emit();
+        return;
+      } else {
+        b.logs.push({
+          text: res.shakes >= 2 ? `Argh! Almost had it! ${wildMon.name} broke free!` : `${wildMon.name} broke free!`
+        });
+      }
+    } else {
+      // Medicine in battle
+      const idx = targetPartyIdx !== null ? targetPartyIdx : b.playerIndex;
+      const mon = this.state.party[idx];
+      if (!mon) return;
+      const used = this.applyMedicineToPokemon(itemId, mon, b.logs);
+      if (!used) {
+        this.emit();
+        return;
+      }
+      b.subMenu = null;
+    }
+
+    // Enemy takes its turn
+    const playerMon = this.state.party[b.playerIndex];
+    const enemyMon = b.enemyTeam[b.enemyIndex];
+    if (enemyMon.currentHp > 0 && playerMon.currentHp > 0) {
+      const enemySlot = chooseEnemyMove(this.db, enemyMon, playerMon);
+      executeMove(this.db, enemyMon, playerMon, b.enemyStages, b.playerStages, enemySlot, b.logs, false);
+      applyEndOfTurnStatus(playerMon, playerMon.name, b.logs);
+      applyEndOfTurnStatus(enemyMon, `Foe ${enemyMon.name}`, b.logs);
+    }
+    this.resolveBattlePostTurn();
+    this.emit();
+  }
+
+  battleSwitchPokemon(newIdx) {
+    const b = this.state.activeBattle;
+    if (!b) return;
+    const target = this.state.party[newIdx];
+    if (!target || target.currentHp <= 0 || newIdx === b.playerIndex) return;
+
+    const wasForced = b.mustSwitch;
+    b.playerIndex = newIdx;
+    b.playerStages = { attack: 0, defense: 0, speed: 0 };
+    b.mustSwitch = false;
+    b.subMenu = null;
+    b.logs.push({ text: `Go! ${target.name}!`, kind: "important" });
+
+    if (!wasForced) {
+      const enemyMon = b.enemyTeam[b.enemyIndex];
+      const enemySlot = chooseEnemyMove(this.db, enemyMon, target);
+      executeMove(this.db, enemyMon, target, b.enemyStages, b.playerStages, enemySlot, b.logs, false);
+      applyEndOfTurnStatus(target, target.name, b.logs);
+      applyEndOfTurnStatus(enemyMon, `Foe ${enemyMon.name}`, b.logs);
+      this.resolveBattlePostTurn();
+    }
+    this.emit();
+  }
+
+  battleRun() {
+    const b = this.state.activeBattle;
+    if (!b) return;
+    if (!b.isWild) {
+      b.logs.push({ text: "No! There's no running from a Trainer battle!", kind: "system" });
+      this.emit();
+      return;
+    }
+    this.addLog("Got away safely!", "system");
+    this.state.activeBattle = null;
+    this.emit();
+  }
+
+  resolveBattlePostTurn() {
+    const b = this.state.activeBattle;
+    if (!b) return;
+    const playerMon = this.state.party[b.playerIndex];
+    const enemyMon = b.enemyTeam[b.enemyIndex];
+
+    // Check enemy faint
+    if (enemyMon.currentHp <= 0) {
+      b.logs.push({ text: `Foe ${enemyMon.name} fainted!`, kind: "important" });
+      const sp = this.db.pokemon[enemyMon.speciesId];
+      const expGain = Math.max(
+        12,
+        Math.floor(((sp.baseExpYield || 64) * enemyMon.level) / 5 * (b.isWild ? 1 : 1.5))
+      );
+      if (playerMon.currentHp > 0) {
+        applyExpAndGrowth(this.db, playerMon, expGain, b.logs);
+      }
+
+      if (b.enemyIndex + 1 < b.enemyTeam.length) {
+        b.enemyIndex += 1;
+        b.enemyStages = { attack: 0, defense: 0, speed: 0 };
+        const nextEnemy = b.enemyTeam[b.enemyIndex];
+        b.logs.push({
+          text: `${b.trainerName} sent out ${nextEnemy.name} (Lv. ${nextEnemy.level})!`,
+          kind: "important"
+        });
+      } else {
+        // Battle won!
+        if (!b.isWild) {
+          if (b.id) this.state.defeatedTrainers[b.id] = true;
+          if (b.prizeMoney > 0) {
+            this.state.money += b.prizeMoney;
+            this.addLog(`Defeated ${b.trainerName}! Won ₽${b.prizeMoney}.`, "important");
+          } else {
+            this.addLog(`Defeated ${b.trainerName}!`, "important");
+          }
+        } else {
+          this.addLog(`Defeated wild ${enemyMon.name}!`, "normal");
+        }
+        const winEff = b.winEffects;
+        this.state.activeBattle = null;
+        if (winEff) this.applyEffects(winEff);
+        return;
+      }
+    }
+
+    // Check player faint
+    if (playerMon.currentHp <= 0) {
+      b.logs.push({ text: `${playerMon.name} fainted!`, kind: "danger" });
+      const hasHealthy = this.state.party.some((p) => p.currentHp > 0);
+      if (!hasHealthy) {
+        const lost = Math.floor(this.state.money * 0.25);
+        this.state.money = Math.max(0, this.state.money - lost);
+        this.state.activeBattle = null;
+        this.healParty(true);
+        this.state.currentRoomId = this.state.respawnRoomId || "pallet_house_1f";
+        this.addLog(
+          `You scurried back to safety to protect your exhausted Pokémon (dropped ₽${lost}).`,
+          "danger"
+        );
+      } else {
+        b.mustSwitch = true;
+        b.subMenu = "party";
+        b.logs.push({ text: "Choose your next Pokémon.", kind: "system" });
+      }
+    }
+  }
+
+  // ==================== PARTY & BAG OUTSIDE BATTLE ====================
+  applyMedicineToPokemon(itemId, mon, targetLog = null) {
+    const item = ITEMS[itemId];
+    if (!item || !this.hasItem(itemId)) return false;
+    const logOut = (text, kind = "normal") =>
+      targetLog ? targetLog.push({ text, kind }) : this.addLog(text, kind);
+
+    if (item.revives) {
+      if (mon.currentHp > 0) {
+        logOut(`${mon.name} has not fainted.`, "system");
+        return false;
+      }
+      mon.currentHp = Math.max(1, Math.floor(mon.maxHp * (item.reviveFraction || 0.5)));
+      mon.status = "none";
+      this.removeItem(itemId, 1);
+      logOut(`${mon.name} was revived!`, "important");
+      return true;
+    }
+
+    if (mon.currentHp <= 0) {
+      logOut(`${mon.name} has fainted! Use a Revive first.`, "system");
+      return false;
+    }
+
+    if (item.levelUp) {
+      this.removeItem(itemId, 1);
+      const needed = Math.max(1, Math.floor(Math.pow(mon.level + 1, 3) * 0.85) - mon.exp);
+      const tempLogs = [];
+      applyExpAndGrowth(this.db, mon, needed, tempLogs);
+      for (const l of tempLogs) logOut(l.text, l.kind);
+      return true;
+    }
+
+    if (item.evolutionStone) {
+      const sp = this.db.pokemon[mon.speciesId];
+      const evo = sp.evolutions.find((e) => e.item === item.evolutionStone);
+      if (!evo) {
+        logOut(`${item.name} had no effect on ${mon.name}.`, "system");
+        return false;
+      }
+      this.removeItem(itemId, 1);
+      const tempLogs = [];
+      evolvePokemon(this.db, mon, evo.targetSpeciesId, tempLogs);
+      for (const l of tempLogs) logOut(l.text, l.kind);
+      return true;
+    }
+
+    let changed = false;
+    if ((item.fullHealHp || item.healAmount) && mon.currentHp < mon.maxHp) {
+      const before = mon.currentHp;
+      mon.currentHp = item.fullHealHp ? mon.maxHp : Math.min(mon.maxHp, mon.currentHp + item.healAmount);
+      logOut(`${mon.name} recovered ${mon.currentHp - before} HP!`, "important");
+      changed = true;
+    }
+    if ((item.curesAllStatus || item.curesStatus === mon.status) && mon.status !== "none") {
+      mon.status = "none";
+      mon.sleepTurns = 0;
+      logOut(`${mon.name} was cured of its status condition!`, "important");
+      changed = true;
+    }
+
+    if (!changed) {
+      logOut(`It won't have any effect on ${mon.name}.`, "system");
+      return false;
+    }
+    this.removeItem(itemId, 1);
+    return true;
+  }
+
+  useItemOutsideBattle(itemId, partyIdx) {
+    if (this.state.activeBattle) return;
+    const item = ITEMS[itemId];
+    if (!item || !this.hasItem(itemId)) return;
+
+    if (item.moveId) {
+      const mon = this.state.party[partyIdx];
+      if (!mon) return;
+      const move = this.db.moves[item.moveId];
+      if (!move) return;
+      if (mon.moves.some((m) => m.moveId === move.id)) {
+        this.addLog(`${mon.name} already knows ${move.name}.`, "system");
+        this.emit();
+        return;
+      }
+      const slot = { moveId: move.id, currentPp: move.maxPp, maxPp: move.maxPp };
+      if (mon.moves.length < 4) mon.moves.push(slot);
+      else {
+        mon.moves.shift();
+        mon.moves.push(slot);
+      }
+      if (!item.isHm) this.removeItem(itemId, 1);
+      this.addLog(`${mon.name} learned ${move.name}!`, "important");
+      this.emit();
+      return;
+    }
+
+    const mon = this.state.party[partyIdx];
+    if (!mon) return;
+    this.applyMedicineToPokemon(itemId, mon);
+    this.emit();
+  }
+
+  setLeadPokemon(partyIdx) {
+    if (partyIdx <= 0 || partyIdx >= this.state.party.length) return;
+    const [picked] = this.state.party.splice(partyIdx, 1);
+    this.state.party.unshift(picked);
+    this.addLog(`${picked.name} is now leading your party.`, "system");
+    this.emit();
+  }
+
+  useFieldHm(hmName) {
+    if (this.state.activeBattle) return;
+    if (!this.canUseHm(hmName)) {
+      this.addLog(`You need the required Badge and HM to use ${hmName.toUpperCase()} outside battle.`, "system");
+      this.emit();
+      return;
+    }
+    if (hmName === "fly") {
+      const fastTravelTargets = this.state.visitedRooms.filter((id) => this.rooms[id]?.pokecenter);
+      if (fastTravelTargets.length) {
+        this.addLog("You soared through the sky! Select a Pokémon Center town from your visited map.", "important");
+      }
+    } else if (hmName === "flash") {
+      this.state.flags["rock_tunnel_lit"] = true;
+      this.addLog("A blinding Flash illuminates the surrounding darkness!", "important");
+    } else {
+      this.addLog(`Your party is ready to use ${hmName.toUpperCase()} whenever an obstacle blocks the path.`, "system");
+    }
+    this.emit();
+  }
+}

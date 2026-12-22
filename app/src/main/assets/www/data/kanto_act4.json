@@ -1,0 +1,428 @@
+{
+  "actId": "kanto_act4",
+  "title": "Act IV: Viridian Gym, Victory Road & Indigo Plateau",
+  "crossActAnchors": [],
+  "rooms": {
+    "viridian_gym": {
+      "name": "Viridian City Pokémon Gym",
+      "region": "Viridian City",
+      "description": "The long-sealed doors of Viridian Gym stand open at last. Spinning directional pads lead across a stark slate floor toward a lone figure waiting in the shadows—Giovanni, revealed as Viridian's missing Gym Leader.",
+      "actions": [
+        {
+          "id": "viridian_gym_cooltrainer",
+          "label": "Battle Cooltrainer Samuel",
+          "subtitle": "Gym Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "viridian_gym_samuel",
+            "name": "Cooltrainer Samuel",
+            "intro": "Viridian Gym is the final test before the Pokémon League! Show me your resolve!",
+            "after_text": "You're ready for the Leader himself!",
+            "prizeMoney": 1365,
+            "team": [
+              { "species": "sandslash", "level": 39 },
+              { "species": "rhyhorn", "level": 39 },
+              { "species": "nidoking", "level": 41 }
+            ]
+          }
+        },
+        {
+          "id": "gym_leader_giovanni",
+          "label": "Challenge Gym Leader Giovanni",
+          "subtitle": "Earth Badge",
+          "requires_flag_missing": "giovanni_3_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "gym_giovanni",
+            "name": "Gym Leader Giovanni",
+            "intro": "Fwahahaha! Welcome to my hideout! So we meet a final time—here, I face you not merely as Team Rocket's Boss, but as the Viridian City Gym Leader!",
+            "after_text": "Ha! That was a truly intense fight! You have won! As proof, here is the Earth Badge and TM26 Earthquake. Having lost to you again, I cannot face my underlings—Team Rocket is finished forever!",
+            "prizeMoney": 5000,
+            "team": [
+              { "species": "rhyhorn", "level": 45 },
+              { "species": "dugtrio", "level": 42 },
+              { "species": "nidoqueen", "level": 44 },
+              { "species": "nidoking", "level": 45 },
+              { "species": "rhyhorn", "level": 50 }
+            ],
+            "win_effects": {
+              "set_flag": ["giovanni_3_defeated", "team_rocket_disbanded"],
+              "give_badge": "earth-badge",
+              "give_item": "tm26-earthquake",
+              "log": "Giovanni vanishes into exile and Team Rocket disbands across Kanto! With all 8 Gym Badges, head west through Route 22 to the Pokémon League!"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "viridian_city" }
+      ]
+    },
+    "route_23": {
+      "name": "Route 23 — 8-Badge Check Gates",
+      "region": "Pokémon League",
+      "description": "Eight grand marble arches span the mountain highway leading north to Victory Road. At each checkpoint, League officers salute your Boulder, Cascade, Thunder, Rainbow, Soul, Marsh, Volcano, and Earth Badges. Ahead on the ridge waits Blue.",
+      "wild_encounters": [
+        { "species": "fearow", "minLevel": 38, "maxLevel": 42, "weight": 30 },
+        { "species": "primeape", "minLevel": 38, "maxLevel": 42, "weight": 25 },
+        { "species": "arbok", "minLevel": 38, "maxLevel": 42, "weight": 25 },
+        { "species": "sandslash", "minLevel": 38, "maxLevel": 42, "weight": 20 }
+      ],
+      "actions": [
+        {
+          "id": "rival_battle_7",
+          "label": "Battle Blue before the League Gates",
+          "subtitle": "Rival Battle #7",
+          "requires_flag_missing": "rival_7_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "rival_7",
+            "name": "Rival Blue",
+            "intro": "Hey! You actually collected all eight Badges?! Before we head into Victory Road, let's warm up for the Pokémon League!",
+            "after_text": "Whoa! You really sharpened your edge! Alright—I'll be waiting ahead at Indigo Plateau. Smell ya later!",
+            "prizeMoney": 1855,
+            "team": [
+              { "species": "pidgeot", "level": 47 },
+              { "species": "rhyhorn", "level": 45 },
+              { "species": "growlithe", "level": 45 },
+              { "species": "gyarados", "level": 47 },
+              { "species": "alakazam", "level": 50 },
+              { "species": "rival_starter_3", "level": 53 }
+            ],
+            "win_effects": { "set_flag": "rival_7_defeated" }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "East (Route 22)", "target": "route_22" },
+        {
+          "direction": "Enter Victory Road",
+          "target": "victory_road_1f",
+          "requires_flag": "rival_7_defeated",
+          "blocked_text": "Blue challenges you before the 8-Badge Check Gates—battle him to proceed to Victory Road!"
+        }
+      ]
+    },
+    "victory_road_1f": {
+      "name": "Victory Road — 1F",
+      "region": "Victory Road",
+      "description": "A soaring limestone labyrinth carved into the Indigo massif. Massive round boulders block pressure switches that lower the stone barriers guarding the upper cavern.",
+      "wild_encounters": [
+        { "species": "graveler", "minLevel": 41, "maxLevel": 45, "weight": 30 },
+        { "species": "machoke", "minLevel": 42, "maxLevel": 46, "weight": 25 },
+        { "species": "onix", "minLevel": 40, "maxLevel": 46, "weight": 25 },
+        { "species": "marowak", "minLevel": 42, "maxLevel": 46, "weight": 20 }
+      ],
+      "actions": [
+        {
+          "id": "victory_road_boulder_puzzle",
+          "label": "Push Boulders onto Floor Switches (Strength)",
+          "subtitle": "Open stone gate",
+          "requires_hm": "strength",
+          "requires_flag_missing": "victory_road_gate_open",
+          "hide_when_unavailable": true,
+          "set_flag": "victory_road_gate_open",
+          "log": "With HM04 Strength, you heave the granite boulders onto the recessed switches. The heavy stone barrier grinds down!"
+        },
+        {
+          "id": "vr_cooltrainer_naomi",
+          "label": "Battle Cooltrainer Naomi",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "vr_cooltrainer_naomi",
+            "name": "Cooltrainer Naomi",
+            "intro": "Only the strongest trainers survive Victory Road! Let's see what you're made of!",
+            "after_text": "Impressive! Indigo Plateau lies just ahead!",
+            "prizeMoney": 1540,
+            "team": [
+              { "species": "persian", "level": 44 },
+              { "species": "ponyta", "level": 44 },
+              { "species": "rapidash", "level": 44 },
+              { "species": "vulpix", "level": 44 }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Exit South", "target": "route_23" },
+        {
+          "direction": "Upper Cavern (2F)",
+          "target": "victory_road_2f",
+          "requires_flag": "victory_road_gate_open",
+          "blocked_text": "A stone barrier seals the upper ramp. Use HM04 Strength to push the boulder onto the floor switch first."
+        }
+      ]
+    },
+    "victory_road_2f": {
+      "name": "Victory Road — 2F Summit Pass",
+      "region": "Victory Road",
+      "description": "Daylight streams through the northern arch toward Indigo Plateau. On a scorched basalt ledge off to the side, flames dance around the wings of a legendary bird.",
+      "wild_encounters": [
+        { "species": "golbat", "minLevel": 42, "maxLevel": 46, "weight": 30 },
+        { "species": "machoke", "minLevel": 42, "maxLevel": 46, "weight": 25 },
+        { "species": "graveler", "minLevel": 42, "maxLevel": 46, "weight": 25 },
+        { "species": "venomoth", "minLevel": 40, "maxLevel": 44, "weight": 20 }
+      ],
+      "actions": [
+        {
+          "id": "encounter_moltres",
+          "label": "Approach the Legendary Flame Bird",
+          "subtitle": "Optional Lv. 50 Moltres",
+          "requires_flag_missing": "moltres_encountered",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "legendary_moltres",
+            "name": "Legendary Moltres",
+            "isWild": true,
+            "intro": "Gyaoooh! A pillar of embers erupts as the Legendary Bird Moltres swoops down!",
+            "team": [{ "species": "moltres", "level": 50 }],
+            "win_effects": { "set_flag": "moltres_encountered" }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Down to 1F", "target": "victory_road_1f" },
+        { "direction": "Exit North", "target": "indigo_plateau" }
+      ]
+    },
+    "indigo_plateau": {
+      "name": "Indigo Plateau — Pokémon League HQ",
+      "region": "Indigo Plateau",
+      "pokecenter": true,
+      "pokemart": ["ultra-ball", "full-restore", "max-potion", "hyper-potion", "revive", "full-heal"],
+      "description": "The ultimate goal of every Kanto trainer. Banners of all eight Gyms hang above a gleaming marble hall. Heal your team and stock up—beyond the northern doors waits the consecutive Elite Four gauntlet.",
+      "exits": [
+        { "direction": "South (Victory Road)", "target": "victory_road_2f" },
+        {
+          "direction": "Challenge Elite Four",
+          "target": "elite_four_lorelei",
+          "oneWay": true
+        }
+      ]
+    },
+    "elite_four_lorelei": {
+      "name": "Pokémon League — Lorelei's Ice Chamber",
+      "region": "Indigo Plateau",
+      "description": "Heavy oak doors seal shut behind you. Frost glitters along crystalline walkways where Elite Four Lorelei adjusts her glasses with cool composure.",
+      "actions": [
+        {
+          "id": "e4_lorelei",
+          "label": "Battle Elite Four Lorelei",
+          "subtitle": "1 of 5",
+          "requires_flag_missing": "e4_lorelei_beaten",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "e4_lorelei",
+            "name": "Elite Four Lorelei",
+            "intro": "Welcome to the Pokémon League! I am Lorelei of the Elite Four. No one can best me when it comes to icy Pokémon—are you ready?",
+            "after_text": "You're better than I thought! Go on ahead—you've only had a taste of the Pokémon League's power.",
+            "prizeMoney": 5600,
+            "team": [
+              { "species": "dewgong", "level": 54 },
+              { "species": "cloyster", "level": 53 },
+              { "species": "slowbro", "level": 54 },
+              { "species": "jynx", "level": 56 },
+              { "species": "lapras", "level": 56 }
+            ],
+            "win_effects": { "set_flag": "e4_lorelei_beaten" }
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "Proceed to Bruno",
+          "target": "elite_four_bruno",
+          "oneWay": true,
+          "requires_flag": "e4_lorelei_beaten",
+          "blocked_text": "Defeat Elite Four Lorelei to unlock the door to the next chamber."
+        }
+      ]
+    },
+    "elite_four_bruno": {
+      "name": "Pokémon League — Bruno's Stone Arena",
+      "region": "Indigo Plateau",
+      "description": "Cracked basalt pillars surround a bare fighting ring. Elite Four Bruno stands barefoot in the center, radiating disciplined martial strength.",
+      "actions": [
+        {
+          "id": "e4_bruno",
+          "label": "Battle Elite Four Bruno",
+          "subtitle": "2 of 5",
+          "requires_flag_missing": "e4_bruno_beaten",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "e4_bruno",
+            "name": "Elite Four Bruno",
+            "intro": "I am Bruno of the Elite Four! Through rigorous training, people and Pokémon can become stronger without limit. We will grind you down with our superior power! Hoo hah!",
+            "after_text": "Why? How could I lose?! My job is done—go face your next challenge!",
+            "prizeMoney": 5800,
+            "team": [
+              { "species": "onix", "level": 53 },
+              { "species": "hitmonchan", "level": 55 },
+              { "species": "hitmonlee", "level": 55 },
+              { "species": "onix", "level": 56 },
+              { "species": "machamp", "level": 58 }
+            ],
+            "win_effects": { "set_flag": "e4_bruno_beaten" }
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "Proceed to Agatha",
+          "target": "elite_four_agatha",
+          "oneWay": true,
+          "requires_flag": "e4_bruno_beaten",
+          "blocked_text": "Defeat Elite Four Bruno to open the next gate."
+        }
+      ]
+    },
+    "elite_four_agatha": {
+      "name": "Pokémon League — Agatha's Shadow Hall",
+      "region": "Indigo Plateau",
+      "description": "Violet mist curls around towering obsidian gravestones. Elite Four Agatha leans on her cane, cackling softly as spectral shadows flicker at her heels.",
+      "actions": [
+        {
+          "id": "e4_agatha",
+          "label": "Battle Elite Four Agatha",
+          "subtitle": "3 of 5",
+          "requires_flag_missing": "e4_agatha_beaten",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "e4_agatha",
+            "name": "Elite Four Agatha",
+            "intro": "I am Agatha of the Elite Four! I hear Oak's taken a lot of interest in you, child. I'll show you how a real trainer fights!",
+            "after_text": "Woo-hoo! You're something special, child! Run along now—I have nothing else to say!",
+            "prizeMoney": 6000,
+            "team": [
+              { "species": "gengar", "level": 56 },
+              { "species": "golbat", "level": 56 },
+              { "species": "haunter", "level": 55 },
+              { "species": "arbok", "level": 58 },
+              { "species": "gengar", "level": 60 }
+            ],
+            "win_effects": { "set_flag": "e4_agatha_beaten" }
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "Proceed to Lance",
+          "target": "elite_four_lance",
+          "oneWay": true,
+          "requires_flag": "e4_agatha_beaten",
+          "blocked_text": "Defeat Elite Four Agatha to advance to the final Elite Four chamber."
+        }
+      ]
+    },
+    "elite_four_lance": {
+      "name": "Pokémon League — Lance's Dragon Sanctum",
+      "region": "Indigo Plateau",
+      "description": "Crimson banners and carved dragon statues tower above a sweeping stone dais. Elite Four Lance turns his crimson cape toward you.",
+      "actions": [
+        {
+          "id": "e4_lance",
+          "label": "Battle Elite Four Lance",
+          "subtitle": "4 of 5",
+          "requires_flag_missing": "e4_lance_beaten",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "e4_lance",
+            "name": "Elite Four Lance",
+            "intro": "Ah! I've heard about you! I lead the Elite Four—you can call me Lance the Dragon Trainer. Dragons are mythical Pokémon, virtually indestructible. Are you ready to lose?",
+            "after_text": "That's it! I hate to admit it, but you are a Pokémon master! You would be the League Champion—except one more trainer beat you here. Your rival Blue awaits!",
+            "prizeMoney": 6200,
+            "team": [
+              { "species": "gyarados", "level": 58 },
+              { "species": "dragonair", "level": 56 },
+              { "species": "dragonair", "level": 56 },
+              { "species": "aerodactyl", "level": 60 },
+              { "species": "dragonite", "level": 62 }
+            ],
+            "win_effects": { "set_flag": "e4_lance_beaten" }
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "Enter Champion's Room",
+          "target": "champion_room",
+          "oneWay": true,
+          "requires_flag": "e4_lance_beaten",
+          "blocked_text": "Defeat Elite Four Lance before stepping into the Champion's Room."
+        }
+      ]
+    },
+    "champion_room": {
+      "name": "Indigo Plateau — Champion's Room",
+      "region": "Indigo Plateau",
+      "description": "Sunlight pours through a vaulted glass dome onto Kanto's grandest battlefield. Standing at the summit is Blue—your rival since Pallet Town, newly crowned Champion of the Pokémon League.",
+      "actions": [
+        {
+          "id": "champion_rival_8",
+          "label": "Challenge Champion Blue",
+          "subtitle": "Final Battle #8",
+          "requires_flag_missing": "kanto_champion",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "champion_blue",
+            "name": "Champion Blue",
+            "intro": "Hey! I was looking forward to seeing you! While working on my Pokédex, I looked everywhere for powerful Pokémon—and now I'm the Pokémon League Champion! Do you know what that means? I am the most powerful trainer in the world!",
+            "after_text": "NO! That can't be! You beat my best?! After all that work to become League Champ... my reign is over already?!",
+            "prizeMoney": 6500,
+            "team": [
+              { "species": "pidgeot", "level": 61 },
+              { "species": "alakazam", "level": 59 },
+              { "species": "rhydon", "level": 61 },
+              { "species": "gyarados", "level": 61 },
+              { "species": "arcanine", "level": 61 },
+              { "species": "rival_starter_3", "level": 65 }
+            ],
+            "win_effects": {
+              "set_flag": "kanto_champion",
+              "log": "Professor Oak bursts through the doors: 'You won! Congratulations—you are the new Pokémon League Champion! Come with me into the Hall of Fame!'"
+            }
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "Enter Hall of Fame",
+          "target": "hall_of_fame",
+          "oneWay": true,
+          "requires_flag": "kanto_champion",
+          "blocked_text": "Defeat Champion Blue to earn your place in the Hall of Fame!"
+        }
+      ]
+    },
+    "hall_of_fame": {
+      "name": "Pokémon League — Hall of Fame",
+      "region": "Indigo Plateau",
+      "pokecenter": true,
+      "description": "A hushed white sanctuary gleaming with gilded pedestals. Professor Oak places your six Poké Balls onto the recording console as chime after chime immortalizes your team in Kanto history.",
+      "actions": [
+        {
+          "id": "record_hall_of_fame",
+          "label": "Inscribe Your Team in the Hall of Fame",
+          "subtitle": "Ending Sequence",
+          "set_flag": "hall_of_fame_recorded",
+          "heal_party": true,
+          "log": "★ HALL OF FAME ★ Professor Oak: 'You and your Pokémon overcame every Gym, disbanded Team Rocket, and conquered the Elite Four through trust and love. Welcome to the Hall of Fame, Kanto Champion!'",
+          "logKind": "important"
+        }
+      ],
+      "exits": [
+        { "direction": "Return to Pallet Town", "target": "pallet_town", "oneWay": true },
+        { "direction": "Indigo Plateau Lobby", "target": "indigo_plateau", "oneWay": true }
+      ]
+    }
+  }
+}

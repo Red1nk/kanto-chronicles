@@ -1,0 +1,948 @@
+{
+  "actId": "kanto_act2",
+  "title": "Act II: Vermilion City, Rock Tunnel, Lavender Town & Celadon City",
+  "crossActAnchors": [
+    "saffron_gate_north",
+    "saffron_gate_east",
+    "saffron_gate_west",
+    "pokemon_tower_2f",
+    "route_12_north",
+    "route_12_snorlax",
+    "route_16"
+  ],
+  "rooms": {
+    "route_5": {
+      "name": "Route 5",
+      "region": "Kanto",
+      "description": "Terraced hillsides descend south from Cerulean City past the quiet Pokémon Day Care. A tiled stairwell descends into the North-South Underground Path, bypassing Saffron City's guarded northern checkpoint.",
+      "wild_encounters": [
+        { "species": "pidgey", "minLevel": 13, "maxLevel": 16, "weight": 35 },
+        { "species": "oddish", "minLevel": 13, "maxLevel": 16, "weight": 25 },
+        { "species": "meowth", "minLevel": 12, "maxLevel": 16, "weight": 25 },
+        { "species": "bellsprout", "minLevel": 13, "maxLevel": 16, "weight": 15 }
+      ],
+      "exits": [
+        { "direction": "North", "target": "cerulean_city" },
+        { "direction": "Underground Path", "target": "underground_path_ns" },
+        {
+          "direction": "Saffron Gate",
+          "target": "saffron_gate_north",
+          "requires_item": "tea",
+          "blocked_text": "The Saffron City Gate Guard wipes his brow: 'I'm on roadblock duty and parched! Nobody passes until I get a nice hot drink.'"
+        }
+      ]
+    },
+    "underground_path_ns": {
+      "name": "Underground Path (North–South)",
+      "region": "Kanto",
+      "description": "Cool fluorescent lamps hum overhead along a straight concrete walkway running deep beneath Saffron City. Footsteps echo briskly toward the southern exit.",
+      "exits": [
+        { "direction": "North Stairs", "target": "route_5" },
+        { "direction": "South Stairs", "target": "route_6" }
+      ]
+    },
+    "route_6": {
+      "name": "Route 6",
+      "region": "Kanto",
+      "description": "Salty harbor wind drifts northward across grassy verges as the road approaches Vermilion City. Young campers trade stories by the roadside fence.",
+      "wild_encounters": [
+        { "species": "pidgey", "minLevel": 13, "maxLevel": 16, "weight": 35 },
+        { "species": "meowth", "minLevel": 12, "maxLevel": 16, "weight": 30 },
+        { "species": "oddish", "minLevel": 13, "maxLevel": 16, "weight": 20 },
+        { "species": "mankey", "minLevel": 12, "maxLevel": 16, "weight": 15 }
+      ],
+      "actions": [
+        {
+          "id": "r6_picnicker_nancy",
+          "label": "Battle Picnicker Nancy",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "r6_picnicker_nancy",
+            "name": "Picnicker Nancy",
+            "intro": "Excuse me! This is a private conversation—let's battle instead!",
+            "after_text": "Ugh! I hate losing!",
+            "prizeMoney": 320,
+            "team": [
+              { "species": "rattata", "level": 16 },
+              { "species": "pikachu", "level": 16 }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Underground Path", "target": "underground_path_ns" },
+        { "direction": "South", "target": "vermilion_city" }
+      ]
+    },
+    "vermilion_city": {
+      "name": "Vermilion City",
+      "region": "Vermilion City",
+      "pokecenter": true,
+      "pokemart": ["poke-ball", "super-potion", "antidote", "paralyze-heal", "awakening", "ice-heal", "escape-rope"],
+      "description": "The port of exquisite sunsets. Gulls wheel above timber piers while the white hull of the S.S. Anne gleams in the harbor. Across the plaza stand the Pokémon Fan Club and Lt. Surge's fortified Gym, shielded behind a slender sapling.",
+      "exits": [
+        { "direction": "North", "target": "route_6" },
+        { "direction": "Fan Club", "target": "vermilion_fan_club" },
+        { "direction": "Harbor", "target": "vermilion_harbor" },
+        {
+          "direction": "Vermilion Gym (Cut)",
+          "target": "vermilion_gym",
+          "requires_hm": "cut",
+          "blocked_text": "A tough sapling blocks the steps to Vermilion Gym. You need HM01 Cut and the Cascade Badge to clear it."
+        },
+        { "direction": "East", "target": "route_11" }
+      ]
+    },
+    "vermilion_fan_club": {
+      "name": "Pokémon Fan Club",
+      "region": "Vermilion City",
+      "description": "Plush armchairs circle a crackling hearth decorated with portraits of prized Rapidash, Fearow, and Seel. The jovial Chairman waves you over eagerly.",
+      "actions": [
+        {
+          "id": "fan_club_chairman",
+          "label": "Listen to the Chairman's Story",
+          "subtitle": "Bike Voucher",
+          "requires_flag_missing": "bike_voucher_received",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Fan Club Chairman",
+            "text": "I'm the Chairman of the Pokémon Fan Club! Would you care to hear about my beloved Rapidash—so cute, so lovely, so smart, so stunningly swift?!",
+            "choices": [
+              {
+                "label": "Listen enthusiastically",
+                "set_flag": "bike_voucher_received",
+                "give_item": "bike-voucher",
+                "reply": "Oh, how delightful to meet a true enthusiast! Please take this Bike Voucher—redeem it at Miracle Cycle in Cerulean City for a free Bicycle!"
+              },
+              { "label": "Politely excuse yourself", "reply": "Come back whenever you have a spare moment!" }
+            ]
+          }
+        },
+        {
+          "id": "fan_club_after",
+          "label": "Chat with the Chairman",
+          "requires_flag": "bike_voucher_received",
+          "log": "Chairman: 'Take that Bike Voucher to Miracle Cycle in Cerulean City—nothing beats cycling across Kanto!'"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "vermilion_city" }
+      ]
+    },
+    "vermilion_harbor": {
+      "name": "Vermilion Harbor Pier",
+      "region": "Vermilion City",
+      "description": "Salt spray mists the wooden jetty where sailors coil thick mooring ropes. A uniformed ticket attendant inspects passengers before the gangplank of the luxury cruise liner S.S. Anne.",
+      "exits": [
+        { "direction": "North", "target": "vermilion_city" },
+        {
+          "direction": "Board S.S. Anne",
+          "target": "ss_anne_deck",
+          "requires_item": "ss-ticket",
+          "requires_flag_missing": "ss_anne_departed",
+          "blocked_text": "The gangplank is closed—either you need Bill's S.S. Ticket, or the S.S. Anne has already set sail for distant ports."
+        },
+        {
+          "direction": "Seagallop Ferry (Sevii)",
+          "target": "one_island_harbor",
+          "requires_flag": "kanto_champion",
+          "blocked_text": "The Seagallop Ferry to the Sevii Islands departs for Pokémon League Champions. Enter the Hall of Fame first to receive Bill's invitation!"
+        }
+      ]
+    },
+    "ss_anne_deck": {
+      "name": "S.S. Anne — Promenade & Cabins",
+      "region": "S.S. Anne",
+      "description": "Polished brass railings and crimson carpet line the grand liner's corridors. Visiting trainers from around the world mingle outside staterooms while engines thrum softly beneath the deck.",
+      "actions": [
+        {
+          "id": "ss_anne_sailor",
+          "label": "Battle Sailor Trevor",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "ss_anne_sailor_trevor",
+            "name": "Sailor Trevor",
+            "intro": "Us sailors have Pokémon too! Show me your sea legs!",
+            "after_text": "You knocked the wind out of my sails!",
+            "prizeMoney": 576,
+            "team": [
+              { "species": "machop", "level": 17 },
+              { "species": "tentacool", "level": 17 }
+            ]
+          }
+        },
+        {
+          "id": "ss_anne_gentleman",
+          "label": "Battle Gentleman Brooks",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "ss_anne_gentleman_brooks",
+            "name": "Gentleman Brooks",
+            "intro": "A gentleman never refuses a proper Pokémon duel aboard ship!",
+            "after_text": "Splendid form, young trainer!",
+            "prizeMoney": 1260,
+            "team": [
+              { "species": "growlithe", "level": 18 },
+              { "species": "growlithe", "level": 18 }
+            ]
+          }
+        },
+        {
+          "id": "ss_anne_cabin_rest",
+          "label": "Rest in an Empty Passenger Cabin",
+          "subtitle": "Heal party",
+          "heal_party": true,
+          "log": "You take a brief rest in a quiet guest cabin. Your Pokémon wake refreshed!"
+        }
+      ],
+      "exits": [
+        { "direction": "Disembark", "target": "vermilion_harbor" },
+        { "direction": "Captain's Hall", "target": "ss_anne_captains_hall" }
+      ]
+    },
+    "ss_anne_captains_hall": {
+      "name": "S.S. Anne — Upper Deck Stairwell",
+      "region": "S.S. Anne",
+      "description": "A gleaming oak stairwell leads directly up to the Captain's private quarters. Leaning casually against the brass banister, Blue spots you and smirks.",
+      "actions": [
+        {
+          "id": "rival_battle_4",
+          "label": "Battle Blue outside Captain's Quarters",
+          "subtitle": "Rival Battle #4",
+          "requires_flag_missing": "rival_4_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "rival_4",
+            "name": "Rival Blue",
+            "intro": "Bonjour! Fancy seeing you on the S.S. Anne! I heard the Captain is a Cut Master, though he's green with seasickness right now. Let's see how much stronger you've gotten!",
+            "after_text": "Humph! At least you're raising your Pokémon properly. Go see the Captain—I'm off to the next Gym. Smell ya later!",
+            "prizeMoney": 700,
+            "team": [
+              { "species": "pidgeotto", "level": 19 },
+              { "species": "raticate", "level": 16 },
+              { "species": "kadabra", "level": 18 },
+              { "species": "rival_starter_2", "level": 20 }
+            ],
+            "win_effects": { "set_flag": "rival_4_defeated" }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Lower Deck", "target": "ss_anne_deck" },
+        {
+          "direction": "Captain's Room",
+          "target": "ss_anne_captains_room",
+          "requires_flag": "rival_4_defeated",
+          "blocked_text": "Blue blocks the stairwell: 'Not so fast! Battle me before you go see the Captain!'"
+        }
+      ]
+    },
+    "ss_anne_captains_room": {
+      "name": "S.S. Anne — Captain's Quarters",
+      "region": "S.S. Anne",
+      "description": "Nautical charts cover a mahogany desk. The pale Captain leans over a brass basin, groaning softly as the harbor swell rocks the hull.",
+      "actions": [
+        {
+          "id": "help_captain",
+          "label": "Rub the Captain's Back",
+          "subtitle": "HM01 Cut",
+          "requires_flag_missing": "has_hm01_cut",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Captain",
+            "text": "Oogh... I feel awful... seasick right in harbor! Wait—that back rub actually helps!",
+            "choices": [
+              {
+                "label": "Keep rubbing until he recovers",
+                "set_flag": ["has_hm01_cut", "ss_anne_departed"],
+                "give_item": "hm01-cut",
+                "teleport": "vermilion_harbor",
+                "reply": "Whew! Thank you! I'm feeling much better. Take HM01 Cut as my thanks—now I'd better sound the horn! You step back onto Vermilion Pier just as the S.S. Anne blows its whistle and glides out to sea."
+              }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "ss_anne_captains_hall" }
+      ]
+    },
+    "vermilion_gym": {
+      "name": "Vermilion City Pokémon Gym",
+      "region": "Vermilion City",
+      "description": "High-voltage coils crackle behind steel mesh walls. Twin electric barriers hum across the floor, wired to hidden switches inside rows of metal trash cans. Beyond the barrier stands Lt. Surge, the Lightning American.",
+      "actions": [
+        {
+          "id": "vermilion_gym_puzzle",
+          "label": "Search Trash Cans for the Electric Locks",
+          "subtitle": "Unlock barrier",
+          "requires_flag_missing": "vermilion_locks_open",
+          "hide_when_unavailable": true,
+          "set_flag": "vermilion_locks_open",
+          "log": "Click! You find the first lock switch beneath a trash can, then immediately trigger the adjacent second switch—the electric barrier powers down!"
+        },
+        {
+          "id": "vermilion_gym_sailor",
+          "label": "Battle Sailor Dwayne",
+          "subtitle": "Gym Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "vermilion_gym_dwayne",
+            "name": "Sailor Dwayne",
+            "intro": "This is no place for kids! Lt. Surge's Electric Pokémon will shock you!",
+            "after_text": "Whoa! Surprised me!",
+            "prizeMoney": 672,
+            "team": [
+              { "species": "pikachu", "level": 21 },
+              { "species": "pikachu", "level": 21 }
+            ]
+          }
+        },
+        {
+          "id": "gym_leader_surge",
+          "label": "Challenge Gym Leader Lt. Surge",
+          "subtitle": "Thunder Badge",
+          "requires_flag": "vermilion_locks_open",
+          "blocked_text": "An electric barrier blocks the arena! Search the trash cans to disable both lock switches first.",
+          "type": "trainer",
+          "trainer": {
+            "id": "gym_surge",
+            "name": "Gym Leader Lt. Surge",
+            "intro": "Hey, kid! What do you think you're doing here? Electric Pokémon saved me during the war—I'll zap you into paralysis!",
+            "after_text": "Whoa! You're the real deal, kid! Fine then—take the Thunder Badge and TM34 Shock Wave!",
+            "prizeMoney": 2400,
+            "team": [
+              { "species": "voltorb", "level": 21 },
+              { "species": "pikachu", "level": 18 },
+              { "species": "raichu", "level": 24 }
+            ],
+            "win_effects": {
+              "set_flag": "surge_defeated",
+              "give_badge": "thunder-badge",
+              "give_item": "tm34-shock-wave"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "vermilion_city" }
+      ]
+    },
+    "route_11": {
+      "name": "Route 11",
+      "region": "Kanto",
+      "description": "A dry coastal road stretching east from Vermilion City. To the north gapes the earthen mouth of Diglett's Cave, while far to the east the road meets the wooden boardwalk of Route 12.",
+      "wild_encounters": [
+        { "species": "ekans", "minLevel": 12, "maxLevel": 15, "weight": 30 },
+        { "species": "spearow", "minLevel": 13, "maxLevel": 17, "weight": 30 },
+        { "species": "drowzee", "minLevel": 11, "maxLevel": 15, "weight": 40 }
+      ],
+      "exits": [
+        { "direction": "West", "target": "vermilion_city" },
+        { "direction": "Diglett's Cave", "target": "digletts_cave_south" },
+        { "direction": "East", "target": "route_12_snorlax" }
+      ]
+    },
+    "digletts_cave_south": {
+      "name": "Diglett's Cave (South)",
+      "region": "Diglett's Cave",
+      "description": "A long, smooth-walled earthen burrow carved entirely by wild Diglett. Fresh soil tumbles from the ceiling as unseen tunnelers dart beneath your boots.",
+      "wild_encounters": [
+        { "species": "diglett", "minLevel": 15, "maxLevel": 22, "weight": 92 },
+        { "species": "dugtrio", "minLevel": 29, "maxLevel": 31, "weight": 8 }
+      ],
+      "exits": [
+        { "direction": "Exit South", "target": "route_11" },
+        { "direction": "North Tunnel", "target": "digletts_cave_north" }
+      ]
+    },
+    "digletts_cave_north": {
+      "name": "Diglett's Cave (North)",
+      "region": "Diglett's Cave",
+      "description": "Cool woodland daylight pours down a sloped earthen shaft, emerging along the secluded eastern side of Route 2.",
+      "wild_encounters": [
+        { "species": "diglett", "minLevel": 15, "maxLevel": 22, "weight": 92 },
+        { "species": "dugtrio", "minLevel": 29, "maxLevel": 31, "weight": 8 }
+      ],
+      "exits": [
+        { "direction": "South Tunnel", "target": "digletts_cave_south" },
+        { "direction": "Exit to Route 2", "target": "route_2_east" }
+      ]
+    },
+    "route_2_east": {
+      "name": "Route 2 (East Gatehouse)",
+      "region": "Kanto",
+      "description": "A quiet clearing separated from the main Viridian trail by cuttable saplings. Inside the timber gatehouse waits one of Professor Oak's Aides holding a shining HM case.",
+      "actions": [
+        {
+          "id": "oaks_aide_flash",
+          "label": "Talk to Professor Oak's Aide",
+          "subtitle": "HM05 Flash",
+          "requires_flag_missing": "has_hm05_flash",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Oak's Aide",
+            "text": "Hi! Professor Oak asked me to deliver HM05 Flash to trainers preparing to cross Rock Tunnel. Your Pokédex progress looks great—take it!",
+            "choices": [
+              {
+                "label": "Accept HM05 Flash",
+                "set_flag": "has_hm05_flash",
+                "give_item": "hm05-flash",
+                "reply": "HM05 Flash illuminates pitch-dark caves like Rock Tunnel whenever you hold the Boulder Badge!"
+              }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Diglett's Cave", "target": "digletts_cave_north" },
+        { "direction": "West", "target": "route_2_south" }
+      ]
+    },
+    "route_9": {
+      "name": "Route 9",
+      "region": "Kanto",
+      "description": "A rugged canyon road climbing east from Cerulean City past jagged boulders and switchback ledges. Hikers and Picnickers test travelers bound for Rock Tunnel.",
+      "wild_encounters": [
+        { "species": "rattata", "minLevel": 14, "maxLevel": 17, "weight": 30 },
+        { "species": "spearow", "minLevel": 13, "maxLevel": 17, "weight": 35 },
+        { "species": "ekans", "minLevel": 11, "maxLevel": 17, "weight": 20 },
+        { "species": "voltorb", "minLevel": 14, "maxLevel": 17, "weight": 15 }
+      ],
+      "actions": [
+        {
+          "id": "r9_hiker_jeremy",
+          "label": "Battle Hiker Jeremy",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "r9_hiker_jeremy",
+            "name": "Hiker Jeremy",
+            "intro": "Bwahaha! Great—I was bored, eh! Let's rock!",
+            "after_text": "Keep walking, eh! You've got guts!",
+            "prizeMoney": 720,
+            "team": [
+              { "species": "machop", "level": 20 },
+              { "species": "onix", "level": 20 }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "West", "target": "cerulean_city" },
+        { "direction": "East", "target": "route_10_north" }
+      ]
+    },
+    "route_10_north": {
+      "name": "Route 10 — Rock Tunnel Approach",
+      "region": "Route 10",
+      "pokecenter": true,
+      "description": "A windswept mountain ledge overlooking a rushing river beside the Kanto Power Plant. A welcome Pokémon Center stands right beside the dark, cavernous entrance to Rock Tunnel.",
+      "wild_encounters": [
+        { "species": "voltorb", "minLevel": 14, "maxLevel": 17, "weight": 40 },
+        { "species": "spearow", "minLevel": 13, "maxLevel": 17, "weight": 35 },
+        { "species": "ekans", "minLevel": 11, "maxLevel": 17, "weight": 25 }
+      ],
+      "exits": [
+        { "direction": "West", "target": "route_9" },
+        { "direction": "Enter Rock Tunnel", "target": "rock_tunnel_1f" }
+      ]
+    },
+    "rock_tunnel_1f": {
+      "name": "Rock Tunnel — 1F",
+      "region": "Rock Tunnel",
+      "description": "Near-total darkness swallows the narrow granite passages. Without HM05 Flash, only faint outlines of boulders and the rustle of wild Machop and Zubat guide your steps.",
+      "wild_encounters": [
+        { "species": "zubat", "minLevel": 15, "maxLevel": 17, "weight": 35 },
+        { "species": "geodude", "minLevel": 15, "maxLevel": 17, "weight": 30 },
+        { "species": "machop", "minLevel": 15, "maxLevel": 17, "weight": 20 },
+        { "species": "onix", "minLevel": 13, "maxLevel": 17, "weight": 15 }
+      ],
+      "actions": [
+        {
+          "id": "use_flash_rock_tunnel",
+          "label": "Illuminate Cavern with HM05 Flash",
+          "subtitle": "Light the tunnel",
+          "requires_hm": "flash",
+          "requires_flag_missing": "rock_tunnel_lit",
+          "hide_when_unavailable": true,
+          "set_flag": "rock_tunnel_lit",
+          "log": "A brilliant pulse of Flash floods Rock Tunnel with silver light, revealing every winding ladder and stone corridor!"
+        },
+        {
+          "id": "rt_pokemaniac_ashton",
+          "label": "Battle PokéManiac Ashton",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "rt_pokemaniac_ashton",
+            "name": "PokéManiac Ashton",
+            "intro": "Aha! Another traveler in the dark! Let's see your rare Pokémon!",
+            "after_text": "Whoa! Your team is tougher than my Cubone!",
+            "prizeMoney": 1104,
+            "team": [
+              { "species": "cubone", "level": 23 },
+              { "species": "slowpoke", "level": 23 }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Exit North", "target": "route_10_north" },
+        { "direction": "Ladder Down (B1F)", "target": "rock_tunnel_b1f" }
+      ]
+    },
+    "rock_tunnel_b1f": {
+      "name": "Rock Tunnel — B1F",
+      "region": "Rock Tunnel",
+      "description": "Cold subterranean drafts sweep through lower basalt chambers. Faint echoes of distant bells drift in from the southern exit toward Lavender Town.",
+      "wild_encounters": [
+        { "species": "zubat", "minLevel": 15, "maxLevel": 17, "weight": 35 },
+        { "species": "geodude", "minLevel": 15, "maxLevel": 17, "weight": 30 },
+        { "species": "machop", "minLevel": 15, "maxLevel": 17, "weight": 20 },
+        { "species": "onix", "minLevel": 15, "maxLevel": 17, "weight": 15 }
+      ],
+      "actions": [
+        {
+          "id": "rt_hiker_dudley",
+          "label": "Battle Hiker Dudley",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "rt_hiker_dudley",
+            "name": "Hiker Dudley",
+            "intro": "Hit me with your best shot in the dark!",
+            "after_text": "Whew! You're almost out to Lavender Town!",
+            "prizeMoney": 756,
+            "team": [
+              { "species": "geodude", "level": 21 },
+              { "species": "geodude", "level": 21 },
+              { "species": "graveler", "level": 21 }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Ladder Up (1F)", "target": "rock_tunnel_1f" },
+        { "direction": "Exit South", "target": "route_10_south" }
+      ]
+    },
+    "route_10_south": {
+      "name": "Route 10 (South)",
+      "region": "Route 10",
+      "description": "You emerge from Rock Tunnel into cool twilight air. Just ahead, the pale purple rooftops and towering spire of Lavender Town rise in solemn silence.",
+      "exits": [
+        { "direction": "Rock Tunnel", "target": "rock_tunnel_b1f" },
+        { "direction": "South", "target": "lavender_town" }
+      ]
+    },
+    "lavender_town": {
+      "name": "Lavender Town",
+      "region": "Lavender Town",
+      "pokecenter": true,
+      "pokemart": ["great-ball", "super-potion", "revive", "escape-rope", "antidote", "paralyze-heal", "burn-heal", "awakening"],
+      "description": "The noble purple town. A melancholy stillness hangs over quiet stone lanes shadowed by the seven-story Pokémon Tower. Locals whisper that Team Rocket marched into the tower and abducted gentle Mr. Fuji.",
+      "actions": [
+        {
+          "id": "fujis_house_act2",
+          "label": "Visit Mr. Fuji's Volunteer House",
+          "requires_flag_missing": "mr_fuji_rescued",
+          "log": "A worried girl inside Mr. Fuji's house tells you: 'Mr. Fuji went alone to Pokémon Tower to calm the restless spirits, and Team Rocket trapped him at the top!'"
+        }
+      ],
+      "exits": [
+        { "direction": "North", "target": "route_10_south" },
+        { "direction": "Pokémon Tower", "target": "pokemon_tower_1f" },
+        { "direction": "West", "target": "route_8" },
+        { "direction": "South", "target": "route_12_north" }
+      ]
+    },
+    "pokemon_tower_1f": {
+      "name": "Pokémon Tower — 1F",
+      "region": "Lavender Town",
+      "description": "Incense curls upward around rows of white floral tributes honoring departed Pokémon. Mourners speak in hushed tones of an unidentified Ghost stalking the upper floors—too terrifying for any Pokémon to face without a Silph Scope.",
+      "actions": [
+        {
+          "id": "tower_1f_mourner",
+          "label": "Talk to the Tower Attendant",
+          "log": "Attendant: 'Without a Silph Scope from Celadon City, the Ghost on the upper floors cannot be identified or calmed.'"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "lavender_town" },
+        {
+          "direction": "Stairs to 2F",
+          "target": "pokemon_tower_2f",
+          "requires_item": "silph-scope",
+          "blocked_text": "An icy dread radiates down the stairwell—an unidentified Ghost wards off anyone without a Silph Scope! Rumor says Team Rocket is hiding one in Celadon City."
+        }
+      ]
+    },
+    "route_8": {
+      "name": "Route 8",
+      "region": "Kanto",
+      "description": "A brisk westbound road bordered by white picket fences and tall grass where Vulpix and Growlithe dart between wildflowers. An Underground Path stairwell offers passage beneath Saffron City.",
+      "wild_encounters": [
+        { "species": "pidgey", "minLevel": 18, "maxLevel": 20, "weight": 30 },
+        { "species": "meowth", "minLevel": 18, "maxLevel": 20, "weight": 25 },
+        { "species": "vulpix", "minLevel": 15, "maxLevel": 18, "weight": 25 },
+        { "species": "growlithe", "minLevel": 15, "maxLevel": 18, "weight": 20 }
+      ],
+      "exits": [
+        { "direction": "East", "target": "lavender_town" },
+        { "direction": "Underground Path", "target": "underground_path_ew" },
+        {
+          "direction": "Saffron Gate",
+          "target": "saffron_gate_east",
+          "requires_item": "tea",
+          "blocked_text": "The Saffron East Gate Guard sighs: 'Boy, am I thirsty... Nobody enters Saffron City until I get a drink.'"
+        }
+      ]
+    },
+    "underground_path_ew": {
+      "name": "Underground Path (East–West)",
+      "region": "Kanto",
+      "description": "A long subterranean corridor humming softly beneath the skyscrapers of Saffron City, linking Route 8 directly to Route 7.",
+      "exits": [
+        { "direction": "East Stairs", "target": "route_8" },
+        { "direction": "West Stairs", "target": "route_7" }
+      ]
+    },
+    "route_7": {
+      "name": "Route 7",
+      "region": "Kanto",
+      "description": "A compact patch of urban greenery sandwiched between Saffron City's western gate and the vibrant avenues of Celadon City.",
+      "wild_encounters": [
+        { "species": "pidgey", "minLevel": 19, "maxLevel": 22, "weight": 35 },
+        { "species": "meowth", "minLevel": 17, "maxLevel": 20, "weight": 25 },
+        { "species": "vulpix", "minLevel": 18, "maxLevel": 20, "weight": 20 },
+        { "species": "growlithe", "minLevel": 18, "maxLevel": 20, "weight": 20 }
+      ],
+      "exits": [
+        { "direction": "Underground Path", "target": "underground_path_ew" },
+        { "direction": "West", "target": "celadon_city" },
+        {
+          "direction": "Saffron Gate",
+          "target": "saffron_gate_west",
+          "requires_item": "tea",
+          "blocked_text": "The Saffron West Gate Guard is parched. Bring him Tea from Celadon Condominiums to open Saffron City's gates."
+        }
+      ]
+    },
+    "celadon_city": {
+      "name": "Celadon City",
+      "region": "Celadon City",
+      "pokecenter": true,
+      "description": "The city of rainbow dreams. Towering glass storefronts of the Celadon Department Store catch the afternoon sun, while neon lights flicker over the Rocket Game Corner. South of the boulevard, Erika's fragrant Gym hides behind trimmed saplings.",
+      "exits": [
+        { "direction": "East", "target": "route_7" },
+        { "direction": "Dept. Store", "target": "celadon_dept_store" },
+        { "direction": "Condominiums", "target": "celadon_condos" },
+        { "direction": "Game Corner", "target": "celadon_game_corner" },
+        {
+          "direction": "Celadon Gym (Cut)",
+          "target": "celadon_gym",
+          "requires_hm": "cut",
+          "blocked_text": "A neatly trimmed sapling blocks the garden path to Celadon Gym. Use HM01 Cut to clear it."
+        },
+        { "direction": "West", "target": "route_16" }
+      ]
+    },
+    "celadon_dept_store": {
+      "name": "Celadon Department Store",
+      "region": "Celadon City",
+      "pokemart": [
+        "great-ball",
+        "super-potion",
+        "hyper-potion",
+        "revive",
+        "full-heal",
+        "fresh-water",
+        "fire-stone",
+        "water-stone",
+        "thunder-stone",
+        "leaf-stone"
+      ],
+      "description": "Five bustling floors of Kanto's finest trainer gear—from Great Balls and Hyper Potions to genuine Evolution Stones and refreshing rooftop vending machines.",
+      "exits": [
+        { "direction": "Outside", "target": "celadon_city" }
+      ]
+    },
+    "celadon_condos": {
+      "name": "Celadon Condominiums",
+      "region": "Celadon City",
+      "description": "A warm residential building smelling of steeped green tea on the ground floor. A back stairwell climbs all the way to a quiet rooftop terrace housing a solitary Poké Ball.",
+      "actions": [
+        {
+          "id": "celadon_tea_lady",
+          "label": "Talk to the Old Lady (1F)",
+          "subtitle": "Tea",
+          "requires_flag_missing": "has_tea",
+          "hide_when_unavailable": true,
+          "type": "dialogue",
+          "dialogue": {
+            "speaker": "Old Lady",
+            "text": "Oh my, you look like a traveler on a long road! I just brewed a fresh pot of fragrant Celadon Tea—please take a thermos with you.",
+            "choices": [
+              {
+                "label": "Accept the Tea",
+                "set_flag": "has_tea",
+                "give_item": "tea",
+                "reply": "Nothing quenches a thirsty gate guard's throat like warm Tea! Share it with the guards outside Saffron City."
+              }
+            ]
+          }
+        },
+        {
+          "id": "celadon_free_eevee",
+          "label": "Check Rooftop Back Room",
+          "subtitle": "Free Eevee",
+          "requires_flag_missing": "eevee_taken",
+          "hide_when_unavailable": true,
+          "set_flag": "eevee_taken",
+          "give_pokemon": { "species": "eevee", "level": 25 },
+          "log": "On a sunlit rooftop table rests an unattended Poké Ball with a note: 'Please raise this rare Eevee well!' Eevee (Lv. 25) joins you!"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "celadon_city" }
+      ]
+    },
+    "celadon_gym": {
+      "name": "Celadon City Pokémon Gym",
+      "region": "Celadon City",
+      "description": "A sunlit conservatory overflowing with orchids, hanging vines, and sweet botanical perfume. At the center of the petal-strewn arena kneels Gym Leader Erika in a silk kimono.",
+      "actions": [
+        {
+          "id": "celadon_gym_beauty",
+          "label": "Battle Beauty Bridget",
+          "subtitle": "Gym Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "celadon_gym_bridget",
+            "name": "Beauty Bridget",
+            "intro": "Welcome to Celadon Gym! You'd better not underestimate Grass-type Pokémon!",
+            "after_text": "Oh, how fierce!",
+            "prizeMoney": 1540,
+            "team": [
+              { "species": "oddish", "level": 21 },
+              { "species": "bellsprout", "level": 21 },
+              { "species": "gloom", "level": 21 }
+            ]
+          }
+        },
+        {
+          "id": "gym_leader_erika",
+          "label": "Challenge Gym Leader Erika",
+          "subtitle": "Rainbow Badge",
+          "type": "trainer",
+          "trainer": {
+            "id": "gym_erika",
+            "name": "Gym Leader Erika",
+            "intro": "Hello... lovely weather, isn't it? My name is Erika, Leader of Celadon Gym. I shall not lose!",
+            "after_text": "Oh! I concede defeat. You are remarkably strong—I must confer on you the Rainbow Badge and TM19 Giga Drain.",
+            "prizeMoney": 2900,
+            "team": [
+              { "species": "victreebel", "level": 29 },
+              { "species": "tangela", "level": 24 },
+              { "species": "vileplume", "level": 29 }
+            ],
+            "win_effects": {
+              "set_flag": "erika_defeated",
+              "give_badge": "rainbow-badge",
+              "give_item": "tm19-giga-drain"
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "celadon_city" }
+      ]
+    },
+    "celadon_game_corner": {
+      "name": "Rocket Game Corner",
+      "region": "Celadon City",
+      "description": "Rows of chiming slot machines bathe the smoky hall in amber light. Along the back wall, a nervous Team Rocket Grunt stands stiffly in front of a suspiciously crooked poster.",
+      "actions": [
+        {
+          "id": "game_corner_poster_grunt",
+          "label": "Confront Grunt at the Poster",
+          "subtitle": "Trainer",
+          "requires_flag_missing": "game_corner_grunt_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "game_corner_grunt",
+            "name": "Team Rocket Grunt",
+            "intro": "Hey! I'm guarding this poster! Go away, or else!",
+            "after_text": "Dang! Our secret base is blown!",
+            "prizeMoney": 640,
+            "team": [
+              { "species": "raticate", "level": 20 },
+              { "species": "zubat", "level": 20 }
+            ],
+            "win_effects": { "set_flag": "game_corner_grunt_defeated" }
+          }
+        },
+        {
+          "id": "game_corner_switch",
+          "label": "Inspect the Poster Switch",
+          "subtitle": "Hidden stairs",
+          "requires_flag": "game_corner_grunt_defeated",
+          "requires_flag_missing": "rocket_hideout_open",
+          "hide_when_unavailable": true,
+          "set_flag": "rocket_hideout_open",
+          "log": "You peel back the corner of the poster and press a recessed steel switch. With a low rumble, a secret staircase opens in the floor!"
+        }
+      ],
+      "exits": [
+        { "direction": "Outside", "target": "celadon_city" },
+        {
+          "direction": "Secret Stairs (B1F)",
+          "target": "rocket_hideout_b1f",
+          "requires_flag": "rocket_hideout_open",
+          "blocked_text": "Defeat the Grunt guarding the poster and inspect the hidden switch to reveal the entrance."
+        }
+      ]
+    },
+    "rocket_hideout_b1f": {
+      "name": "Team Rocket Hideout — B1F",
+      "region": "Rocket Hideout",
+      "description": "Cold steel corridors descend beneath Celadon City. Stolen crates bear the red 'R' emblem, and an armored elevator hums beside the eastern wall.",
+      "actions": [
+        {
+          "id": "hideout_b1f_grunt",
+          "label": "Battle Team Rocket Grunt",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "hideout_b1f_grunt",
+            "name": "Team Rocket Grunt",
+            "intro": "Who are you? How did you get in here?!",
+            "after_text": "Oww! Beaten by a kid!",
+            "prizeMoney": 672,
+            "team": [
+              { "species": "raticate", "level": 21 },
+              { "species": "raticate", "level": 21 }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Stairs Up (Game Corner)", "target": "celadon_game_corner" },
+        { "direction": "Stairs Down (B2F)", "target": "rocket_hideout_b2f" },
+        {
+          "direction": "Elevator to B4F",
+          "target": "rocket_hideout_b4f",
+          "requires_flag": "has_lift_key",
+          "blocked_text": "The steel elevator requires a Lift Key. Search deeper floors (B2F–B4F) to find the Grunt carrying it."
+        }
+      ]
+    },
+    "rocket_hideout_b2f": {
+      "name": "Team Rocket Hideout — B2F",
+      "region": "Rocket Hideout",
+      "description": "Motorized arrow tiles spin across a vast security floor, forcing intruders to chart careful paths past patrolling guards.",
+      "actions": [
+        {
+          "id": "hideout_b2f_grunt",
+          "label": "Battle Team Rocket Grunt",
+          "subtitle": "Trainer",
+          "type": "trainer",
+          "trainer": {
+            "id": "hideout_b2f_grunt",
+            "name": "Team Rocket Grunt",
+            "intro": "The Boss said you can see ghosts with the Silph Scope—you're not getting near him!",
+            "after_text": "I surrender! Take the stairs down!",
+            "prizeMoney": 544,
+            "team": [
+              { "species": "zubat", "level": 17 },
+              { "species": "koffing", "level": 17 },
+              { "species": "grimer", "level": 17 },
+              { "species": "raticate", "level": 17 }
+            ]
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Stairs Up (B1F)", "target": "rocket_hideout_b1f" },
+        { "direction": "Stairs Down (B3F)", "target": "rocket_hideout_b3f" }
+      ]
+    },
+    "rocket_hideout_b3f": {
+      "name": "Team Rocket Hideout — B3F",
+      "region": "Rocket Hideout",
+      "description": "Tighter steel hallways lead toward a locked sub-basement security room where a panicked Rocket Grunt clutches the elevator Lift Key.",
+      "actions": [
+        {
+          "id": "hideout_lift_key_grunt",
+          "label": "Battle Lift Key Grunt",
+          "subtitle": "Lift Key",
+          "requires_flag_missing": "has_lift_key",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "hideout_lift_key_grunt",
+            "name": "Team Rocket Grunt",
+            "intro": "Stop! You'll never take the Lift Key from me!",
+            "after_text": "Oh no! I dropped the Lift Key!",
+            "prizeMoney": 672,
+            "team": [
+              { "species": "koffing", "level": 21 },
+              { "species": "zubat", "level": 21 }
+            ],
+            "win_effects": {
+              "set_flag": "has_lift_key",
+              "log": "You picked up the Lift Key! Return to the B1F elevator to reach Giovanni's office on B4F."
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Stairs Up (B2F)", "target": "rocket_hideout_b2f" }
+      ]
+    },
+    "rocket_hideout_b4f": {
+      "name": "Team Rocket Hideout — Giovanni's Office (B4F)",
+      "region": "Rocket Hideout",
+      "description": "The elevator doors slide open onto a stark, dimly lit executive chamber. Behind a black marble desk sits a composed man in an immaculate tailored suit—Giovanni, Boss of Team Rocket.",
+      "actions": [
+        {
+          "id": "boss_giovanni_1",
+          "label": "Confront Team Rocket Boss Giovanni",
+          "subtitle": "Silph Scope",
+          "requires_flag_missing": "giovanni_1_defeated",
+          "hide_when_unavailable": true,
+          "type": "trainer",
+          "trainer": {
+            "id": "boss_giovanni_1",
+            "name": "Rocket Boss Giovanni",
+            "intro": "So! I must say, I am impressed you got here. Team Rocket captures Pokémon from around the world—they are important tools for keeping our criminal enterprise going. I am the leader, Giovanni! For your insolence, you will feel a world of pain!",
+            "after_text": "What?! This cannot be! I see that you raise Pokémon with utmost care. A child like you would never understand what I hope to achieve. I shall step aside this time—we shall meet again!",
+            "prizeMoney": 2900,
+            "team": [
+              { "species": "onix", "level": 25 },
+              { "species": "rhyhorn", "level": 24 },
+              { "species": "kangaskhan", "level": 29 }
+            ],
+            "win_effects": {
+              "set_flag": "giovanni_1_defeated",
+              "give_item": "silph-scope",
+              "log": "Giovanni vanishes into the shadows, leaving behind the Silph Scope! You can now return to Lavender Town's Pokémon Tower to identify the Ghost."
+            }
+          }
+        }
+      ],
+      "exits": [
+        { "direction": "Elevator to B1F", "target": "rocket_hideout_b1f" }
+      ]
+    }
+  }
+}
