@@ -1027,9 +1027,10 @@ export class GameEngine {
         12,
         Math.floor(((sp.baseExpYield || 64) * enemyMon.level) / 5 * (b.isWild ? 1 : 1.5))
       );
+      const growthLogs = [];
       if (playerMon.currentHp > 0) {
-        applyExpAndGrowth(this.db, playerMon, expGain, b.logs);
-        this.registerPokedexSeen(playerMon.speciesId, b.logs);
+        applyExpAndGrowth(this.db, playerMon, expGain, growthLogs);
+        this.registerPokedexSeen(playerMon.speciesId, growthLogs);
         if (!this.state.pokedexCaught.includes(playerMon.speciesId)) {
           this.state.pokedexCaught.push(playerMon.speciesId);
         }
@@ -1040,14 +1041,23 @@ export class GameEngine {
         const sharedExp = Math.max(6, Math.floor(expGain * 0.5));
         const bench = this.state.party.filter((m, idx) => idx !== b.playerIndex && m.currentHp > 0);
         if (bench.length) {
-          b.logs.push({ text: `Exp. Share distributed ${sharedExp} EXP to the rest of your party!`, kind: "system" });
+          growthLogs.push({ text: `Exp. Share distributed ${sharedExp} EXP to the rest of your party!`, kind: "system" });
           for (const mon of bench) {
-            applyExpAndGrowth(this.db, mon, sharedExp, b.logs);
-            this.registerPokedexSeen(mon.speciesId, b.logs);
+            applyExpAndGrowth(this.db, mon, sharedExp, growthLogs);
+            this.registerPokedexSeen(mon.speciesId, growthLogs);
             if (!this.state.pokedexCaught.includes(mon.speciesId)) {
               this.state.pokedexCaught.push(mon.speciesId);
             }
           }
+        }
+      }
+
+      for (const gl of growthLogs) {
+        b.logs.push(gl);
+        // Save milestone messages (level-ups, new moves, evolutions) so they also show right after battle ends!
+        if (gl.kind === "important") {
+          b.milestoneLogs = b.milestoneLogs || [];
+          b.milestoneLogs.push(gl);
         }
       }
 
@@ -1080,7 +1090,11 @@ export class GameEngine {
           }
         }
         const winEff = b.winEffects;
+        const milestones = b.milestoneLogs || [];
         this.state.activeBattle = null;
+        for (const m of milestones) {
+          this.addLog(m.text, m.kind || "important");
+        }
         if (winEff) this.applyEffects(winEff);
         return;
       }
